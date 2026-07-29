@@ -3,742 +3,958 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="description" content="Boat Goat — the easiest way to get back to your boat. Pick a dock, find your friends' charter, and track your licensed captain live." />
+<meta name="description" content="Boat Goat — the easiest way to get to your boat. Book a water shuttle to your friends' charter boat and track it live." />
 <meta name="theme-color" content="#0B2239" />
 <title>Boat Goat — The Easiest Way to Get to Your Boat</title>
 <style>
 :root{
-  --paper:#F7FBFE;
+  --paper:#F5F9FD;
   --card:#FFFFFF;
   --ink:#0B2239;
   --muted:#5B7186;
-  --line:#DCE8F2;
-  --wash:#EDF5FB;
+  --faint:#8CA0B5;
+  --line:#E1EAF2;
+  --wash:#EDF4FA;
   --marine:#0E7CD4;
   --marine-soft:#E3F1FC;
-  --coral:#FF7A3D;
   --live:#0E9F5B;
   --live-soft:#E5F7EE;
   --gold:#F2B900;
+  --danger:#D93A3A;
   --btn-ink:#0B2239;
   --btn-text:#FFFFFF;
-  --shadow:0 18px 50px rgba(11,34,57,.10);
-  --water-a:#BFE3F7;
-  --water-b:#7FC4EC;
-  --water-c:#4FA8DD;
+  --shadow:0 14px 40px rgba(11,34,57,.10);
+  --sky-a:#DDEFFB;
+  --sky-b:#BFE0F5;
+  --water-a:#8FCBEE;
+  --water-b:#4FA8DD;
+  --water-c:#2E8CC7;
+  --tabbar:#FFFFFF;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --paper:#0A1622;
+    --paper:#0A1420;
     --card:#101F2E;
     --ink:#E9F2F9;
     --muted:#8FA6B8;
+    --faint:#6D8296;
     --line:#1E3346;
-    --wash:#152838;
+    --wash:#16293A;
     --marine:#4AA8E8;
     --marine-soft:#12314A;
-    --coral:#FF8A55;
     --live:#35C580;
     --live-soft:#0E2E22;
     --gold:#F2C744;
+    --danger:#F26D6D;
     --btn-ink:#1479D1;
     --btn-text:#FFFFFF;
-    --shadow:0 18px 50px rgba(0,0,0,.42);
-    --water-a:#0E3050;
-    --water-b:#12466B;
-    --water-c:#175A88;
+    --shadow:0 14px 40px rgba(0,0,0,.45);
+    --sky-a:#122B44;
+    --sky-b:#0F2740;
+    --water-a:#134A72;
+    --water-b:#0F3B5D;
+    --water-c:#0C2F4B;
+    --tabbar:#0D1B29;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0A1622;
-  --card:#101F2E;
-  --ink:#E9F2F9;
-  --muted:#8FA6B8;
-  --line:#1E3346;
-  --wash:#152838;
-  --marine:#4AA8E8;
-  --marine-soft:#12314A;
-  --coral:#FF8A55;
-  --live:#35C580;
-  --live-soft:#0E2E22;
-  --gold:#F2C744;
-  --btn-ink:#1479D1;
-  --btn-text:#FFFFFF;
-  --shadow:0 18px 50px rgba(0,0,0,.42);
-  --water-a:#0E3050;
-  --water-b:#12466B;
-  --water-c:#175A88;
+  --paper:#0A1420; --card:#101F2E; --ink:#E9F2F9; --muted:#8FA6B8; --faint:#6D8296;
+  --line:#1E3346; --wash:#16293A; --marine:#4AA8E8; --marine-soft:#12314A;
+  --live:#35C580; --live-soft:#0E2E22; --gold:#F2C744; --danger:#F26D6D;
+  --btn-ink:#1479D1; --btn-text:#FFFFFF; --shadow:0 14px 40px rgba(0,0,0,.45);
+  --sky-a:#122B44; --sky-b:#0F2740; --water-a:#134A72; --water-b:#0F3B5D; --water-c:#0C2F4B;
+  --tabbar:#0D1B29;
 }
 :root[data-theme="light"]{
-  --paper:#F7FBFE;
-  --card:#FFFFFF;
-  --ink:#0B2239;
-  --muted:#5B7186;
-  --line:#DCE8F2;
-  --wash:#EDF5FB;
-  --marine:#0E7CD4;
-  --marine-soft:#E3F1FC;
-  --coral:#FF7A3D;
-  --live:#0E9F5B;
-  --live-soft:#E5F7EE;
-  --gold:#F2B900;
-  --btn-ink:#0B2239;
-  --btn-text:#FFFFFF;
-  --shadow:0 18px 50px rgba(11,34,57,.10);
-  --water-a:#BFE3F7;
-  --water-b:#7FC4EC;
-  --water-c:#4FA8DD;
+  --paper:#F5F9FD; --card:#FFFFFF; --ink:#0B2239; --muted:#5B7186; --faint:#8CA0B5;
+  --line:#E1EAF2; --wash:#EDF4FA; --marine:#0E7CD4; --marine-soft:#E3F1FC;
+  --live:#0E9F5B; --live-soft:#E5F7EE; --gold:#F2B900; --danger:#D93A3A;
+  --btn-ink:#0B2239; --btn-text:#FFFFFF; --shadow:0 14px 40px rgba(11,34,57,.10);
+  --sky-a:#DDEFFB; --sky-b:#BFE0F5; --water-a:#8FCBEE; --water-b:#4FA8DD; --water-c:#2E8CC7;
+  --tabbar:#FFFFFF;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html,body{height:100%}
 body{
   margin:0;
   background:var(--paper);
   color:var(--ink);
   font-family:"Avenir Next",Avenir,Futura,"Century Gothic","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;
-  line-height:1.45;
+  line-height:1.4;
   -webkit-font-smoothing:antialiased;
 }
 button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-img{max-width:100%}
+button{cursor:pointer;border:0;background:none;padding:0}
+svg{display:block}
 
-/* ---------- top bar ---------- */
-.topbar{
-  position:sticky;top:0;z-index:40;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 16px;
-  background:color-mix(in srgb, var(--paper) 88%, transparent);
+/* ============ shell (phone frame feel on any screen) ============ */
+.shell{
+  max-width:520px;margin:0 auto;min-height:100dvh;
+  background:var(--paper);position:relative;
+  display:flex;flex-direction:column;
+}
+@media (min-width:560px){
+  body{background:color-mix(in srgb, var(--paper) 60%, var(--wash))}
+  .shell{border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:var(--shadow)}
+}
+
+/* ============ app bar ============ */
+.appbar{
+  position:sticky;top:0;z-index:30;
+  display:grid;grid-template-columns:44px 1fr 44px;align-items:center;
+  padding:10px 14px calc(10px);
+  background:color-mix(in srgb, var(--paper) 90%, transparent);
   backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
 }
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
-.brand-mark{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:var(--btn-ink);font-size:21px;
-  box-shadow:0 6px 16px rgba(11,34,57,.22);
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card);box-shadow:0 3px 12px rgba(11,34,57,.10);color:var(--ink);
 }
-.topnav{display:none;gap:26px}
-.topnav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
-.topnav a:hover{color:var(--ink)}
-.help-btn{
-  border:1.5px solid var(--line);background:var(--card);border-radius:999px;
-  padding:9px 16px;font-weight:700;font-size:14px;
-}
+.logo{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.logo .goat{font-size:26px;line-height:1}
+.logo .word{font-weight:800;font-size:15px;line-height:1.02;letter-spacing:.01em;text-align:left}
 
-/* ---------- hero ---------- */
-.hero{padding:34px 20px 10px;max-width:1100px;margin:0 auto;text-align:left}
-.eyebrow{
-  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.16em;
-  color:var(--marine);text-transform:uppercase;margin-bottom:10px;
-}
-h1{
-  font-size:clamp(34px,7.5vw,60px);
-  line-height:1.02;letter-spacing:-.035em;margin:0 0 12px;
-  text-wrap:balance;font-weight:800;
-}
-.hero .sub{font-size:17px;color:var(--muted);max-width:560px;margin:0}
-.trust-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.trust-row span{
-  background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:7px 13px;font-size:12.5px;font-weight:700;
-}
-.trust-row b{color:var(--live)}
-
-/* ---------- app shell ---------- */
-.app{max-width:1100px;margin:0 auto;padding:22px 14px 60px}
+/* ============ pages ============ */
+.pages{flex:1;min-height:0}
+.page{display:none;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.page.active{display:block}
 .hidden{display:none !important}
-.panel{
-  background:var(--card);border:1px solid var(--line);border-radius:22px;
-  padding:20px;box-shadow:var(--shadow);
+.pad{padding:0 16px}
+.page-head{
+  display:grid;grid-template-columns:44px 1fr 44px;align-items:center;
+  padding:10px 14px;position:sticky;top:0;z-index:25;
+  background:color-mix(in srgb, var(--paper) 90%, transparent);backdrop-filter:blur(12px);
 }
-.book-grid{display:grid;gap:14px}
-.step-tag{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--marine)}
-.panel h2{font-size:22px;letter-spacing:-.025em;margin:6px 0 4px}
-.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.page-head h1{margin:0;font-size:16.5px;font-weight:800;text-align:center;letter-spacing:-.01em}
+.back-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
 
-/* pickup list */
-.pickup-list{display:grid;gap:9px}
-.pickup{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-  border:1.5px solid var(--line);background:var(--card);border-radius:14px;
-  padding:13px 14px;transition:border-color .15s, box-shadow .15s;
+/* ============ hero ============ */
+.hero-art{
+  position:relative;height:270px;margin-top:-64px;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky-a) 0%,var(--sky-b) 46%,var(--water-a) 46%,var(--water-b) 78%,var(--water-c) 100%);
 }
-.pickup .dot{
-  width:22px;height:22px;border-radius:50%;border:2px solid var(--line);
-  display:grid;place-items:center;flex:none;transition:.15s;
+.skyline{
+  position:absolute;left:38%;right:-4%;top:24%;height:24%;
+  background:color-mix(in srgb, var(--muted) 34%, transparent);
+  clip-path:polygon(0 100%,0 62%,6% 62%,6% 28%,12% 28%,12% 55%,18% 55%,18% 10%,26% 10%,26% 58%,33% 58%,33% 34%,40% 34%,40% 64%,48% 64%,48% 0,56% 0,56% 60%,63% 60%,63% 26%,70% 26%,70% 55%,78% 55%,78% 40%,85% 40%,85% 62%,92% 62%,92% 48%,100% 48%,100% 100%);
 }
-.pickup .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--marine);opacity:0;transition:.15s}
-.pickup strong{font-size:15px}
-.pickup small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pickup[aria-pressed="true"]{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
-.pickup[aria-pressed="true"] .dot{border-color:var(--marine)}
-.pickup[aria-pressed="true"] .dot::after{opacity:1}
+.hero-wave{position:absolute;left:-10%;width:120%;height:34px;border-radius:50%;border-top:2px solid rgba(255,255,255,.5)}
+.w1{top:58%}.w2{top:72%}.w3{top:86%}
+.hero-boat{
+  position:absolute;right:8%;top:38%;font-size:74px;transform:rotate(-3deg);
+  filter:drop-shadow(0 12px 10px rgba(4,30,60,.25));
+  animation:bob 4.5s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-6px)}}
+.hero-wake{
+  position:absolute;right:4%;top:62%;width:130px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,.55);filter:blur(6px);
+}
+.hero-copy{position:absolute;left:18px;top:74px;max-width:66%}
+.hero-copy h2{margin:0 0 6px;font-size:27px;line-height:1.06;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.hero-copy p{margin:0;font-size:13.5px;font-weight:600;color:var(--muted)}
 
-/* boat search */
-.search-wrap{position:relative;margin-bottom:10px}
-.search-wrap input{
-  width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
-  padding:14px 44px 14px 16px;outline:none;font-size:16px;
+/* ============ booking card ============ */
+.book-card{
+  margin:-56px 16px 0;position:relative;z-index:5;
+  background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+  padding:8px 16px 16px;
 }
-.search-wrap input:focus{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
-.search-wrap input::placeholder{color:var(--muted)}
-.search-ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:19px;pointer-events:none}
-.boat-list{display:grid;gap:9px}
-.boat{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-  border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 13px;
-  transition:border-color .15s, box-shadow .15s;
+.field-row{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:15px 2px;border-bottom:1px solid var(--line);
 }
-.boat[aria-pressed="true"]{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
-.boat-thumb{width:46px;height:42px;flex:none;border-radius:11px;background:var(--wash);display:grid;place-items:center;font-size:22px}
-.boat .meta{display:grid;gap:2px;min-width:0}
-.boat .meta strong{font-size:15px}
-.boat .meta small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.live-pill{
-  margin-left:auto;flex:none;background:var(--live-soft);color:var(--live);
-  font-size:11px;font-weight:800;border-radius:999px;padding:5px 9px;letter-spacing:.04em;
+.field-row:last-of-type{border-bottom:0}
+.field-ico{
+  width:48px;height:48px;flex:none;border-radius:50%;background:var(--wash);
+  display:grid;place-items:center;color:var(--btn-ink);
 }
-.live-pill::before{content:"●";margin-right:5px;animation:pulse 1.6s infinite}
+:root[data-theme="dark"] .field-ico,:root:not([data-theme="light"]) .field-ico{color:var(--ink)}
+.field-meta{display:grid;gap:2px;min-width:0;flex:1}
+.field-meta small{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--faint)}
+.field-meta strong{font-size:18px;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field-meta .sub{font-size:13px;color:var(--muted)}
+.live-chip{
+  display:inline-flex;align-items:center;gap:6px;width:max-content;margin-top:5px;
+  background:var(--marine-soft);color:var(--marine);font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:4px 10px;
+}
+.live-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.no-results{color:var(--muted);font-size:14px;text-align:center;padding:18px 8px;border:1.5px dashed var(--line);border-radius:14px}
-
-/* summary */
-.sum-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.sum-row>span{color:var(--muted);font-size:14px}
-.sum-row>strong{font-size:15px;text-align:right}
-.counter{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
-.counter button{width:40px;height:40px;border:0;background:var(--wash);font-size:20px;font-weight:700;line-height:1}
-.counter b{width:38px;text-align:center;font-variant-numeric:tabular-nums;font-size:16px}
-.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
-.price-row span{color:var(--muted);font-size:14px}
-.price-row strong{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.price-row small{color:var(--muted);font-weight:600;font-size:12px;margin-left:6px}
+.chev{color:var(--faint);flex:none}
+.stepper{display:flex;align-items:center;gap:10px;flex:none}
+.stepper button{
+  width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-size:19px;font-weight:600;background:var(--card);
+}
+.stepper b{min-width:20px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
 .cta{
-  width:100%;border:0;border-radius:14px;background:var(--btn-ink);color:var(--btn-text);
-  font-weight:800;font-size:17px;padding:16px 18px;margin-top:12px;
+  width:100%;border-radius:15px;background:var(--btn-ink);color:var(--btn-text);
+  font-weight:800;font-size:17.5px;padding:17px 20px;margin-top:12px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
   transition:transform .12s, opacity .12s;
 }
 .cta:active{transform:scale(.985)}
-.cta:disabled{opacity:.4;cursor:not-allowed}
-.fine{display:block;color:var(--muted);font-size:12px;text-align:center;margin-top:10px;line-height:1.5}
+.cta.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:700}
+.cta.small{padding:13px 10px;font-size:13.5px;margin-top:0;white-space:nowrap}
 
-/* ---------- tracking ---------- */
-.track-grid{display:grid;gap:14px}
+/* trust strip */
+.trust-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  margin:14px 16px 0;background:var(--card);border-radius:18px;padding:13px 8px;box-shadow:var(--shadow);
+}
+.trust-strip div{display:grid;justify-items:center;gap:5px;text-align:center}
+.trust-strip .t-ico{width:34px;height:34px;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+.trust-strip strong{font-size:12px;line-height:1.15}
+.trust-strip span{font-size:10.5px;color:var(--muted)}
+
+/* section blocks on home */
+.h-section{margin:26px 16px 0}
+.h-section h3{margin:0 0 12px;font-size:18px;letter-spacing:-.02em}
+.how-list{display:grid;gap:9px}
+.how-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:15px;padding:13px;box-shadow:0 3px 14px rgba(11,34,57,.06)}
+.how-num{width:26px;height:26px;flex:none;border-radius:50%;background:var(--btn-ink);color:var(--btn-text);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.how-item strong{display:block;font-size:14.5px}
+.how-item span{font-size:12.5px;color:var(--muted)}
+.footer-note{text-align:center;color:var(--faint);font-size:12px;padding:26px 20px 8px;line-height:1.6}
+.footer-note b{display:block;color:var(--muted);font-size:13px}
+
+/* ============ sheets ============ */
+.backdrop{
+  position:fixed;inset:0;background:rgba(4,16,32,.5);z-index:60;
+  opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:61;margin:0 auto;max-width:520px;
+  background:var(--card);border-radius:24px 24px 0 0;
+  padding:10px 18px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(104%);transition:transform .26s cubic-bezier(.3,.9,.3,1);
+  max-height:82dvh;overflow:auto;box-shadow:0 -14px 50px rgba(4,20,40,.3);
+}
+.sheet.show{transform:translateY(0)}
+.grab{width:42px;height:5px;border-radius:99px;background:var(--line);margin:4px auto 14px}
+.sheet h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.sheet .hint{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  border:1.5px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;background:var(--card);
+}
+.opt.sel{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
+.opt .o-ico{width:40px;height:40px;flex:none;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+.opt .meta{display:grid;gap:2px;min-width:0;flex:1}
+.opt .meta strong{font-size:15px}
+.opt .meta small{color:var(--muted);font-size:12px}
+.opt .right{margin-left:auto;flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill-live{
+  flex:none;background:var(--live-soft);color:var(--live);font-size:10.5px;font-weight:800;
+  border-radius:999px;padding:4px 9px;letter-spacing:.03em;
+}
+.search-box{position:relative;margin-bottom:12px}
+.search-box input{
+  width:100%;border:1.5px solid var(--line);border-radius:13px;background:var(--card);
+  padding:13px 15px 13px 42px;outline:none;font-size:16px;
+}
+.search-box input:focus{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
+.search-box .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.divider-label{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.1em;margin:14px 0 10px}
+.divider-label::before,.divider-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.mini-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--faint);margin:0 0 8px}
+.no-match{color:var(--muted);font-size:13.5px;text-align:center;padding:14px;border:1.5px dashed var(--line);border-radius:13px;margin-bottom:9px}
+
+/* menu sheet */
+.menu-item{width:100%;border-bottom:1px solid var(--line)}
+.menu-item summary{
+  list-style:none;display:flex;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;
+  font-weight:700;font-size:15.5px;
+}
+.menu-item summary::-webkit-details-marker{display:none}
+.menu-item summary .chev{margin-left:auto;transition:transform .2s}
+.menu-item[open] summary .chev{transform:rotate(90deg)}
+.menu-body{padding:0 2px 16px;color:var(--muted);font-size:13.5px}
+.price-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.price-line:last-child{border-bottom:0}
+.price-line strong{font-variant-numeric:tabular-nums}
+.faq-q{margin:10px 0 3px;font-weight:700;color:var(--ink);font-size:14px}
+
+/* ============ confirm trip ============ */
+.boat-media{
+  position:relative;height:150px;border-radius:18px;overflow:hidden;margin-bottom:14px;
+  background:linear-gradient(180deg,var(--sky-b) 0%,var(--water-a) 52%,var(--water-b) 100%);
+}
+.boat-media .bm-boat{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:64px;filter:drop-shadow(0 10px 8px rgba(4,30,60,.25))}
+.boat-media .bm-name{
+  position:absolute;left:12px;bottom:10px;background:var(--card);border-radius:11px;padding:7px 11px;
+}
+.boat-media .bm-name strong{display:block;font-size:14.5px}
+.boat-media .bm-name small{color:var(--muted);font-size:11.5px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.kv span{color:var(--muted);font-size:14px}
+.kv strong{font-size:15.5px;text-align:right;font-variant-numeric:tabular-nums}
+.kv strong small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.note{color:var(--faint);font-size:12px;text-align:center;margin:12px 0 0}
+.secure{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:12px}
+
+/* ============ tracking ============ */
+.cap-chip{
+  display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;
+  padding:12px 14px;box-shadow:var(--shadow);margin-bottom:12px;
+}
+.avatar{
+  width:46px;height:46px;flex:none;border-radius:50%;background:var(--btn-ink);color:var(--btn-text);
+  display:grid;place-items:center;font-weight:800;font-size:18px;
+}
+.cap-chip .meta{display:grid;gap:1px;flex:1;min-width:0}
+.cap-chip .meta small{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.06em}
+.cap-chip .meta strong{font-size:16.5px}
+.cap-chip .meta .rate{color:var(--muted);font-size:12.5px}
+.cap-chip .rate b{color:var(--gold)}
+.round-btn{
+  width:44px;height:44px;flex:none;border-radius:50%;background:var(--btn-ink);color:var(--btn-text);
+  display:grid;place-items:center;
+}
+.round-btn.lite{background:var(--wash);color:var(--ink)}
 .map-card{
-  position:relative;border-radius:22px;overflow:hidden;min-height:340px;
+  position:relative;border-radius:20px;overflow:hidden;height:300px;
   background:
-    radial-gradient(120% 90% at 85% -10%, var(--water-a), transparent 55%),
-    linear-gradient(165deg, var(--water-a) 0%, var(--water-b) 48%, var(--water-c) 100%);
+    radial-gradient(120% 90% at 85% -10%, var(--sky-b), transparent 55%),
+    linear-gradient(165deg, var(--water-a) 0%, var(--water-b) 52%, var(--water-c) 100%);
   box-shadow:var(--shadow);
-  border:1px solid var(--line);
 }
 .map-grid-lines{
   position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px);
-  background-size:44px 44px;
+  background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);
+  background-size:40px 40px;
 }
 .shore{
-  position:absolute;left:-6%;bottom:-14%;width:52%;height:52%;
-  background:color-mix(in srgb, var(--live) 22%, var(--water-a));
-  border-radius:48% 62% 40% 55%;
-  opacity:.75;
+  position:absolute;left:-8%;bottom:-16%;width:52%;height:52%;
+  background:color-mix(in srgb, var(--live) 24%, var(--water-a));
+  border-radius:48% 62% 40% 55%;opacity:.7;
 }
-.route{
-  position:absolute;height:0;border-top:3.5px dashed rgba(255,255,255,.85);
-  transform-origin:left center;z-index:1;
-}
-.marker{position:absolute;z-index:3;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:4px}
-.marker .tag{
-  background:var(--card);color:var(--ink);font-size:10.5px;font-weight:800;
-  padding:4px 8px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap;letter-spacing:.05em;
-}
-.you-pin{width:20px;height:20px;border-radius:50%;background:var(--card);border:5px solid var(--marine);box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.shuttle{font-size:34px;filter:drop-shadow(0 8px 8px rgba(4,30,60,.3));transition:none}
-.charter{font-size:40px;filter:drop-shadow(0 8px 8px rgba(4,30,60,.3))}
-.wake{
-  position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;
-  background:rgba(255,255,255,.75);transform:translate(-50%,-50%);
-  animation:wake 1.4s ease-out forwards;
-}
-@keyframes wake{to{opacity:0;transform:translate(-50%,-50%) scale(3.2)}}
+.route{position:absolute;height:0;border-top:3px dashed rgba(255,255,255,.9);transform-origin:left center;z-index:1}
+.marker{position:absolute;z-index:3;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px}
+.marker .tag{background:var(--card);color:var(--ink);font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;box-shadow:0 4px 10px rgba(0,0,0,.2);white-space:nowrap;letter-spacing:.04em}
+.you-pin{width:17px;height:17px;border-radius:50%;background:var(--card);border:4.5px solid var(--marine);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.shuttle{font-size:30px;filter:drop-shadow(0 7px 7px rgba(4,30,60,.3))}
+.charter-ico{font-size:36px;filter:drop-shadow(0 7px 7px rgba(4,30,60,.3))}
+.wake{position:absolute;z-index:2;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75);transform:translate(-50%,-50%);animation:wakefade 1.4s ease-out forwards}
+@keyframes wakefade{to{opacity:0;transform:translate(-50%,-50%) scale(3)}}
 .map-badge{
-  position:absolute;top:14px;left:14px;z-index:4;
-  background:var(--card);color:var(--live);font-size:11px;font-weight:800;letter-spacing:.08em;
-  border-radius:999px;padding:7px 12px;box-shadow:0 4px 14px rgba(0,0,0,.16);
+  position:absolute;top:12px;left:12px;z-index:4;background:var(--card);color:var(--live);
+  font-size:10.5px;font-weight:800;letter-spacing:.07em;border-radius:999px;padding:6px 11px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
 }
-.map-badge::before{content:"●";margin-right:6px;animation:pulse 1.6s infinite}
-
-.track-panel{display:flex;flex-direction:column}
-.phase-copy{color:var(--muted);font-size:14.5px;margin:4px 0 0}
-.big-eta{font-size:54px;font-weight:800;letter-spacing:-.05em;margin:10px 0 0;font-variant-numeric:tabular-nums;line-height:1}
-.big-eta small{font-size:16px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px}
-.progress-rail{height:8px;border-radius:999px;background:var(--wash);margin:18px 0 4px;overflow:hidden}
+.map-badge::before{content:"●";margin-right:5px;animation:pulse 1.6s infinite}
+.arrive-card{
+  background:var(--card);border-radius:18px;box-shadow:var(--shadow);
+  padding:16px;margin-top:12px;
+}
+.arrive-card .a-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.arrive-card small{color:var(--muted);font-size:12.5px;font-weight:700}
+.big-eta{font-size:40px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;margin:4px 0 2px}
+.arrive-card .dest{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.progress-rail{height:7px;border-radius:999px;background:var(--wash);margin:14px 0 12px;overflow:hidden}
 .progress-fill{height:100%;width:0%;border-radius:999px;background:var(--marine);transition:width .4s linear}
-.captain-card{
-  display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
-  border-radius:16px;padding:13px;margin:16px 0 6px;
-}
-.avatar{
-  width:48px;height:48px;flex:none;border-radius:50%;background:var(--btn-ink);color:var(--btn-text);
-  display:grid;place-items:center;font-weight:800;font-size:19px;
-}
-.captain-card .meta{display:grid;gap:2px}
-.captain-card .meta small{color:var(--muted);font-size:12.5px}
-.captain-card .call{
-  margin-left:auto;border:1.5px solid var(--line);background:var(--card);
-  border-radius:11px;padding:10px 14px;font-weight:700;font-size:14px;
-}
-.track-actions{display:grid;gap:9px;margin-top:12px}
-.ghost{
-  width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;
-  padding:13px;font-weight:700;font-size:15px;
-}
+.track-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.track-btns .cancel{color:var(--danger);border-color:color-mix(in srgb, var(--danger) 30%, var(--line))}
 
-/* ---------- done ---------- */
-.done-card{max-width:520px;margin:0 auto;text-align:center;padding:38px 24px}
+/* ============ done ============ */
+.done-wrap{text-align:center;padding:26px 16px 0}
 .check{
-  width:82px;height:82px;border-radius:50%;margin:0 auto 18px;
-  background:var(--live-soft);color:var(--live);display:grid;place-items:center;
-  font-size:42px;font-weight:800;
+  width:88px;height:88px;border-radius:50%;margin:6px auto 16px;
+  background:var(--live);color:#fff;display:grid;place-items:center;font-size:44px;font-weight:800;
+  box-shadow:0 14px 34px color-mix(in srgb, var(--live) 40%, transparent);
 }
-.done-card h2{font-size:28px;margin:0 0 8px}
-.done-card p{color:var(--muted);margin:0 0 20px}
-.stars{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
-.stars button{border:0;background:none;font-size:36px;color:var(--line);padding:2px;transition:transform .1s, color .1s}
+.done-wrap h2{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+.done-wrap .sub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}
+.total-row span{color:var(--muted);font-size:14px}
+.total-row strong{font-size:22px;font-variant-numeric:tabular-nums}
+.stars{display:flex;justify-content:center;gap:5px;margin-bottom:6px}
+.stars button{font-size:34px;color:var(--line);transition:transform .1s,color .1s;padding:2px}
 .stars button.on{color:var(--gold)}
 .stars button:active{transform:scale(1.2)}
-.rate-note{min-height:20px;color:var(--muted);font-size:13.5px;margin-bottom:16px}
-
-/* ---------- marketing sections ---------- */
-.section{max-width:1100px;margin:0 auto;padding:54px 20px}
-.section-head{max-width:560px;margin-bottom:26px}
-.section h2{font-size:clamp(26px,5vw,38px);letter-spacing:-.03em;margin:6px 0 8px;text-wrap:balance}
-.section .lead{color:var(--muted);font-size:16px;margin:0}
-.steps{display:grid;gap:12px}
-.step-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px}
-.step-num{
-  width:40px;height:40px;border-radius:12px;background:var(--btn-ink);color:var(--btn-text);
-  display:grid;place-items:center;font-weight:800;margin-bottom:14px;
-}
-.step-card h3{margin:0 0 6px;font-size:18px}
-.step-card p{margin:0;color:var(--muted);font-size:14.5px}
-
-.hosts{background:var(--btn-ink);color:#fff;border-radius:26px;padding:34px 24px;display:grid;gap:24px}
-.hosts .eyebrow{color:#9FD1F5}
-.hosts h2{color:#fff}
-.hosts .lead{color:#B9CFE2}
-.code-card{
-  background:var(--card);color:var(--ink);border-radius:18px;padding:22px;text-align:center;
-  display:grid;gap:10px;max-width:360px;
-}
-.code-card small{color:var(--muted);font-weight:700;letter-spacing:.12em;font-size:11px}
-.code-card strong{font-size:36px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
-.copy-btn{border:0;background:var(--marine);color:#fff;border-radius:12px;padding:13px;font-weight:800;font-size:15px}
-
-.safety{display:grid;gap:18px}
-.safety div{display:grid;gap:4px}
-.safety strong{font-size:16px}
-.safety span{color:var(--muted);font-size:14px}
-
-/* tip chips */
-.tip-row{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.tip{
-  border:1.5px solid var(--line);background:var(--card);border-radius:999px;
-  padding:10px 18px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;
-}
+.rate-note{min-height:18px;color:var(--muted);font-size:13px;margin:0 0 12px}
+.tip-row{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tip{border:1.5px solid var(--line);border-radius:999px;padding:9px 17px;font-weight:800;font-size:14.5px;background:var(--card);font-variant-numeric:tabular-nums}
 .tip.on{border-color:var(--marine);background:var(--marine-soft);color:var(--marine)}
-.total-row{display:flex;justify-content:space-between;align-items:baseline;max-width:280px;margin:0 auto 18px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.total-row span{color:var(--muted);font-size:14px}
-.total-row strong{font-size:24px;font-variant-numeric:tabular-nums}
 
-/* benefits */
-.benefits{display:grid;gap:12px}
-.benefit{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;display:grid;gap:4px}
-.benefit strong{font-size:15.5px}
-.benefit span{color:var(--muted);font-size:13.5px}
-
-/* pricing table */
-.price-table{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
-.price-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.price-line:last-child{border-bottom:0}
-.price-line span{font-weight:600;font-size:15px}
-.price-line small{color:var(--muted);display:block;font-weight:500}
-.price-line strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* dashboards */
-.dash-grid{display:grid;gap:14px}
-.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.dash-head h3{margin:0;font-size:17px}
-.request{
-  display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
-  border-radius:14px;padding:13px;margin-bottom:9px;
+/* ============ bookings ============ */
+.seg{
+  display:grid;grid-template-columns:1fr 1fr;background:var(--wash);border-radius:13px;padding:4px;margin:6px 16px 16px;
 }
-.request .meta{display:grid;gap:2px;min-width:0}
-.request .meta strong{font-size:15px}
-.request .meta small{color:var(--muted);font-size:12.5px}
-.request .eta-chip{margin-left:auto;flex:none;font-weight:800;font-size:13px;color:var(--marine);font-variant-numeric:tabular-nums;white-space:nowrap}
-.accept-btn{
-  margin-left:auto;flex:none;border:0;background:var(--live);color:#fff;
-  border-radius:11px;padding:11px 16px;font-weight:800;font-size:14px;
+.seg button{border-radius:10px;padding:10px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(11,34,57,.10)}
+.bk-card{
+  background:var(--card);border-radius:18px;box-shadow:var(--shadow);
+  padding:16px;margin:0 16px 12px;
 }
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.stat{background:var(--wash);border-radius:13px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
-.stat span{color:var(--muted);font-size:11.5px}
-
-/* FAQ */
-.faq{display:grid;gap:10px;max-width:760px}
-.faq details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 18px}
-.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;color:var(--muted);font-weight:400;flex:none}
-.faq details[open] summary::after{content:"−"}
-.faq details p{margin:0;padding:0 0 16px;color:var(--muted);font-size:14.5px}
-
-footer{
-  text-align:center;color:var(--muted);font-size:13px;
-  padding:30px 20px 44px;border-top:1px solid var(--line);margin-top:20px;
+.bk-card .bk-day{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--faint);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.status-pill{font-size:11px;font-weight:800;border-radius:999px;padding:5px 10px;letter-spacing:.04em}
+.status-pill.ok{background:var(--live-soft);color:var(--live)}
+.status-pill.done{background:var(--wash);color:var(--muted)}
+.bk-rows{display:grid;gap:0}
+.bk-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bk-row:last-child{border-bottom:0}
+.bk-row span{color:var(--muted)}
+.bk-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.empty{
+  text-align:center;color:var(--muted);font-size:14px;padding:34px 24px;margin:0 16px;
+  border:1.5px dashed var(--line);border-radius:18px;line-height:1.6;
 }
-footer b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.empty b{display:block;font-size:26px;margin-bottom:6px}
+
+/* ============ my boat ============ */
+.code-hero{
+  margin:6px 16px 14px;background:var(--btn-ink);border-radius:22px;padding:24px 20px;color:#fff;text-align:center;
+}
+.code-hero small{font-size:11px;font-weight:800;letter-spacing:.14em;color:#9FC5E8}
+.code-hero .code{font-size:40px;font-weight:800;letter-spacing:.06em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.code-hero p{margin:0 0 16px;color:#B9CFE2;font-size:13px}
+.code-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.code-btns button{
+  border-radius:12px;padding:13px;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.code-btns .copy{background:#fff;color:#0B2239}
+.code-btns .share{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.panel{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin:0 16px 12px}
+.panel h3{margin:0 0 4px;font-size:16.5px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel .p-sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.req{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px}
+.req .meta{display:grid;gap:1px;min-width:0;flex:1}
+.req .meta strong{font-size:14.5px}
+.req .meta small{color:var(--muted);font-size:12px}
+.req .eta-chip{flex:none;font-weight:800;font-size:12.5px;color:var(--marine);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.stat{background:var(--wash);border-radius:13px;padding:12px 8px;text-align:center}
+.stat strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:10.5px}
+
+/* ============ messages ============ */
+.thread{padding:4px 16px 10px;display:grid;gap:10px}
+.day-sep{text-align:center;color:var(--faint);font-size:11px;font-weight:700;letter-spacing:.06em;margin:6px 0}
+.msg{max-width:78%;padding:11px 14px;border-radius:17px;font-size:14.5px;line-height:1.45;position:relative}
+.msg.them{background:var(--card);box-shadow:0 2px 10px rgba(11,34,57,.08);border-bottom-left-radius:6px;justify-self:start}
+.msg.me{background:var(--btn-ink);color:var(--btn-text);border-bottom-right-radius:6px;justify-self:end}
+.msg time{display:block;font-size:10.5px;margin-top:4px;opacity:.55}
+.composer{
+  position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;
+  max-width:520px;margin:0 auto;padding:8px 12px;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);backdrop-filter:blur(10px);
+  display:none;grid-template-columns:1fr 46px;gap:8px;align-items:center;
+}
+.composer.show{display:grid}
+.composer input{
+  border:1.5px solid var(--line);border-radius:999px;background:var(--card);
+  padding:13px 18px;outline:none;font-size:15px;width:100%;
+}
+.composer input:focus{border-color:var(--marine)}
+.send-btn{width:46px;height:46px;border-radius:50%;background:var(--marine);color:#fff;display:grid;place-items:center}
+
+/* ============ profile ============ */
+.prof-head{text-align:center;padding:10px 16px 4px}
+.prof-avatar{
+  width:96px;height:96px;border-radius:50%;margin:4px auto 10px;background:var(--btn-ink);color:var(--btn-text);
+  display:grid;place-items:center;font-size:40px;font-weight:800;box-shadow:var(--shadow);
+}
+.prof-head h2{margin:0;font-size:23px}
+.prof-head .rate{color:var(--muted);font-size:14px;margin:4px 0 0}
+.prof-head .rate b{color:var(--gold)}
+.list-row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:15px 2px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;
+}
+.list-row:last-child{border-bottom:0}
+.list-row .l-ico{width:40px;height:40px;flex:none;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+.list-row .chev{margin-left:auto}
+
+/* ============ tab bar ============ */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:520px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--tabbar);border-top:1px solid var(--line);
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+}
+.tab{
+  display:grid;justify-items:center;gap:3px;color:var(--faint);
+  font-size:10.5px;font-weight:700;padding:4px 0;position:relative;border-radius:12px;
+}
+.tab.on{color:var(--btn-ink)}
+:root[data-theme="dark"] .tab.on,:root:not([data-theme="light"]) .tab.on{color:var(--ink)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .tab.on{color:var(--btn-ink)}}
+.tab .dot{
+  position:absolute;top:2px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;
+  background:var(--danger);border:2px solid var(--tabbar);opacity:0;transition:opacity .2s;
+}
+.tab.unread .dot{opacity:1}
 
 /* toast */
 .toast{
-  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);
-  background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;
-  padding:13px 20px;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.3);
-  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:60;
-  max-width:88vw;text-align:center;
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  background:var(--ink);color:var(--paper);font-weight:700;font-size:13.5px;
+  padding:12px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+  max-width:86vw;text-align:center;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-:where(button,input,a):focus-visible{outline:3px solid var(--marine);outline-offset:2px;border-radius:10px}
-
+:where(button,input,a,summary):focus-visible{outline:3px solid var(--marine);outline-offset:2px;border-radius:10px}
 @media (prefers-reduced-motion: reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto}
-}
-
-/* ---------- desktop ---------- */
-@media (min-width:760px){
-  .topnav{display:flex}
-  .hero{padding:56px 24px 14px}
-  .book-grid{grid-template-columns:1fr 1fr;align-items:start}
-  .summary-panel{grid-column:1 / -1}
-  .track-grid{grid-template-columns:1.5fr 1fr;align-items:stretch}
-  .map-card{min-height:480px}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .hosts{grid-template-columns:1fr auto;align-items:center;padding:44px}
-  .safety{grid-template-columns:repeat(3,1fr)}
-  .benefits{grid-template-columns:repeat(3,1fr)}
-  .dash-grid{grid-template-columns:1fr 1fr;align-items:start}
-}
-@media (min-width:1020px){
-  .book-grid{grid-template-columns:1.1fr 1.1fr .9fr}
-  .summary-panel{grid-column:auto}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
 </style>
 </head>
 <body>
+<div class="shell">
 
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="Boat Goat home">
-    <span class="brand-mark" aria-hidden="true">🐐</span>
-    <span>BOAT&nbsp;GOAT</span>
-  </a>
-  <nav class="topnav" aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#hosts">Hosts &amp; captains</a>
-    <a href="#faq">FAQ</a>
+  <!-- ============ APP BAR ============ -->
+  <header class="appbar" id="appbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+    <a class="logo" href="#" aria-label="Boat Goat">
+      <span class="goat" aria-hidden="true">🐐</span>
+      <span class="word">BOAT<br>GOAT</span>
+    </a>
+    <button class="icon-btn" id="phoneBtn" aria-label="Call support">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+    </button>
+  </header>
+
+  <main class="pages">
+
+    <!-- ================= HOME ================= -->
+    <section class="page active" id="page-home">
+
+      <!-- home / book -->
+      <div id="home-book">
+        <div class="hero-art" aria-hidden="true">
+          <div class="skyline"></div>
+          <div class="hero-wave w1"></div><div class="hero-wave w2"></div><div class="hero-wave w3"></div>
+          <div class="hero-wake"></div>
+          <div class="hero-boat">🚤</div>
+          <div class="hero-copy">
+            <h2>The easiest way to get to your boat.</h2>
+            <p>Safe. Fast. On the water.</p>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <button class="field-row" id="rowPickup" type="button">
+            <span class="field-ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="field-meta">
+              <small>PICK-UP LOCATION</small>
+              <strong id="pickupValue">Haulover Sandbar</strong>
+            </span>
+            <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+
+          <button class="field-row" id="rowBoat" type="button">
+            <span class="field-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l9-3 9 3-1.6 3.6a2 2 0 0 1-1.8 1.4H6.4a2 2 0 0 1-1.8-1.4z"/><path d="M12 12V5l5 4"/></svg>
+            </span>
+            <span class="field-meta">
+              <small>GOING TO</small>
+              <strong id="boatValue">Choose your boat</strong>
+              <span class="sub hidden" id="boatCaptain"></span>
+              <span class="live-chip hidden" id="boatLive">Boat is live on the map</span>
+            </span>
+            <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+
+          <div class="field-row">
+            <span class="field-ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+            </span>
+            <span class="field-meta">
+              <small>PASSENGERS</small>
+              <strong id="paxValue">2 Passengers</strong>
+            </span>
+            <span class="stepper">
+              <button type="button" id="paxMinus" aria-label="Remove passenger">−</button>
+              <b id="paxNum">2</b>
+              <button type="button" id="paxPlus" aria-label="Add passenger">+</button>
+            </span>
+          </div>
+
+          <button class="cta" id="findBtn" type="button">
+            Find My Ride
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="trust-strip">
+          <div>
+            <span class="t-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <strong>Licensed Captains</strong><span>Safety first</span>
+          </div>
+          <div>
+            <span class="t-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <strong>Fast &amp; Reliable</strong><span>On-time pickups</span>
+          </div>
+          <div>
+            <span class="t-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-1.5C10.6 7.5 9.5 8.4 9.5 9.7c0 3 5 1.6 5 4.6 0 1.3-1.1 2.2-2.5 2.2A2.7 2.7 0 0 1 9.3 15"/><path d="M12 5.5v2M12 16.5v2"/></svg></span>
+            <strong>Flat Rates</strong><span>No surprises</span>
+          </div>
+        </div>
+
+        <div class="h-section">
+          <h3>How Boat Goat works</h3>
+          <div class="how-list">
+            <div class="how-item"><span class="how-num">1</span><div><strong>Choose your pick-up</strong><span>Select one of our five locations. No typing.</span></div></div>
+            <div class="how-item"><span class="how-num">2</span><div><strong>Tell us which boat</strong><span>Search by boat name, host name or enter an invite code.</span></div></div>
+            <div class="how-item"><span class="how-num">3</span><div><strong>Confirm &amp; book</strong><span>See your price, ETA and book in seconds.</span></div></div>
+            <div class="how-item"><span class="how-num">4</span><div><strong>Track your ride</strong><span>Watch your captain arrive and follow you to the boat.</span></div></div>
+            <div class="how-item"><span class="how-num">5</span><div><strong>Arrive &amp; enjoy</strong><span>Hop on board and enjoy your day.</span></div></div>
+          </div>
+        </div>
+
+        <p class="footer-note"><b>Where good times come together. 🌊</b>© 2026 Boat Goat · Questions? (305) 555-BOAT · Demo</p>
+      </div>
+
+      <!-- home / confirm -->
+      <div class="hidden" id="home-confirm">
+        <div class="page-head">
+          <button class="back-btn" data-back="book" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <h1>Confirm Trip</h1><span></span>
+        </div>
+        <div class="pad">
+          <div class="boat-media">
+            <span class="bm-boat" aria-hidden="true">🛥️</span>
+            <span class="bm-name"><strong id="cBoat">Sea La Vie</strong><small id="cCaptain">Captain Mike</small></span>
+          </div>
+          <div class="kv"><span>Pick-up</span><strong id="cPickup">Haulover Sandbar</strong></div>
+          <div class="kv"><span>Passengers</span><strong id="cPax">2</strong></div>
+          <div class="kv"><span>ETA</span><strong id="cEta">8 min</strong></div>
+          <div class="kv"><span>Price (Flat Rate)</span><strong id="cPrice">$45</strong></div>
+          <p class="note">Prices are per trip, not per person.</p>
+          <button class="cta" id="bookNowBtn" type="button">Book Now</button>
+          <p class="secure">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Safe &amp; Secure Checkout
+          </p>
+        </div>
+      </div>
+
+      <!-- home / tracking -->
+      <div class="hidden" id="home-track">
+        <div class="page-head">
+          <button class="back-btn" id="trackBack" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <h1>On the way</h1><span></span>
+        </div>
+        <div class="pad">
+          <div class="cap-chip">
+            <span class="avatar">J</span>
+            <span class="meta">
+              <small>YOUR CAPTAIN</small>
+              <strong>Jason</strong>
+              <span class="rate"><b>★</b> 4.9 · Boston Whaler 32ft</span>
+            </span>
+            <button class="round-btn lite" id="msgCapBtn" aria-label="Message captain">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.8-.8L3 20l1.1-4.4a8.1 8.1 0 0 1-1.1-4.1A8.4 8.4 0 0 1 11.5 3.2a8.4 8.4 0 0 1 9.5 8.3z"/></svg>
+            </button>
+            <button class="round-btn" id="callCapBtn" aria-label="Call captain">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+            </button>
+          </div>
+
+          <div class="map-card" id="mapCard">
+            <div class="map-grid-lines"></div>
+            <div class="shore"></div>
+            <span class="map-badge">LIVE</span>
+            <div class="route" id="routeLine"></div>
+            <div class="marker" id="youMarker"><span class="you-pin"></span><span class="tag">YOU</span></div>
+            <div class="marker" id="shuttleMarker"><span class="shuttle">🚤</span></div>
+            <div class="marker" id="charterMarker"><span class="charter-ico">🛥️</span><span class="tag" id="charterTag">SEA LA VIE</span></div>
+          </div>
+
+          <div class="arrive-card" aria-live="polite">
+            <div class="a-top"><small id="phaseLabel">Arriving in</small><small id="bookingRef">#BG—</small></div>
+            <p class="big-eta" id="etaBig">–:––</p>
+            <p class="dest" id="destLine">Heading to Sea La Vie · Captain Mike</p>
+            <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="track-btns">
+              <button class="cta ghost small" id="speedBtn" type="button">Demo ×4 speed</button>
+              <button class="cta ghost small cancel" id="cancelBtn" type="button">Cancel ride</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- home / done -->
+      <div class="hidden" id="home-done">
+        <div class="page-head"><span></span><h1>Trip Complete</h1><span></span></div>
+        <div class="done-wrap">
+          <div class="check">✓</div>
+          <h2>You've arrived!</h2>
+          <p class="sub" id="doneSub">Enjoy your time on Sea La Vie.</p>
+          <div class="total-row"><span>Total</span><strong id="doneTotal">$45</strong></div>
+          <p class="mini-label" style="text-align:center">RATE YOUR EXPERIENCE</p>
+          <div class="stars" id="stars" role="group" aria-label="Rate your captain">
+            <button type="button" data-v="1" aria-label="1 star">★</button>
+            <button type="button" data-v="2" aria-label="2 stars">★</button>
+            <button type="button" data-v="3" aria-label="3 stars">★</button>
+            <button type="button" data-v="4" aria-label="4 stars">★</button>
+            <button type="button" data-v="5" aria-label="5 stars">★</button>
+          </div>
+          <p class="rate-note" id="rateNote"></p>
+          <div class="tip-row" id="tipRow">
+            <button class="tip" type="button" data-tip="5">Tip $5</button>
+            <button class="tip" type="button" data-tip="10">Tip $10</button>
+            <button class="tip" type="button" data-tip="20">Tip $20</button>
+          </div>
+          <button class="cta" id="doneBtn" type="button">Done</button>
+          <button class="cta ghost" id="againBtn" type="button">Need a return ride? Book again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKINGS ================= -->
+    <section class="page" id="page-bookings">
+      <div class="page-head"><span></span><h1>My Bookings</h1><span></span></div>
+      <div class="seg" role="tablist">
+        <button class="on" id="segUpcoming" role="tab" aria-selected="true">Upcoming</button>
+        <button id="segPast" role="tab" aria-selected="false">Past</button>
+      </div>
+      <div id="bookingsList"></div>
+    </section>
+
+    <!-- ================= MY BOAT ================= -->
+    <section class="page" id="page-myboat">
+      <div class="page-head"><span></span><h1>My Boat</h1><span></span></div>
+      <div class="code-hero">
+        <small>YOUR INVITE CODE</small>
+        <div class="code">BG-7824</div>
+        <p>Share your unique code with friends. They book. You boat.</p>
+        <div class="code-btns">
+          <button class="copy" id="copyCodeBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Tap to copy
+          </button>
+          <button class="share" id="shareCodeBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            Share code
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Sea La Vie <span class="pill-live">● LIVE</span></h3>
+        <p class="p-sub">Guests use your code to get delivered to your live location — wherever you anchor.</p>
+        <div class="req">
+          <span class="avatar" style="width:40px;height:40px;font-size:15px">A</span>
+          <span class="meta"><strong>Ashley + 1</strong><small>Haulover Sandbar → Sea La Vie</small></span>
+          <span class="eta-chip">ETA 8 min</span>
+        </div>
+        <div class="req">
+          <span class="avatar" style="width:40px;height:40px;font-size:15px">D</span>
+          <span class="meta"><strong>Derek + 3</strong><small>Bayside Marina → Sea La Vie</small></span>
+          <span class="eta-chip">ETA 21 min</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>12</strong><span>Guests onboard</span></div>
+          <div class="stat"><strong>2</strong><span>Rides inbound</span></div>
+          <div class="stat"><strong>2:30</strong><span>Departure</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Flat rates from every pick-up</h3>
+        <p class="p-sub">Per trip, not per person. No surge. Ever.</p>
+        <div class="price-line"><span>Haulover Sandbar</span><strong>$45</strong></div>
+        <div class="price-line"><span>Nixon Sandbar</span><strong>$50</strong></div>
+        <div class="price-line"><span>Bayside Marina</span><strong>$55</strong></div>
+        <div class="price-line"><span>Miami Beach Marina</span><strong>$60</strong></div>
+        <div class="price-line"><span>Coconut Grove Marina</span><strong>$65</strong></div>
+      </div>
+    </section>
+
+    <!-- ================= MESSAGES ================= -->
+    <section class="page" id="page-messages">
+      <div class="page-head"><span></span><h1>Messages</h1><span></span></div>
+      <div class="cap-chip" style="margin:2px 16px 12px">
+        <span class="avatar">J</span>
+        <span class="meta">
+          <small>YOUR CAPTAIN</small>
+          <strong>Jason</strong>
+          <span class="rate"><b>★</b> 4.9 · Usually replies in a minute</span>
+        </span>
+        <button class="round-btn" id="callFromMsg" aria-label="Call Jason">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg>
+        </button>
+      </div>
+      <div class="thread" id="thread"></div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="page" id="page-profile">
+      <div class="page-head"><span></span><h1>Captain Profile</h1><span></span></div>
+      <div class="prof-head">
+        <div class="prof-avatar">J</div>
+        <h2>Jason</h2>
+        <p class="rate"><b style="color:var(--gold)">★</b> 4.9 (128 trips)</p>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="stat-row" style="margin:0">
+          <div class="stat"><strong>12 yrs</strong><span>Experience</span></div>
+          <div class="stat"><strong>500+</strong><span>Trips</span></div>
+          <div class="stat"><strong>100%</strong><span>5-star rides</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Boat</h3>
+        <div class="boat-media" style="height:110px;margin:10px 0 0">
+          <span class="bm-boat" style="font-size:46px">🚤</span>
+          <span class="bm-name"><strong>Boston Whaler 32ft</strong><small>Licensed &amp; insured</small></span>
+        </div>
+      </div>
+      <div class="pad">
+        <button class="cta" id="msgFromProfile" type="button">Message Captain</button>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <button class="list-row" id="rowTrips" type="button">
+          <span class="l-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span>
+          Trip history
+          <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
+        <button class="list-row" id="rowPayment" type="button">
+          <span class="l-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10.5h20"/></svg></span>
+          Payment methods
+          <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
+        <button class="list-row" id="rowSupport" type="button">
+          <span class="l-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.3-2.8 3.8"/><path d="M12 17.5h.01"/></svg></span>
+          Support · (305) 555-BOAT
+          <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- composer (messages tab only) -->
+  <div class="composer" id="composer">
+    <input id="msgInput" type="text" placeholder="Type a message…" autocomplete="off" aria-label="Message" />
+    <button class="send-btn" id="sendBtn" aria-label="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ TAB BAR ============ -->
+  <nav class="tabbar" aria-label="App navigation">
+    <button class="tab on" data-tab="home" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      Home<span class="dot"></span>
+    </button>
+    <button class="tab" data-tab="bookings" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      Bookings<span class="dot"></span>
+    </button>
+    <button class="tab" data-tab="myboat" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l9-3 9 3-1.6 3.6a2 2 0 0 1-1.8 1.4H6.4a2 2 0 0 1-1.8-1.4z"/><path d="M12 12V5l5 4"/></svg>
+      My Boat<span class="dot"></span>
+    </button>
+    <button class="tab" data-tab="messages" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.8-.8L3 20l1.1-4.4a8.1 8.1 0 0 1-1.1-4.1A8.4 8.4 0 0 1 11.5 3.2a8.4 8.4 0 0 1 9.5 8.3z"/></svg>
+      Messages<span class="dot"></span>
+    </button>
+    <button class="tab" data-tab="profile" type="button">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
+      Profile<span class="dot"></span>
+    </button>
   </nav>
-  <button class="help-btn" id="helpBtn" type="button">Help</button>
-</header>
 
-<section class="hero" id="top">
-  <span class="eyebrow">Skip the dock. Find your crew.</span>
-  <h1>The easiest way to get to your boat.</h1>
-  <p class="sub">Fast. Safe. On the water. Tap a pickup point, tell us which boat you're meeting, and we bring you straight to its live location — even while it's moving.</p>
-  <div class="trust-row">
-    <span><b>✓</b> Flat rates — no surge, ever</span>
-    <span><b>✓</b> Licensed captains</span>
-    <span><b>✓</b> Live boat tracking</span>
-  </div>
-</section>
+  <!-- ============ SHEETS ============ -->
+  <div class="backdrop" id="backdrop"></div>
 
-<main class="app">
-
-  <!-- BOOKING -->
-  <div class="book-grid" id="viewBook">
-    <section class="panel" aria-labelledby="pickupTitle">
-      <span class="step-tag">STEP 1 OF 3</span>
-      <h2 id="pickupTitle">Where should we pick you up?</h2>
-      <p class="hint">Tap one of our five pickup docks. No typing needed.</p>
-      <div class="pickup-list" id="pickupList" role="group" aria-label="Pickup locations"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="boatTitle">
-      <span class="step-tag">STEP 2 OF 3</span>
-      <h2 id="boatTitle">Which boat are you meeting?</h2>
-      <p class="hint">Search by boat name, host, captain, or invite code.</p>
-      <div class="search-wrap">
-        <input id="boatSearch" type="search" autocomplete="off"
-               placeholder='Try "Sea La Vie" or "BG-7824"' aria-label="Search boats" />
-        <span class="search-ico" aria-hidden="true">⌕</span>
-      </div>
-      <div class="boat-list" id="boatList" role="group" aria-label="Boat results"></div>
-    </section>
-
-    <section class="panel summary-panel" aria-labelledby="sumTitle">
-      <span class="step-tag">STEP 3 OF 3</span>
-      <h2 id="sumTitle">Confirm your ride</h2>
-      <div class="sum-row"><span>Pickup</span><strong id="sumPickup">—</strong></div>
-      <div class="sum-row"><span>Going to</span><strong id="sumBoat">Choose a boat</strong></div>
-      <div class="sum-row">
-        <span>Passengers</span>
-        <div class="counter" aria-label="Passenger count">
-          <button type="button" id="minusBtn" aria-label="Remove passenger">−</button>
-          <b id="paxCount">2</b>
-          <button type="button" id="plusBtn" aria-label="Add passenger">+</button>
-        </div>
-      </div>
-      <div class="sum-row"><span>Captain arrives in</span><strong id="sumEta">—</strong></div>
-      <div class="price-row">
-        <span>Flat rate · per trip</span>
-        <strong id="sumPrice">$45</strong>
-      </div>
-      <button class="cta" id="bookBtn" type="button" disabled>Book my ride</button>
-      <small class="fine">Prices are per trip, not per person. No surge, no surprise fees. Your destination is your boat's <b>live</b> location.</small>
-    </section>
+  <div class="sheet" id="pickupSheet" role="dialog" aria-modal="true" aria-label="Choose pick-up location">
+    <div class="grab"></div>
+    <h2>Where should we pick you up?</h2>
+    <p class="hint">Choose one of our five locations.</p>
+    <div id="pickupOptions"></div>
   </div>
 
-  <!-- TRACKING -->
-  <div class="track-grid hidden" id="viewTrack">
-    <div class="map-card" id="mapCard" aria-label="Live trip map">
-      <div class="map-grid-lines" aria-hidden="true"></div>
-      <div class="shore" aria-hidden="true"></div>
-      <span class="map-badge">LIVE</span>
-      <div class="route" id="routeLine" aria-hidden="true"></div>
-      <div class="marker" id="youMarker"><span class="you-pin" aria-hidden="true"></span><span class="tag">YOU</span></div>
-      <div class="marker" id="shuttleMarker"><span class="shuttle" aria-hidden="true">🚤</span></div>
-      <div class="marker" id="charterMarker"><span class="charter" aria-hidden="true">🛥️</span><span class="tag" id="charterTag">SEA LA VIE</span></div>
+  <div class="sheet" id="boatSheet" role="dialog" aria-modal="true" aria-label="Choose boat">
+    <div class="grab"></div>
+    <h2>Which boat are you going to?</h2>
+    <p class="hint">Search by boat name, host or captain — or enter an invite code.</p>
+    <div class="search-box">
+      <span class="s-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+      <input id="boatSearch" type="search" placeholder="Search boat name or host" autocomplete="off" />
     </div>
-
-    <section class="panel track-panel" aria-live="polite">
-      <span class="step-tag" id="phaseTag">CAPTAIN ON THE WAY</span>
-      <h2 id="phaseTitle">Jason is heading to your dock</h2>
-      <p class="phase-copy" id="phaseCopy">Hang tight — your captain is a few minutes out.</p>
-      <p class="big-eta"><span id="etaBig">–:––</span><small id="etaUnit">min</small></p>
-      <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
-
-      <div class="captain-card">
-        <span class="avatar" id="capAvatar">J</span>
-        <div class="meta">
-          <strong id="capName">Jason</strong>
-          <small id="capBoat">4.9 ★ · Boston Whaler 230 · Licensed &amp; insured</small>
-        </div>
-        <button class="call" type="button" id="callBtn">Call</button>
-      </div>
-
-      <div class="track-actions">
-        <button class="ghost" id="msgBtn" type="button">Message captain</button>
-        <button class="cta" id="speedBtn" type="button">Speed up demo ×4</button>
-        <button class="ghost" id="cancelBtn" type="button">Cancel ride</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- DONE -->
-  <div class="hidden" id="viewDone">
-    <section class="panel done-card">
-      <div class="check" aria-hidden="true">✓</div>
-      <h2 id="doneTitle">You've arrived!</h2>
-      <p id="doneSub">Enjoy your time on Sea La Vie. Your friends are waiting.</p>
-      <div class="total-row"><span>Total · flat rate</span><strong id="doneTotal">$45</strong></div>
-      <div class="stars" id="stars" role="group" aria-label="Rate your captain">
-        <button type="button" data-v="1" aria-label="1 star">★</button>
-        <button type="button" data-v="2" aria-label="2 stars">★</button>
-        <button type="button" data-v="3" aria-label="3 stars">★</button>
-        <button type="button" data-v="4" aria-label="4 stars">★</button>
-        <button type="button" data-v="5" aria-label="5 stars">★</button>
-      </div>
-      <p class="rate-note" id="rateNote"></p>
-      <div class="tip-row" id="tipRow" role="group" aria-label="Tip your captain">
-        <button class="tip" type="button" data-tip="5">Tip $5</button>
-        <button class="tip" type="button" data-tip="10">Tip $10</button>
-        <button class="tip" type="button" data-tip="20">Tip $20</button>
-      </div>
-      <button class="cta" id="againBtn" type="button">Need a return ride? Book again</button>
-    </section>
-  </div>
-</main>
-
-<!-- HOW IT WORKS -->
-<section class="section" id="how">
-  <div class="section-head">
-    <span class="eyebrow">So simple anyone can use it</span>
-    <h2>Three taps. No confusing maps.</h2>
-    <p class="lead">You only make two decisions: where you're standing, and which boat you're meeting. We handle the rest.</p>
-  </div>
-  <div class="steps">
-    <article class="step-card">
-      <span class="step-num">1</span>
-      <h3>Choose your pickup</h3>
-      <p>Tap one of five clearly marked docks around the bay. No addresses, no typing.</p>
-    </article>
-    <article class="step-card">
-      <span class="step-num">2</span>
-      <h3>Find your friends</h3>
-      <p>Search the boat's name, the host, the captain — or just enter the invite code they texted you.</p>
-    </article>
-    <article class="step-card">
-      <span class="step-num">3</span>
-      <h3>Track and ride</h3>
-      <p>Watch your captain arrive, then follow the live route to your boat — even while it's moving.</p>
-    </article>
-  </div>
-</section>
-
-<!-- BENEFITS -->
-<section class="section" id="benefits">
-  <div class="section-head">
-    <span class="eyebrow">Made for the water</span>
-    <h2>Why boaters choose Boat Goat.</h2>
-  </div>
-  <div class="benefits">
-    <div class="benefit"><strong>Licensed captains</strong><span>Background checked, insured, and reviewed before their first pickup.</span></div>
-    <div class="benefit"><strong>Real-time tracking</strong><span>Watch your captain arrive, then follow the route live on the map.</span></div>
-    <div class="benefit"><strong>Flat pricing</strong><span>One price per trip, not per person. No surge. No surprises. Ever.</span></div>
-    <div class="benefit"><strong>Safe boarding</strong><span>Fixed docks with easy step-aboard pickup — no swimming out to anything.</span></div>
-    <div class="benefit"><strong>Live boat GPS</strong><span>Your destination updates continuously, so a moving boat is never a problem.</span></div>
-    <div class="benefit"><strong>No guesswork</strong><span>No addresses, no coordinates. Just a boat name or a code your host texted you.</span></div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="section" id="pricing">
-  <div class="section-head">
-    <span class="eyebrow">Flat rates · No surge pricing</span>
-    <h2>One price per trip. Any boat. Any time.</h2>
-    <p class="lead">Your fare depends only on where we pick you up. Prices are per trip, not per person — split it with your crew.</p>
-  </div>
-  <div class="price-table">
-    <div class="price-line"><span>Haulover Sandbar<small>→ your boat's live location</small></span><strong>$45</strong></div>
-    <div class="price-line"><span>Nixon Sandbar<small>→ your boat's live location</small></span><strong>$50</strong></div>
-    <div class="price-line"><span>Bayside Marina<small>→ your boat's live location</small></span><strong>$55</strong></div>
-    <div class="price-line"><span>Miami Beach Marina<small>→ your boat's live location</small></span><strong>$60</strong></div>
-    <div class="price-line"><span>Coconut Grove Marina<small>→ your boat's live location</small></span><strong>$65</strong></div>
-  </div>
-</section>
-
-<!-- HOSTS -->
-<section class="section" id="hosts">
-  <div class="hosts">
-    <div>
-      <span class="eyebrow">For charter hosts</span>
-      <h2>Give every guest one simple code.</h2>
-      <p class="lead">Your charter gets a Boat Goat code linked to its live GPS location. Guests type it in and get delivered to you — wherever you've anchored. Share your unique code with friends. They book. You boat.</p>
+    <div class="divider-label">OR ENTER INVITE CODE</div>
+    <div class="search-box">
+      <span class="s-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/></svg></span>
+      <input id="codeInput" type="text" placeholder="Enter code — try BG-7824" autocomplete="off" style="text-transform:uppercase" />
     </div>
-    <div class="code-card">
-      <small>YOUR INVITE CODE</small>
-      <strong>BG-7824</strong>
-      <button class="copy-btn" id="copyBtn" type="button">Tap to copy</button>
-    </div>
+    <p class="mini-label">POPULAR BOATS</p>
+    <div id="boatOptions"></div>
   </div>
-</section>
 
-<!-- DASHBOARDS -->
-<section class="section" id="dashboards">
-  <div class="section-head">
-    <span class="eyebrow">Behind the scenes</span>
-    <h2>Hosts and captains see it all live.</h2>
-    <p class="lead">A preview of the host and captain dashboards included in the full platform.</p>
-  </div>
-  <div class="dash-grid">
-    <div class="panel">
-      <div class="dash-head"><h3>🛥️ Host dashboard — Sea La Vie</h3><span class="live-pill">LIVE</span></div>
-      <div class="request">
-        <span class="avatar">A</span>
-        <span class="meta"><strong>Ashley + 1</strong><small>Haulover Sandbar → Sea La Vie</small></span>
-        <span class="eta-chip">ETA 8 min</span>
-      </div>
-      <div class="request">
-        <span class="avatar">D</span>
-        <span class="meta"><strong>Derek + 3</strong><small>Bayside Marina → Sea La Vie</small></span>
-        <span class="eta-chip">ETA 21 min</span>
-      </div>
-      <div class="stat-row">
-        <div class="stat"><strong>12</strong><span>Guests onboard</span></div>
-        <div class="stat"><strong>2</strong><span>Rides inbound</span></div>
-        <div class="stat"><strong>2:30</strong><span>Departure</span></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="dash-head"><h3>⚓ Captain dashboard — Jason</h3><span class="live-pill">ON DUTY</span></div>
-      <div class="request">
-        <span class="avatar">A</span>
-        <span class="meta"><strong>New pickup: Ashley</strong><small>Haulover Sandbar → Sea La Vie · 2 passengers</small></span>
-        <button class="accept-btn" id="acceptBtn" type="button">Accept</button>
-      </div>
-      <div class="stat-row">
-        <div class="stat"><strong>12 yrs</strong><span>Experience</span></div>
-        <div class="stat"><strong>500+</strong><span>Trips</span></div>
-        <div class="stat"><strong>100%</strong><span>5-star rides</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SAFETY -->
-<section class="section safety" id="safety">
-  <div><strong>Background-checked captains</strong><span>Every captain is licensed, insured, and reviewed before their first pickup.</span></div>
-  <div><strong>Live trip sharing</strong><span>Send your ride link to friends so they can watch you approach in real time.</span></div>
-  <div><strong>Weather aware</strong><span>Rides pause automatically when conditions on the water aren't safe.</span></div>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="section-head">
-    <span class="eyebrow">Questions? We're here to help</span>
-    <h2>Frequently asked questions.</h2>
-  </div>
-  <div class="faq">
-    <details>
-      <summary>How do I know which boat to pick?</summary>
-      <p>Search the boat's name (like "Sea La Vie"), the host or captain's name, or just enter the invite code your host texted you — like BG-7824. One tap and your destination is set.</p>
+  <div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="grab"></div>
+    <h2>Boat Goat</h2>
+    <p class="hint">The easiest way to get to your boat.</p>
+    <details class="menu-item">
+      <summary>How it works
+        <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="menu-body">Choose a pick-up point, tell us which boat you're meeting (name, host or invite code), confirm your flat-rate price, then track your captain live — all the way to your boat's moving GPS location.</div>
     </details>
-    <details>
-      <summary>What if the boat moves after I book?</summary>
-      <p>That's the whole point of Boat Goat. Your destination is the boat's live GPS position, not an address. Your captain follows it continuously — even if your friends pull anchor and move to another sandbar.</p>
+    <details class="menu-item">
+      <summary>Flat-rate pricing
+        <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="menu-body">
+        <div class="price-line"><span>Haulover Sandbar</span><strong>$45</strong></div>
+        <div class="price-line"><span>Nixon Sandbar</span><strong>$50</strong></div>
+        <div class="price-line"><span>Bayside Marina</span><strong>$55</strong></div>
+        <div class="price-line"><span>Miami Beach Marina</span><strong>$60</strong></div>
+        <div class="price-line"><span>Coconut Grove Marina</span><strong>$65</strong></div>
+        <p style="margin:10px 0 0">Per trip, not per person. No surge pricing, ever.</p>
+      </div>
     </details>
-    <details>
-      <summary>Is the price really flat?</summary>
-      <p>Yes. Your fare depends only on your pickup point, and it's per trip — not per person. No surge pricing, no hidden fees, no surprises. Ever.</p>
+    <details class="menu-item">
+      <summary>Safety
+        <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="menu-body">Every captain is licensed, insured and background checked. Trips share live locations, and rides pause automatically when water conditions aren't safe.</div>
     </details>
-    <details>
-      <summary>Where can I get picked up?</summary>
-      <p>At any of our five marked pickup points: Haulover Sandbar, Miami Beach Marina, Nixon Sandbar, Bayside Marina, and Coconut Grove Marina. More locations are coming.</p>
+    <details class="menu-item">
+      <summary>FAQ
+        <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="menu-body">
+        <p class="faq-q">What if the boat moves after I book?</p>
+        That's the point of Boat Goat — your destination is the boat's live GPS position, not an address.
+        <p class="faq-q">Is the price really flat?</p>
+        Yes. It depends only on your pick-up point, per trip — never per person.
+        <p class="faq-q">How do invite codes work?</p>
+        Every charter gets a code like BG-7824. Your host shares it; you enter it; done.
+      </div>
     </details>
-    <details>
-      <summary>Are the captains licensed?</summary>
-      <p>Every Boat Goat captain is licensed, insured, and background checked before their first pickup — and rated by riders after every trip.</p>
+    <details class="menu-item">
+      <summary>Contact
+        <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="menu-body">Questions? We're here to help.<br><b style="color:var(--ink)">📞 (305) 555-BOAT</b></div>
     </details>
   </div>
-</section>
 
-<footer>
-  <b>Where good times come together. 🌊</b>
-  © 2026 Boat Goat · Questions? (305) 555-BOAT · Demo experience
-</footer>
-
-<div class="toast" id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
 
 <script>
 (function(){
   "use strict";
 
-  /* ---------- data ---------- */
+  /* ================= data ================= */
   var PICKUPS = [
     { id:"haulover",      name:"Haulover Sandbar",      eta:8,  fare:45 },
     { id:"miami-beach",   name:"Miami Beach Marina",    eta:11, fare:60 },
@@ -747,374 +963,439 @@ footer b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
     { id:"coconut-grove", name:"Coconut Grove Marina",  eta:13, fare:65 }
   ];
   var BOATS = [
-    { id:"sea-la-vie",   name:"Sea La Vie",    host:"John & Sarah", captain:"Mike",  code:"BG-7824", note:"Leaving 2:30 PM · 12 guests" },
-    { id:"miss-behavin", name:"Miss Behavin'", host:"Dana",         captain:"Cruz",  code:"BG-2948", note:"Leaving 3:00 PM · 8 guests" },
-    { id:"island-time",  name:"Island Time",   host:"Jessica",      captain:"Tom",   code:"BG-1138", note:"Leaving 1:45 PM · 10 guests" },
-    { id:"good-times",   name:"Good Times",    host:"Jessica",      captain:"Nina",  code:"BG-4402", note:"At the sandbar · 6 guests" }
+    { id:"sea-la-vie",   name:"Sea La Vie",    who:"Captain Mike",  host:"John & Sarah", code:"BG-7824" },
+    { id:"island-time",  name:"Island Time",   who:"Captain Tom",   host:"Marcus",       code:"BG-1138" },
+    { id:"good-times",   name:"Good Times",    who:"Host: Jessica", host:"Jessica",      code:"BG-4402" },
+    { id:"miss-behavin", name:"Miss Behavin'", who:"Captain Cruz",  host:"Dana",         code:"BG-2948" }
   ];
-  // Your shuttle captain — the person who actually picks you up
-  var SHUTTLE_CAPTAIN = { name:"Jason", rating:"4.9", trips:"128 trips", vessel:"Boston Whaler 32ft" };
   var MAX_PAX = 8;
 
-  /* ---------- state ---------- */
   var state = {
-    pickup: PICKUPS[0],
-    boat: null,
-    pax: 2,
-    speed: 1,
-    rated: 0,
-    tip: 0
+    tab:"home",
+    homeView:"book",
+    pickup:PICKUPS[0],
+    boat:null,
+    pax:2,
+    tip:0,
+    rated:0,
+    speed:1,
+    bookingId:null,
+    unread:false
   };
 
   var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+  function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function load(k,f){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } }
 
-  /* ---------- booking UI ---------- */
-  function renderPickups(){
-    var wrap = $("pickupList");
-    wrap.innerHTML = "";
+  /* ================= toast ================= */
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); },2300);
+  }
+
+  /* ================= tabs ================= */
+  var TABS=["home","bookings","myboat","messages","profile"];
+  function setTab(tab){
+    state.tab=tab;
+    TABS.forEach(function(t){
+      $("page-"+t).classList.toggle("active", t===tab);
+    });
+    document.querySelectorAll(".tab").forEach(function(b){
+      b.classList.toggle("on", b.dataset.tab===tab);
+    });
+    // appbar only on home root + bookings/myboat/messages/profile use their own heads
+    $("appbar").classList.toggle("hidden", !(tab==="home" && state.homeView==="book"));
+    $("composer").classList.toggle("show", tab==="messages");
+    if(tab==="messages"){
+      state.unread=false; updateUnread();
+      var th=$("thread"); th.scrollTop=th.scrollHeight;
+    }
+    if(tab==="bookings") renderBookings();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.addEventListener("click", function(){ setTab(b.dataset.tab); });
+  });
+  function updateUnread(){
+    document.querySelector('.tab[data-tab="messages"]').classList.toggle("unread", state.unread);
+  }
+
+  /* ================= home views ================= */
+  function setHomeView(v){
+    state.homeView=v;
+    ["book","confirm","track","done"].forEach(function(x){
+      $("home-"+x).classList.toggle("hidden", x!==v);
+    });
+    $("appbar").classList.toggle("hidden", !(state.tab==="home" && v==="book"));
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("[data-back]").forEach(function(b){
+    b.addEventListener("click", function(){ setHomeView(b.dataset.back); });
+  });
+
+  /* ================= booking card ================= */
+  function renderBookingCard(){
+    $("pickupValue").textContent = state.pickup.name;
+    if(state.boat){
+      $("boatValue").textContent = state.boat.name;
+      $("boatCaptain").textContent = state.boat.who;
+      $("boatCaptain").classList.remove("hidden");
+      $("boatLive").classList.remove("hidden");
+    } else {
+      $("boatValue").textContent = "Choose your boat";
+      $("boatCaptain").classList.add("hidden");
+      $("boatLive").classList.add("hidden");
+    }
+    $("paxNum").textContent = state.pax;
+    $("paxValue").textContent = state.pax + " Passenger" + (state.pax>1?"s":"");
+  }
+  $("paxMinus").addEventListener("click", function(){ if(state.pax>1){state.pax--; renderBookingCard();} });
+  $("paxPlus").addEventListener("click", function(){
+    if(state.pax<MAX_PAX){state.pax++; renderBookingCard();}
+    else toast("Max "+MAX_PAX+" passengers per shuttle.");
+  });
+
+  /* ================= sheets ================= */
+  var openSheetId=null;
+  function openSheet(id){
+    openSheetId=id;
+    $("backdrop").classList.add("show");
+    $(id).classList.add("show");
+  }
+  function closeSheet(){
+    if(!openSheetId) return;
+    $(openSheetId).classList.remove("show");
+    $("backdrop").classList.remove("show");
+    openSheetId=null;
+  }
+  $("backdrop").addEventListener("click", closeSheet);
+
+  /* pickup sheet */
+  function renderPickupOptions(){
+    var wrap=$("pickupOptions"); wrap.innerHTML="";
     PICKUPS.forEach(function(p){
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pickup";
-      b.setAttribute("aria-pressed", String(state.pickup.id === p.id));
-      b.innerHTML = '<span class="dot" aria-hidden="true"></span><strong>'+p.name+'</strong><small>'+p.eta+' min away</small>';
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="opt"+(state.pickup.id===p.id?" sel":"");
+      b.innerHTML =
+        '<span class="o-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>'+
+        '<span class="meta"><strong>'+esc(p.name)+'</strong><small>Flat rate $'+p.fare+' per trip</small></span>'+
+        '<span class="right">'+p.eta+' min</span>';
       b.addEventListener("click", function(){
-        state.pickup = p;
-        renderPickups();
-        renderSummary();
+        state.pickup=p; renderBookingCard(); renderPickupOptions(); closeSheet();
       });
       wrap.appendChild(b);
     });
   }
+  $("rowPickup").addEventListener("click", function(){ renderPickupOptions(); openSheet("pickupSheet"); });
 
-  function renderBoats(query){
-    var q = (query||"").trim().toLowerCase();
-    var list = BOATS.filter(function(b){
+  /* boat sheet */
+  function renderBoatOptions(q){
+    q=(q||"").trim().toLowerCase();
+    var list=BOATS.filter(function(b){
       if(!q) return true;
-      return [b.name,b.host,b.captain,b.code].some(function(v){ return v.toLowerCase().indexOf(q) !== -1; });
+      return [b.name,b.who,b.host,b.code].some(function(v){ return v.toLowerCase().indexOf(q)!==-1; });
     });
-    var wrap = $("boatList");
-    wrap.innerHTML = "";
+    var wrap=$("boatOptions"); wrap.innerHTML="";
     if(!list.length){
-      var d = document.createElement("div");
-      d.className = "no-results";
-      d.textContent = 'No boats match "'+query+'". Try a boat name like Sea La Vie, or a code like BG-7824.';
-      wrap.appendChild(d);
+      wrap.innerHTML='<div class="no-match">No boats match. Try "Sea La Vie" or code BG-7824.</div>';
       return;
     }
     list.forEach(function(b){
-      var el = document.createElement("button");
-      el.type = "button";
-      el.className = "boat";
-      el.setAttribute("aria-pressed", String(!!state.boat && state.boat.id === b.id));
+      var el=document.createElement("button");
+      el.type="button";
+      el.className="opt"+(state.boat&&state.boat.id===b.id?" sel":"");
       el.innerHTML =
-        '<span class="boat-thumb" aria-hidden="true">🛥️</span>' +
-        '<span class="meta"><strong>'+b.name+'</strong><small>Capt. '+b.captain+' · '+b.note+'</small></span>' +
-        '<span class="live-pill">LIVE</span>';
-      el.addEventListener("click", function(){
-        state.boat = b;
-        renderBoats($("boatSearch").value);
-        renderSummary();
-        toast("Destination set: "+b.name+" 🛥️");
-      });
+        '<span class="o-ico">🛥️</span>'+
+        '<span class="meta"><strong>'+esc(b.name)+'</strong><small>'+esc(b.who)+'</small></span>'+
+        '<span class="pill-live">Live</span>';
+      el.addEventListener("click", function(){ chooseBoat(b); });
       wrap.appendChild(el);
     });
   }
+  function chooseBoat(b){
+    state.boat=b;
+    renderBookingCard();
+    closeSheet();
+    $("boatSearch").value=""; $("codeInput").value="";
+    renderBoatOptions("");
+    toast("Destination set: "+b.name);
+  }
+  $("rowBoat").addEventListener("click", function(){ renderBoatOptions($("boatSearch").value); openSheet("boatSheet"); });
+  $("boatSearch").addEventListener("input", function(e){ renderBoatOptions(e.target.value); });
+  $("codeInput").addEventListener("input", function(e){
+    var v=e.target.value.trim().toUpperCase();
+    var hit=BOATS.filter(function(b){ return b.code===v; })[0];
+    if(hit){ chooseBoat(hit); toast("Code accepted — destination "+hit.name+" ✓"); }
+  });
 
+  /* menu + phone */
+  $("menuBtn").addEventListener("click", function(){ openSheet("menuSheet"); });
+  $("phoneBtn").addEventListener("click", function(){ toast("Support: (305) 555-BOAT"); });
+
+  /* ================= find / confirm ================= */
+  $("findBtn").addEventListener("click", function(){
+    if(sim){ setHomeView("track"); return; }
+    if(!state.boat){ renderBoatOptions(""); openSheet("boatSheet"); toast("First, choose the boat you're meeting."); return; }
+    $("cBoat").textContent=state.boat.name;
+    $("cCaptain").textContent=state.boat.who;
+    $("cPickup").textContent=state.pickup.name;
+    $("cPax").textContent=state.pax;
+    $("cEta").textContent=state.pickup.eta+" min";
+    $("cPrice").textContent="$"+state.pickup.fare;
+    setHomeView("confirm");
+  });
+
+  /* ================= bookings model ================= */
+  var bookings = load("bg_bookings", [
+    { id:"BG31X4", boat:"Miss Behavin'", who:"Captain Cruz", pickup:"Nixon Sandbar", when:"Last Saturday · 1:15 PM", pax:4, price:50, status:"past" }
+  ]);
+  var segMode="upcoming";
+  function renderBookings(){
+    var wrap=$("bookingsList"); wrap.innerHTML="";
+    var list=bookings.filter(function(b){ return segMode==="upcoming" ? b.status==="upcoming" : b.status==="past"; });
+    if(!list.length){
+      wrap.innerHTML = segMode==="upcoming"
+        ? '<div class="empty"><b>🛥️</b>No upcoming rides.<br>Book one from the Home tab — your crew is waiting.</div>'
+        : '<div class="empty"><b>🌊</b>No past rides yet.</div>';
+      return;
+    }
+    list.forEach(function(b){
+      var card=document.createElement("div");
+      card.className="bk-card";
+      card.innerHTML =
+        '<div class="bk-day"><span>'+esc(b.when)+'</span><span class="status-pill '+(b.status==="upcoming"?"ok":"done")+'">'+(b.status==="upcoming"?"CONFIRMED":"COMPLETED")+'</span></div>'+
+        '<div class="bk-rows">'+
+          '<div class="bk-row"><span>Pick-up</span><strong>'+esc(b.pickup)+'</strong></div>'+
+          '<div class="bk-row"><span>Going to</span><strong>'+esc(b.boat)+'<small style="display:block;color:var(--muted);font-weight:600">'+esc(b.who)+'</small></strong></div>'+
+          '<div class="bk-row"><span>Passengers</span><strong>'+b.pax+'</strong></div>'+
+          '<div class="bk-row"><span>'+(b.status==="upcoming"?"Flat rate":"Total paid")+'</span><strong>$'+b.price+'</strong></div>'+
+          '<div class="bk-row"><span>Booking ID</span><strong>#'+esc(b.id)+'</strong></div>'+
+        '</div>';
+      wrap.appendChild(card);
+    });
+  }
+  $("segUpcoming").addEventListener("click", function(){ segMode="upcoming"; segUI(); });
+  $("segPast").addEventListener("click", function(){ segMode="past"; segUI(); });
+  function segUI(){
+    $("segUpcoming").classList.toggle("on", segMode==="upcoming");
+    $("segPast").classList.toggle("on", segMode==="past");
+    $("segUpcoming").setAttribute("aria-selected", segMode==="upcoming");
+    $("segPast").setAttribute("aria-selected", segMode==="past");
+    renderBookings();
+  }
+
+  /* ================= messages ================= */
+  var messages = load("bg_msgs", [
+    { who:"them", text:"Hi! I'm on my way. See you soon.", at:"2:24 PM" },
+    { who:"me",   text:"Great, thank you!", at:"2:24 PM" },
+    { who:"them", text:"I'll meet you at the dock and text when I arrive.", at:"2:25 PM" }
+  ]);
+  function renderThread(){
+    var th=$("thread"); th.innerHTML='<div class="day-sep">TODAY</div>';
+    messages.forEach(function(m){
+      var d=document.createElement("div");
+      d.className="msg "+(m.who==="me"?"me":"them");
+      d.innerHTML=esc(m.text)+"<time>"+esc(m.at)+"</time>";
+      th.appendChild(d);
+    });
+  }
+  function nowTime(){
+    var d=new Date(), h=d.getHours(), m=d.getMinutes(), ap=h>=12?"PM":"AM";
+    h=h%12||12; return h+":"+(m<10?"0"+m:m)+" "+ap;
+  }
+  function pushMsg(who,text,silent){
+    messages.push({who:who,text:text,at:nowTime()});
+    store("bg_msgs",messages);
+    renderThread();
+    if(who==="them" && state.tab!=="messages"){ state.unread=true; updateUnread(); }
+    if(state.tab==="messages"){ window.scrollTo(0,document.body.scrollHeight); }
+    if(who==="them" && !silent && state.tab!=="messages") toast("💬 Jason: "+text);
+  }
+  function sendMsg(){
+    var v=$("msgInput").value.trim();
+    if(!v) return;
+    $("msgInput").value="";
+    pushMsg("me",v);
+    setTimeout(function(){ pushMsg("them","👍 Got it! See you soon.",true); if(state.tab==="messages") window.scrollTo(0,document.body.scrollHeight); },1300);
+  }
+  $("sendBtn").addEventListener("click", sendMsg);
+  $("msgInput").addEventListener("keydown", function(e){ if(e.key==="Enter") sendMsg(); });
+  $("callFromMsg").addEventListener("click", function(){ toast("Calling Jason… (demo)"); });
+
+  /* ================= tracking sim ================= */
+  var sim=null;
   function fare(){ return state.pickup.fare; }
 
-  function renderSummary(){
-    $("sumPickup").textContent = state.pickup.name;
-    $("sumBoat").textContent = state.boat ? state.boat.name : "Choose a boat";
-    $("sumEta").textContent = state.pickup.eta + " min";
-    $("paxCount").textContent = state.pax;
-    $("sumPrice").textContent = "$" + fare();
-    $("bookBtn").disabled = !state.boat;
-    $("bookBtn").textContent = state.boat ? ("Book my ride to " + state.boat.name) : "Book my ride";
-  }
-
-  /* ---------- views ---------- */
-  function show(view){
-    $("viewBook").classList.toggle("hidden", view !== "book");
-    $("viewTrack").classList.toggle("hidden", view !== "track");
-    $("viewDone").classList.toggle("hidden", view !== "done");
-    if(view !== "book"){
-      window.scrollTo({ top: document.querySelector(".app").offsetTop - 70, behavior:"smooth" });
-    }
-  }
-
-  /* ---------- tracking simulation ---------- */
-  var sim = null;
+  $("bookNowBtn").addEventListener("click", function(){
+    state.bookingId="BG"+Math.random().toString(36).slice(2,7).toUpperCase();
+    bookings.unshift({
+      id:state.bookingId, boat:state.boat.name, who:state.boat.who,
+      pickup:state.pickup.name, when:"Today · now", pax:state.pax, price:fare(), status:"upcoming"
+    });
+    store("bg_bookings",bookings);
+    startTrip();
+    toast("Ride confirmed · #"+state.bookingId);
+    setTimeout(function(){ pushMsg("them","Hi! I'm on my way to "+state.pickup.name+". See you soon."); },1800);
+  });
 
   function startTrip(){
-    var b = state.boat;
-    $("charterTag").textContent = b.name.toUpperCase();
-    $("capName").textContent = SHUTTLE_CAPTAIN.name;
-    $("capAvatar").textContent = SHUTTLE_CAPTAIN.name.charAt(0);
-    $("capBoat").textContent = SHUTTLE_CAPTAIN.rating + " ★ (" + SHUTTLE_CAPTAIN.trips + ") · " + SHUTTLE_CAPTAIN.vessel + " · Licensed & insured";
-    state.speed = 1;
-    $("speedBtn").textContent = "Speed up demo ×4";
-
-    sim = {
-      phase: 1,                          // 1 = captain to dock, 2 = dock to charter
-      t: 0,
-      dur1: 26, dur2: 34,                // seconds at 1× speed
-      last: null,
-      wakeAt: 0,
-      you:     { x: 16, y: 72 },
-      shuttle: { x: 4,  y: 30 },
-      start:   { x: 4,  y: 30 },
-      charter: { x: 80, y: 26, baseX: 80, baseY: 26 },
-      raf: 0
+    $("charterTag").textContent=state.boat.name.toUpperCase();
+    $("destLine").textContent="Heading to "+state.boat.name+" · "+state.boat.who;
+    $("bookingRef").textContent="#"+state.bookingId;
+    state.speed=1; $("speedBtn").textContent="Demo ×4 speed";
+    sim={
+      phase:1, t:0, dur1:24, dur2:32, last:null, wakeAt:0,
+      you:{x:16,y:74}, start:{x:2,y:26},
+      charter:{x:80,y:24,baseX:80,baseY:24},
+      raf:0
     };
-    setPhaseCopy();
-    sim.raf = requestAnimationFrame(tick);
-    show("track");
+    $("phaseLabel").textContent="Arriving in";
+    setHomeView("track");
+    sim.raf=requestAnimationFrame(tick);
   }
-
-  function setPhaseCopy(){
-    var b = state.boat;
-    if(sim.phase === 1){
-      $("phaseTag").textContent = "CAPTAIN ON THE WAY";
-      $("phaseTitle").textContent = SHUTTLE_CAPTAIN.name + " is heading to your dock";
-      $("phaseCopy").textContent = "Pickup at " + state.pickup.name + ". Booking " + sim.bookingId + " · " + state.pax + " passenger" + (state.pax>1?"s":"") + " · $" + fare() + " flat per trip.";
-      $("etaUnit").textContent = "until pickup";
-    } else {
-      $("phaseTag").textContent = "EN ROUTE TO " + b.name.toUpperCase();
-      $("phaseTitle").textContent = "Heading to " + b.name + " · Capt. " + b.captain;
-      $("phaseCopy").textContent = b.name + " is a moving target. " + SHUTTLE_CAPTAIN.name + " is locked onto its live GPS position.";
-      $("etaUnit").textContent = "until you're aboard";
-    }
-  }
-
   function fmt(sec){
-    sec = Math.max(0, Math.ceil(sec));
-    var m = Math.floor(sec/60), s = sec % 60;
-    return m + ":" + (s < 10 ? "0"+s : s);
+    sec=Math.max(0,Math.ceil(sec));
+    var m=Math.floor(sec/60), s=sec%60;
+    return m+":"+(s<10?"0"+s:s);
   }
-
-  function place(id, x, y){
-    var el = $(id);
-    el.style.left = x + "%";
-    el.style.top  = y + "%";
+  function place(id,x,y){ var el=$(id); el.style.left=x+"%"; el.style.top=y+"%"; }
+  function drawRoute(a,b){
+    var card=$("mapCard"), w=card.clientWidth, h=card.clientHeight;
+    var x1=a.x/100*w, y1=a.y/100*h, x2=b.x/100*w, y2=b.y/100*h;
+    var len=Math.hypot(x2-x1,y2-y1), ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+    var r=$("routeLine");
+    r.style.left=x1+"px"; r.style.top=y1+"px"; r.style.width=len+"px"; r.style.transform="rotate("+ang+"deg)";
   }
-
-  function drawRoute(a, b){
-    var card = $("mapCard");
-    var w = card.clientWidth, h = card.clientHeight;
-    var x1 = a.x/100*w, y1 = a.y/100*h, x2 = b.x/100*w, y2 = b.y/100*h;
-    var len = Math.hypot(x2-x1, y2-y1);
-    var ang = Math.atan2(y2-y1, x2-x1) * 180/Math.PI;
-    var r = $("routeLine");
-    r.style.left = x1 + "px";
-    r.style.top = y1 + "px";
-    r.style.width = len + "px";
-    r.style.transform = "rotate(" + ang + "deg)";
+  function dropWake(x,y){
+    var card=$("mapCard"), w=document.createElement("span");
+    w.className="wake"; w.style.left=x+"%"; w.style.top=y+"%";
+    card.appendChild(w); setTimeout(function(){ w.remove(); },1500);
   }
-
-  function dropWake(x, y){
-    var card = $("mapCard");
-    var w = document.createElement("span");
-    w.className = "wake";
-    w.style.left = x + "%";
-    w.style.top = y + "%";
-    card.appendChild(w);
-    setTimeout(function(){ w.remove(); }, 1500);
-  }
-
   function tick(now){
     if(!sim) return;
-    if(sim.last == null) sim.last = now;
-    var dt = (now - sim.last)/1000 * state.speed;
-    sim.last = now;
-    sim.t += dt;
+    if(sim.last==null) sim.last=now;
+    var dt=(now-sim.last)/1000*state.speed; sim.last=now; sim.t+=dt;
 
-    // charter boat drifts — the destination is alive
-    var driftT = now/1000;
-    sim.charter.x = sim.charter.baseX + Math.sin(driftT*0.35)*4 + driftT*0.0;
-    sim.charter.y = sim.charter.baseY + Math.cos(driftT*0.27)*5;
+    var driftT=now/1000;
+    sim.charter.x=sim.charter.baseX+Math.sin(driftT*0.35)*4;
+    sim.charter.y=sim.charter.baseY+Math.cos(driftT*0.27)*5;
 
-    var dur = sim.phase === 1 ? sim.dur1 : sim.dur2;
-    var p = Math.min(1, sim.t/dur);
-    var ease = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+    var dur=sim.phase===1?sim.dur1:sim.dur2;
+    var p=Math.min(1,sim.t/dur);
+    var ease=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    var from=sim.phase===1?sim.start:sim.you;
+    var to=sim.phase===1?sim.you:sim.charter;
+    var sx=from.x+(to.x-from.x)*ease;
+    var sy=from.y+(to.y-from.y)*ease+Math.sin(now/300)*0.4;
 
-    var from = sim.phase === 1 ? sim.start : sim.you;
-    var to   = sim.phase === 1 ? sim.you   : sim.charter;
+    place("shuttleMarker",sx,sy);
+    place("youMarker",sim.you.x,sim.you.y);
+    place("charterMarker",sim.charter.x,sim.charter.y);
+    drawRoute({x:sx,y:sy},to);
+    if(now>sim.wakeAt&&p>0.02&&p<0.99){ dropWake(sx-1.2,sy+1.4); sim.wakeAt=now+280; }
 
-    var sx = from.x + (to.x - from.x)*ease;
-    var sy = from.y + (to.y - from.y)*ease + Math.sin(now/300)*0.4;
+    $("etaBig").textContent=fmt(dur-sim.t);
+    var total=sim.dur1+sim.dur2;
+    var done=sim.phase===1?sim.t:sim.dur1+sim.t;
+    $("progressFill").style.width=Math.min(100,done/total*100)+"%";
 
-    place("shuttleMarker", sx, sy);
-    place("youMarker", sim.you.x, sim.you.y);
-    place("charterMarker", sim.charter.x, sim.charter.y);
-    drawRoute({x:sx,y:sy}, to);
-
-    if(now > sim.wakeAt && p > 0.02 && p < 0.99){
-      dropWake(sx - 1.5, sy + 1.5);
-      sim.wakeAt = now + 260;
+    if(p>=1){
+      if(sim.phase===1){
+        sim.phase=2; sim.t=0;
+        $("phaseLabel").textContent="On board · arriving in";
+        toast("You're aboard! Heading to "+state.boat.name+" 🌊");
+        pushMsg("them","Picked up! Locked onto "+state.boat.name+"'s live GPS.",true);
+      } else { finishTrip(); return; }
     }
-
-    $("etaBig").textContent = fmt((dur - sim.t) / 1);
-    var total = sim.dur1 + sim.dur2;
-    var done = sim.phase === 1 ? sim.t : sim.dur1 + sim.t;
-    $("progressFill").style.width = Math.min(100, done/total*100) + "%";
-
-    if(p >= 1){
-      if(sim.phase === 1){
-        sim.phase = 2;
-        sim.t = 0;
-        setPhaseCopy();
-        toast("You're aboard! Heading to " + state.boat.name + " 🌊");
-      } else {
-        finishTrip();
-        return;
-      }
-    }
-    sim.raf = requestAnimationFrame(tick);
+    sim.raf=requestAnimationFrame(tick);
   }
-
   function finishTrip(){
-    cancelAnimationFrame(sim.raf);
-    sim = null;
-    $("doneTitle").textContent = "You've arrived!";
-    $("doneSub").textContent = "Enjoy your time on " + state.boat.name + ". Your friends are waiting.";
-    state.rated = 0;
-    state.tip = 0;
-    renderTotal();
-    renderTips();
-    renderStars();
-    $("rateNote").textContent = "";
-    show("done");
+    cancelAnimationFrame(sim.raf); sim=null;
+    // move booking to past
+    for(var i=0;i<bookings.length;i++){
+      if(bookings[i].id===state.bookingId){ bookings[i].status="past"; bookings[i].when="Today"; break; }
+    }
+    store("bg_bookings",bookings);
+    state.tip=0; state.rated=0;
+    $("doneSub").textContent="Enjoy your time on "+state.boat.name+".";
+    renderTotal(); renderTips(); renderStars();
+    $("rateNote").textContent="";
+    setHomeView("done");
   }
+  function stopTrip(){
+    if(sim){ cancelAnimationFrame(sim.raf); sim=null; }
+    // remove upcoming booking
+    bookings=bookings.filter(function(b){ return b.id!==state.bookingId; });
+    store("bg_bookings",bookings);
+    setHomeView("book");
+  }
+  $("trackBack").addEventListener("click", function(){ setHomeView("book"); toast("Ride continues — reopen it from Home anytime."); });
+  $("speedBtn").addEventListener("click", function(){
+    state.speed=state.speed===1?4:1;
+    $("speedBtn").textContent=state.speed===1?"Demo ×4 speed":"Real-time speed";
+  });
+  $("cancelBtn").addEventListener("click", function(){ stopTrip(); toast("Ride cancelled — no charge."); });
+  $("callCapBtn").addEventListener("click", function(){ toast("Calling Jason… (demo)"); });
+  $("msgCapBtn").addEventListener("click", function(){ setTab("messages"); });
 
-  function renderTotal(){
-    $("doneTotal").textContent = "$" + (fare() + state.tip);
-  }
+  /* ================= done screen ================= */
+  function renderTotal(){ $("doneTotal").textContent="$"+(fare()+state.tip); }
   function renderTips(){
     $("tipRow").querySelectorAll(".tip").forEach(function(b){
-      b.classList.toggle("on", Number(b.dataset.tip) === state.tip);
+      b.classList.toggle("on", Number(b.dataset.tip)===state.tip);
     });
   }
-
-  function stopTrip(){
-    if(sim){ cancelAnimationFrame(sim.raf); sim = null; }
-    show("book");
-  }
-
-  /* ---------- stars ---------- */
   function renderStars(){
-    var btns = $("stars").querySelectorAll("button");
-    btns.forEach(function(b){
-      b.classList.toggle("on", Number(b.dataset.v) <= state.rated);
+    $("stars").querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on", Number(b.dataset.v)<=state.rated);
     });
   }
-
-  /* ---------- toast ---------- */
-  var toastTimer = null;
-  function toast(msg){
-    var t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
-  }
-
-  /* ---------- wire up ---------- */
-  $("boatSearch").addEventListener("input", function(e){ renderBoats(e.target.value); });
-
-  $("minusBtn").addEventListener("click", function(){
-    if(state.pax > 1){ state.pax--; renderSummary(); }
-  });
-  $("plusBtn").addEventListener("click", function(){
-    if(state.pax < MAX_PAX){ state.pax++; renderSummary(); }
-    else toast("Max " + MAX_PAX + " passengers per shuttle.");
-  });
-
-  $("bookBtn").addEventListener("click", function(){
-    if(!state.boat) return;
-    var id = "BG" + Math.random().toString(36).slice(2,7).toUpperCase();
-    startTrip();
-    sim.bookingId = id;
-    setPhaseCopy();
-    toast("Ride confirmed · " + id);
-  });
-
-  $("speedBtn").addEventListener("click", function(){
-    state.speed = state.speed === 1 ? 4 : 1;
-    $("speedBtn").textContent = state.speed === 1 ? "Speed up demo ×4" : "Back to real-time speed";
-  });
-
-  $("cancelBtn").addEventListener("click", function(){
-    stopTrip();
-    toast("Ride cancelled — no charge.");
-  });
-
-  $("callBtn").addEventListener("click", function(){
-    toast("Calling " + SHUTTLE_CAPTAIN.name + "… (demo)");
-  });
-
-  $("msgBtn").addEventListener("click", function(){
-    toast(SHUTTLE_CAPTAIN.name + ': "Hi! I\'m on my way. See you soon." (demo)');
-  });
-
-  $("againBtn").addEventListener("click", function(){
-    state.boat = null;
-    $("boatSearch").value = "";
-    renderBoats("");
-    renderSummary();
-    show("book");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
   $("stars").addEventListener("click", function(e){
-    var b = e.target.closest("button");
-    if(!b) return;
-    state.rated = Number(b.dataset.v);
-    renderStars();
-    $("rateNote").textContent = state.rated === 5
-      ? "⭐ Thanks! " + SHUTTLE_CAPTAIN.name + " appreciates it."
-      : "Thanks for the feedback — we read every rating.";
+    var b=e.target.closest("button"); if(!b) return;
+    state.rated=Number(b.dataset.v); renderStars();
+    $("rateNote").textContent = state.rated===5 ? "⭐ Thanks! Jason appreciates it." : "Thanks — we read every rating.";
   });
-
   $("tipRow").addEventListener("click", function(e){
-    var b = e.target.closest(".tip");
-    if(!b) return;
-    var v = Number(b.dataset.tip);
-    state.tip = state.tip === v ? 0 : v;
-    renderTips();
-    renderTotal();
-    toast(state.tip ? ("Tip added: $" + state.tip + " for " + SHUTTLE_CAPTAIN.name + " 🙏") : "Tip removed.");
+    var b=e.target.closest(".tip"); if(!b) return;
+    var v=Number(b.dataset.tip);
+    state.tip=state.tip===v?0:v;
+    renderTips(); renderTotal();
+    toast(state.tip?("Tip added: $"+state.tip+" for Jason 🙏"):"Tip removed.");
+  });
+  $("doneBtn").addEventListener("click", function(){
+    state.boat=null; renderBookingCard(); setHomeView("book");
+    toast("See you on the water! 🌊");
+  });
+  $("againBtn").addEventListener("click", function(){
+    setHomeView("book");
+    toast("Same boat is still selected — just tap Find My Ride.");
   });
 
-  var acceptBtn = $("acceptBtn");
-  if(acceptBtn){
-    acceptBtn.addEventListener("click", function(){
-      acceptBtn.textContent = "Accepted ✓";
-      acceptBtn.disabled = true;
-      acceptBtn.style.opacity = ".6";
-      toast("Ride accepted — Ashley is being notified.");
-    });
-  }
-
-  $("copyBtn").addEventListener("click", function(){
-    var done = function(){ toast("Invite code BG-7824 copied."); };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText("BG-7824").then(done, done);
-    } else { done(); }
+  /* ================= my boat ================= */
+  $("copyCodeBtn").addEventListener("click", function(){
+    var done=function(){ toast("Invite code BG-7824 copied."); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText("BG-7824").then(done,done); }
+    else done();
+  });
+  $("shareCodeBtn").addEventListener("click", function(){
+    if(navigator.share){
+      navigator.share({title:"Boat Goat", text:"Meet me on the water! Enter my Boat Goat code: BG-7824"}).catch(function(){});
+    } else toast("Share this code with your guests: BG-7824");
   });
 
-  $("helpBtn").addEventListener("click", function(){
-    toast("Demo support: (305) 555-BOAT");
-  });
+  /* ================= profile ================= */
+  $("msgFromProfile").addEventListener("click", function(){ setTab("messages"); });
+  $("rowTrips").addEventListener("click", function(){ setTab("bookings"); });
+  $("rowPayment").addEventListener("click", function(){ toast("Payments coming soon — demo."); });
+  $("rowSupport").addEventListener("click", function(){ toast("Support: (305) 555-BOAT"); });
 
-  window.addEventListener("resize", function(){
-    if(sim){ /* route redraws next frame */ }
-  });
-
-  /* ---------- init ---------- */
-  renderPickups();
-  renderBoats("");
-  renderSummary();
+  /* ================= init ================= */
+  renderBookingCard();
+  renderThread();
+  segUI();
 })();
 </script>
 </body>

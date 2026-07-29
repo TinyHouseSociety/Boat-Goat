@@ -2,53 +2,56 @@
 
 **The easiest way to get to your boat.**
 
-Boat Goat is a water-shuttle booking experience — like a rideshare, but simpler,
-because the destination is always your friends' charter boat. You only make two
+Boat Goat is an app-style water-shuttle booking experience — like a rideshare, but
+simpler, because the destination is always your friends' charter boat. You make two
 decisions: *where you're standing* and *which boat you're meeting*. The boat is a
 live, moving GPS target, and the shuttle chases it.
 
-## What's in this demo
+## The app
 
-A single self-contained page (`index.html`) — no build step, no dependencies, no backend required:
+A single self-contained page (`index.html`) that looks and works like a native app —
+no build step, no dependencies, no backend required:
 
-- **Five fixed pickup docks** — tap to select, no typing
-- **Boat search** by boat name, host, captain, or invite code
-- **Passenger picker** (1–8) — pricing is a flat rate per trip, set by pickup point ($45–$65), never per person
-- **Booking confirmation** with booking ID and assigned captain
-- **Animated live tracking** — two phases: captain to your dock, then dock to the
-  charter boat, which *drifts on the map while you chase it*
-- **Trip completion** with tappable star rating
-- **Tip + rating** on the trip-complete screen
-- **Charter-host section** with a copyable invite code
-- **Host & captain dashboard previews**, benefits, flat-rate pricing table, FAQ
-- How-it-works, safety, light + dark themes, fully mobile-responsive
+- **Bottom tab bar** — Home, Bookings, My Boat, Messages, Profile
+- **Home**: water hero + compact booking card (pick-up location, going-to boat with
+  "Boat is live on the map," passenger stepper, Find My Ride)
+- **Pick-up sheet**: five tap-to-select locations with flat rates and ETAs
+- **Boat sheet**: search by boat/host/captain, or enter an invite code (auto-matches)
+- **Confirm Trip**: boat card, pick-up, passengers, ETA, flat-rate price,
+  "prices are per trip, not per person," Book Now with secure-checkout note
+- **On the way**: Your Captain card (Jason, ★4.9, Boston Whaler 32ft) with call and
+  message buttons, animated live map where the destination boat *drifts while the
+  shuttle chases it*, countdown, progress bar, cancel
+- **Trip Complete**: You've arrived! — total, star rating, tips, Done / book-again
+- **Bookings**: Upcoming/Past segmented tabs, rides persist in localStorage
+- **My Boat** (charter hosts): invite code BG-7824 with copy + native share, live
+  inbound-guest dashboard, flat-rate table
+- **Messages**: working chat thread with your captain (auto-messages during the
+  ride, unread badge on the tab)
+- **Profile**: captain profile with stats, plus trip history and support rows
+- Hamburger menu: how it works, pricing, safety, FAQ, contact
+- Light + dark themes; centers into a phone-width frame on desktop
 
 ## Try it
 
-Open `index.html` in any browser, or serve it:
+Open `index.html` in any browser (best on a phone), or serve it:
 
 ```bash
 python3 -m http.server 8000
-# then visit http://localhost:8000
 ```
 
 ### Demo data
 
-| Boat | Captain | Invite code |
-|------|---------|-------------|
-| Sea La Vie | Mike | `BG-7824` |
-| Miss Behavin' | Cruz | `BG-2948` |
-| Island Time | Tom | `BG-1138` |
-| Good Times | Nina | `BG-4402` |
+| Boat | Shown as | Invite code |
+|------|----------|-------------|
+| Sea La Vie | Captain Mike | `BG-7824` |
+| Island Time | Captain Tom | `BG-1138` |
+| Good Times | Host: Jessica | `BG-4402` |
+| Miss Behavin' | Captain Cruz | `BG-2948` |
 
 Your shuttle captain is always **Jason** (4.9 ★, Boston Whaler 32ft).
-
-Search any of those names or codes in step 2, book, then use **Speed up demo ×4**
-to watch the full trip play out.
+Flat rates: Haulover $45 · Nixon $50 · Bayside $55 · Miami Beach $60 · Coconut Grove $65.
 
 ## Deploy
 
-It's one static file — deploy anywhere:
-
-- **GitHub Pages**: Settings → Pages → deploy from branch, root folder
-- **Vercel / Netlify**: import the repo, no configuration needed
+One static file — GitHub Pages, Vercel, or Netlify with zero configuration.
