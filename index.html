@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="description" content="Boat Goat — the easiest way to get back to your boat. Pick a dock, find your friends' charter, and track your licensed captain live." />
 <meta name="theme-color" content="#0B2239" />
-<title>Boat Goat — Get Back to Your Boat</title>
+<title>Boat Goat — The Easiest Way to Get to Your Boat</title>
 <style>
 :root{
   --paper:#F7FBFE;
@@ -115,8 +115,8 @@ img{max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
 .brand-mark{
   width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:var(--coral);font-size:21px;
-  box-shadow:0 6px 16px rgba(255,122,61,.35);
+  background:var(--btn-ink);font-size:21px;
+  box-shadow:0 6px 16px rgba(11,34,57,.22);
 }
 .topnav{display:none;gap:26px}
 .topnav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
@@ -276,7 +276,7 @@ h1{
 .big-eta{font-size:54px;font-weight:800;letter-spacing:-.05em;margin:10px 0 0;font-variant-numeric:tabular-nums;line-height:1}
 .big-eta small{font-size:16px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px}
 .progress-rail{height:8px;border-radius:999px;background:var(--wash);margin:18px 0 4px;overflow:hidden}
-.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--marine),var(--live));transition:width .4s linear}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:var(--marine);transition:width .4s linear}
 .captain-card{
   display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
   border-radius:16px;padding:13px;margin:16px 0 6px;
@@ -343,10 +343,66 @@ h1{
 .safety strong{font-size:16px}
 .safety span{color:var(--muted);font-size:14px}
 
+/* tip chips */
+.tip-row{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tip{
+  border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+  padding:10px 18px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;
+}
+.tip.on{border-color:var(--marine);background:var(--marine-soft);color:var(--marine)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;max-width:280px;margin:0 auto 18px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.total-row span{color:var(--muted);font-size:14px}
+.total-row strong{font-size:24px;font-variant-numeric:tabular-nums}
+
+/* benefits */
+.benefits{display:grid;gap:12px}
+.benefit{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;display:grid;gap:4px}
+.benefit strong{font-size:15.5px}
+.benefit span{color:var(--muted);font-size:13.5px}
+
+/* pricing table */
+.price-table{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.price-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.price-line:last-child{border-bottom:0}
+.price-line span{font-weight:600;font-size:15px}
+.price-line small{color:var(--muted);display:block;font-weight:500}
+.price-line strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* dashboards */
+.dash-grid{display:grid;gap:14px}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dash-head h3{margin:0;font-size:17px}
+.request{
+  display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
+  border-radius:14px;padding:13px;margin-bottom:9px;
+}
+.request .meta{display:grid;gap:2px;min-width:0}
+.request .meta strong{font-size:15px}
+.request .meta small{color:var(--muted);font-size:12.5px}
+.request .eta-chip{margin-left:auto;flex:none;font-weight:800;font-size:13px;color:var(--marine);font-variant-numeric:tabular-nums;white-space:nowrap}
+.accept-btn{
+  margin-left:auto;flex:none;border:0;background:var(--live);color:#fff;
+  border-radius:11px;padding:11px 16px;font-weight:800;font-size:14px;
+}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.stat{background:var(--wash);border-radius:13px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:11.5px}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:760px}
+.faq details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--muted);font-weight:400;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 0 16px;color:var(--muted);font-size:14.5px}
+
 footer{
   text-align:center;color:var(--muted);font-size:13px;
   padding:30px 20px 44px;border-top:1px solid var(--line);margin-top:20px;
 }
+footer b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
 
 /* toast */
 .toast{
@@ -375,6 +431,8 @@ footer{
   .steps{grid-template-columns:repeat(3,1fr)}
   .hosts{grid-template-columns:1fr auto;align-items:center;padding:44px}
   .safety{grid-template-columns:repeat(3,1fr)}
+  .benefits{grid-template-columns:repeat(3,1fr)}
+  .dash-grid{grid-template-columns:1fr 1fr;align-items:start}
 }
 @media (min-width:1020px){
   .book-grid{grid-template-columns:1.1fr 1.1fr .9fr}
@@ -391,18 +449,19 @@ footer{
   </a>
   <nav class="topnav" aria-label="Main">
     <a href="#how">How it works</a>
-    <a href="#hosts">For charter hosts</a>
-    <a href="#safety">Safety</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#hosts">Hosts &amp; captains</a>
+    <a href="#faq">FAQ</a>
   </nav>
   <button class="help-btn" id="helpBtn" type="button">Help</button>
 </header>
 
 <section class="hero" id="top">
-  <span class="eyebrow">The water shuttle to your friends</span>
-  <h1>The easiest way to get back to your boat.</h1>
-  <p class="sub">Pick a dock. Tell us which boat you're meeting. We bring you straight to its live location — even while it's moving.</p>
+  <span class="eyebrow">Skip the dock. Find your crew.</span>
+  <h1>The easiest way to get to your boat.</h1>
+  <p class="sub">Fast. Safe. On the water. Tap a pickup point, tell us which boat you're meeting, and we bring you straight to its live location — even while it's moving.</p>
   <div class="trust-row">
-    <span><b>✓</b> Flat rates</span>
+    <span><b>✓</b> Flat rates — no surge, ever</span>
     <span><b>✓</b> Licensed captains</span>
     <span><b>✓</b> Live boat tracking</span>
   </div>
@@ -446,11 +505,11 @@ footer{
       </div>
       <div class="sum-row"><span>Captain arrives in</span><strong id="sumEta">—</strong></div>
       <div class="price-row">
-        <span>Flat rate</span>
-        <strong id="sumPrice">$47</strong>
+        <span>Flat rate · per trip</span>
+        <strong id="sumPrice">$45</strong>
       </div>
       <button class="cta" id="bookBtn" type="button" disabled>Book my ride</button>
-      <small class="fine">No surge. No surprise fees. Your destination is your boat's <b>live</b> location.</small>
+      <small class="fine">Prices are per trip, not per person. No surge, no surprise fees. Your destination is your boat's <b>live</b> location.</small>
     </section>
   </div>
 
@@ -483,6 +542,7 @@ footer{
       </div>
 
       <div class="track-actions">
+        <button class="ghost" id="msgBtn" type="button">Message captain</button>
         <button class="cta" id="speedBtn" type="button">Speed up demo ×4</button>
         <button class="ghost" id="cancelBtn" type="button">Cancel ride</button>
       </div>
@@ -493,8 +553,9 @@ footer{
   <div class="hidden" id="viewDone">
     <section class="panel done-card">
       <div class="check" aria-hidden="true">✓</div>
-      <h2 id="doneTitle">You made it to Sea La Vie!</h2>
-      <p>Your friends are waiting. Have an amazing day on the water.</p>
+      <h2 id="doneTitle">You've arrived!</h2>
+      <p id="doneSub">Enjoy your time on Sea La Vie. Your friends are waiting.</p>
+      <div class="total-row"><span>Total · flat rate</span><strong id="doneTotal">$45</strong></div>
       <div class="stars" id="stars" role="group" aria-label="Rate your captain">
         <button type="button" data-v="1" aria-label="1 star">★</button>
         <button type="button" data-v="2" aria-label="2 stars">★</button>
@@ -503,7 +564,12 @@ footer{
         <button type="button" data-v="5" aria-label="5 stars">★</button>
       </div>
       <p class="rate-note" id="rateNote"></p>
-      <button class="cta" id="againBtn" type="button">Book another ride</button>
+      <div class="tip-row" id="tipRow" role="group" aria-label="Tip your captain">
+        <button class="tip" type="button" data-tip="5">Tip $5</button>
+        <button class="tip" type="button" data-tip="10">Tip $10</button>
+        <button class="tip" type="button" data-tip="20">Tip $20</button>
+      </div>
+      <button class="cta" id="againBtn" type="button">Need a return ride? Book again</button>
     </section>
   </div>
 </main>
@@ -534,18 +600,92 @@ footer{
   </div>
 </section>
 
+<!-- BENEFITS -->
+<section class="section" id="benefits">
+  <div class="section-head">
+    <span class="eyebrow">Made for the water</span>
+    <h2>Why boaters choose Boat Goat.</h2>
+  </div>
+  <div class="benefits">
+    <div class="benefit"><strong>Licensed captains</strong><span>Background checked, insured, and reviewed before their first pickup.</span></div>
+    <div class="benefit"><strong>Real-time tracking</strong><span>Watch your captain arrive, then follow the route live on the map.</span></div>
+    <div class="benefit"><strong>Flat pricing</strong><span>One price per trip, not per person. No surge. No surprises. Ever.</span></div>
+    <div class="benefit"><strong>Safe boarding</strong><span>Fixed docks with easy step-aboard pickup — no swimming out to anything.</span></div>
+    <div class="benefit"><strong>Live boat GPS</strong><span>Your destination updates continuously, so a moving boat is never a problem.</span></div>
+    <div class="benefit"><strong>No guesswork</strong><span>No addresses, no coordinates. Just a boat name or a code your host texted you.</span></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-head">
+    <span class="eyebrow">Flat rates · No surge pricing</span>
+    <h2>One price per trip. Any boat. Any time.</h2>
+    <p class="lead">Your fare depends only on where we pick you up. Prices are per trip, not per person — split it with your crew.</p>
+  </div>
+  <div class="price-table">
+    <div class="price-line"><span>Haulover Sandbar<small>→ your boat's live location</small></span><strong>$45</strong></div>
+    <div class="price-line"><span>Nixon Sandbar<small>→ your boat's live location</small></span><strong>$50</strong></div>
+    <div class="price-line"><span>Bayside Marina<small>→ your boat's live location</small></span><strong>$55</strong></div>
+    <div class="price-line"><span>Miami Beach Marina<small>→ your boat's live location</small></span><strong>$60</strong></div>
+    <div class="price-line"><span>Coconut Grove Marina<small>→ your boat's live location</small></span><strong>$65</strong></div>
+  </div>
+</section>
+
 <!-- HOSTS -->
 <section class="section" id="hosts">
   <div class="hosts">
     <div>
       <span class="eyebrow">For charter hosts</span>
       <h2>Give every guest one simple code.</h2>
-      <p class="lead">Your charter gets a Boat Goat code linked to its live GPS location. Guests type it in and get delivered to you — wherever you've anchored.</p>
+      <p class="lead">Your charter gets a Boat Goat code linked to its live GPS location. Guests type it in and get delivered to you — wherever you've anchored. Share your unique code with friends. They book. You boat.</p>
     </div>
     <div class="code-card">
-      <small>YOUR BOAT GOAT CODE</small>
+      <small>YOUR INVITE CODE</small>
       <strong>BG-7824</strong>
-      <button class="copy-btn" id="copyBtn" type="button">Copy code</button>
+      <button class="copy-btn" id="copyBtn" type="button">Tap to copy</button>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARDS -->
+<section class="section" id="dashboards">
+  <div class="section-head">
+    <span class="eyebrow">Behind the scenes</span>
+    <h2>Hosts and captains see it all live.</h2>
+    <p class="lead">A preview of the host and captain dashboards included in the full platform.</p>
+  </div>
+  <div class="dash-grid">
+    <div class="panel">
+      <div class="dash-head"><h3>🛥️ Host dashboard — Sea La Vie</h3><span class="live-pill">LIVE</span></div>
+      <div class="request">
+        <span class="avatar">A</span>
+        <span class="meta"><strong>Ashley + 1</strong><small>Haulover Sandbar → Sea La Vie</small></span>
+        <span class="eta-chip">ETA 8 min</span>
+      </div>
+      <div class="request">
+        <span class="avatar">D</span>
+        <span class="meta"><strong>Derek + 3</strong><small>Bayside Marina → Sea La Vie</small></span>
+        <span class="eta-chip">ETA 21 min</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><strong>12</strong><span>Guests onboard</span></div>
+        <div class="stat"><strong>2</strong><span>Rides inbound</span></div>
+        <div class="stat"><strong>2:30</strong><span>Departure</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="dash-head"><h3>⚓ Captain dashboard — Jason</h3><span class="live-pill">ON DUTY</span></div>
+      <div class="request">
+        <span class="avatar">A</span>
+        <span class="meta"><strong>New pickup: Ashley</strong><small>Haulover Sandbar → Sea La Vie · 2 passengers</small></span>
+        <button class="accept-btn" id="acceptBtn" type="button">Accept</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><strong>12 yrs</strong><span>Experience</span></div>
+        <div class="stat"><strong>500+</strong><span>Trips</span></div>
+        <div class="stat"><strong>100%</strong><span>5-star rides</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -557,7 +697,40 @@ footer{
   <div><strong>Weather aware</strong><span>Rides pause automatically when conditions on the water aren't safe.</span></div>
 </section>
 
-<footer>© 2026 Boat Goat · The fastest way to reconnect with your group on the water · Demo experience</footer>
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-head">
+    <span class="eyebrow">Questions? We're here to help</span>
+    <h2>Frequently asked questions.</h2>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>How do I know which boat to pick?</summary>
+      <p>Search the boat's name (like "Sea La Vie"), the host or captain's name, or just enter the invite code your host texted you — like BG-7824. One tap and your destination is set.</p>
+    </details>
+    <details>
+      <summary>What if the boat moves after I book?</summary>
+      <p>That's the whole point of Boat Goat. Your destination is the boat's live GPS position, not an address. Your captain follows it continuously — even if your friends pull anchor and move to another sandbar.</p>
+    </details>
+    <details>
+      <summary>Is the price really flat?</summary>
+      <p>Yes. Your fare depends only on your pickup point, and it's per trip — not per person. No surge pricing, no hidden fees, no surprises. Ever.</p>
+    </details>
+    <details>
+      <summary>Where can I get picked up?</summary>
+      <p>At any of our five marked pickup points: Haulover Sandbar, Miami Beach Marina, Nixon Sandbar, Bayside Marina, and Coconut Grove Marina. More locations are coming.</p>
+    </details>
+    <details>
+      <summary>Are the captains licensed?</summary>
+      <p>Every Boat Goat captain is licensed, insured, and background checked before their first pickup — and rated by riders after every trip.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <b>Where good times come together. 🌊</b>
+  © 2026 Boat Goat · Questions? (305) 555-BOAT · Demo experience
+</footer>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -567,18 +740,21 @@ footer{
 
   /* ---------- data ---------- */
   var PICKUPS = [
-    { id:"haulover",      name:"Haulover Park Marina",  eta:8  },
-    { id:"miami-beach",   name:"Miami Beach Marina",    eta:11 },
-    { id:"nixon",         name:"Nixon Sandbar Pickup",  eta:14 },
-    { id:"bayside",       name:"Bayside Marina",        eta:9  },
-    { id:"coconut-grove", name:"Coconut Grove Marina",  eta:13 }
+    { id:"haulover",      name:"Haulover Sandbar",      eta:8,  fare:45 },
+    { id:"miami-beach",   name:"Miami Beach Marina",    eta:11, fare:60 },
+    { id:"nixon",         name:"Nixon Sandbar",         eta:14, fare:50 },
+    { id:"bayside",       name:"Bayside Marina",        eta:9,  fare:55 },
+    { id:"coconut-grove", name:"Coconut Grove Marina",  eta:13, fare:65 }
   ];
   var BOATS = [
-    { id:"sea-la-vie",  name:"Sea La Vie",  host:"Mike",    captain:"Jason", vessel:"Boston Whaler 230", rating:"4.9", code:"BG-7824", note:"Anchored near Haulover" },
-    { id:"island-time", name:"Island Time", host:"Tom",     captain:"Avery", vessel:"Sea Ray 290",       rating:"4.8", code:"BG-1138", note:"Cruising Biscayne Bay" },
-    { id:"good-times",  name:"Good Times",  host:"Jessica", captain:"Nina",  vessel:"Axopar 37",         rating:"5.0", code:"BG-4402", note:"At the sandbar" }
+    { id:"sea-la-vie",   name:"Sea La Vie",    host:"John & Sarah", captain:"Mike",  code:"BG-7824", note:"Leaving 2:30 PM · 12 guests" },
+    { id:"miss-behavin", name:"Miss Behavin'", host:"Dana",         captain:"Cruz",  code:"BG-2948", note:"Leaving 3:00 PM · 8 guests" },
+    { id:"island-time",  name:"Island Time",   host:"Jessica",      captain:"Tom",   code:"BG-1138", note:"Leaving 1:45 PM · 10 guests" },
+    { id:"good-times",   name:"Good Times",    host:"Jessica",      captain:"Nina",  code:"BG-4402", note:"At the sandbar · 6 guests" }
   ];
-  var BASE_FARE = 35, PER_PAX = 12, MAX_PAX = 8;
+  // Your shuttle captain — the person who actually picks you up
+  var SHUTTLE_CAPTAIN = { name:"Jason", rating:"4.9", trips:"128 trips", vessel:"Boston Whaler 32ft" };
+  var MAX_PAX = 8;
 
   /* ---------- state ---------- */
   var state = {
@@ -586,7 +762,8 @@ footer{
     boat: null,
     pax: 2,
     speed: 1,
-    rated: 0
+    rated: 0,
+    tip: 0
   };
 
   var $ = function(id){ return document.getElementById(id); };
@@ -632,7 +809,7 @@ footer{
       el.setAttribute("aria-pressed", String(!!state.boat && state.boat.id === b.id));
       el.innerHTML =
         '<span class="boat-thumb" aria-hidden="true">🛥️</span>' +
-        '<span class="meta"><strong>'+b.name+'</strong><small>Host '+b.host+' · Capt. '+b.captain+' · '+b.note+'</small></span>' +
+        '<span class="meta"><strong>'+b.name+'</strong><small>Capt. '+b.captain+' · '+b.note+'</small></span>' +
         '<span class="live-pill">LIVE</span>';
       el.addEventListener("click", function(){
         state.boat = b;
@@ -644,7 +821,7 @@ footer{
     });
   }
 
-  function fare(){ return BASE_FARE + (state.pax - 1) * PER_PAX; }
+  function fare(){ return state.pickup.fare; }
 
   function renderSummary(){
     $("sumPickup").textContent = state.pickup.name;
@@ -672,9 +849,9 @@ footer{
   function startTrip(){
     var b = state.boat;
     $("charterTag").textContent = b.name.toUpperCase();
-    $("capName").textContent = b.captain;
-    $("capAvatar").textContent = b.captain.charAt(0);
-    $("capBoat").textContent = b.rating + " ★ · " + b.vessel + " · Licensed & insured";
+    $("capName").textContent = SHUTTLE_CAPTAIN.name;
+    $("capAvatar").textContent = SHUTTLE_CAPTAIN.name.charAt(0);
+    $("capBoat").textContent = SHUTTLE_CAPTAIN.rating + " ★ (" + SHUTTLE_CAPTAIN.trips + ") · " + SHUTTLE_CAPTAIN.vessel + " · Licensed & insured";
     state.speed = 1;
     $("speedBtn").textContent = "Speed up demo ×4";
 
@@ -699,13 +876,13 @@ footer{
     var b = state.boat;
     if(sim.phase === 1){
       $("phaseTag").textContent = "CAPTAIN ON THE WAY";
-      $("phaseTitle").textContent = b.captain + " is heading to your dock";
-      $("phaseCopy").textContent = "Pickup at " + state.pickup.name + ". Booking " + sim.bookingId + " · " + state.pax + " passenger" + (state.pax>1?"s":"") + " · $" + fare() + " flat.";
+      $("phaseTitle").textContent = SHUTTLE_CAPTAIN.name + " is heading to your dock";
+      $("phaseCopy").textContent = "Pickup at " + state.pickup.name + ". Booking " + sim.bookingId + " · " + state.pax + " passenger" + (state.pax>1?"s":"") + " · $" + fare() + " flat per trip.";
       $("etaUnit").textContent = "until pickup";
     } else {
       $("phaseTag").textContent = "EN ROUTE TO " + b.name.toUpperCase();
-      $("phaseTitle").textContent = "You're aboard — chasing " + b.name;
-      $("phaseCopy").textContent = b.name + " is a moving target. Your captain is locked onto its live GPS position.";
+      $("phaseTitle").textContent = "Heading to " + b.name + " · Capt. " + b.captain;
+      $("phaseCopy").textContent = b.name + " is a moving target. " + SHUTTLE_CAPTAIN.name + " is locked onto its live GPS position.";
       $("etaUnit").textContent = "until you're aboard";
     }
   }
@@ -799,11 +976,24 @@ footer{
   function finishTrip(){
     cancelAnimationFrame(sim.raf);
     sim = null;
-    $("doneTitle").textContent = "You made it to " + state.boat.name + "!";
+    $("doneTitle").textContent = "You've arrived!";
+    $("doneSub").textContent = "Enjoy your time on " + state.boat.name + ". Your friends are waiting.";
     state.rated = 0;
+    state.tip = 0;
+    renderTotal();
+    renderTips();
     renderStars();
     $("rateNote").textContent = "";
     show("done");
+  }
+
+  function renderTotal(){
+    $("doneTotal").textContent = "$" + (fare() + state.tip);
+  }
+  function renderTips(){
+    $("tipRow").querySelectorAll(".tip").forEach(function(b){
+      b.classList.toggle("on", Number(b.dataset.tip) === state.tip);
+    });
   }
 
   function stopTrip(){
@@ -860,7 +1050,11 @@ footer{
   });
 
   $("callBtn").addEventListener("click", function(){
-    toast("Calling your captain… (demo)");
+    toast("Calling " + SHUTTLE_CAPTAIN.name + "… (demo)");
+  });
+
+  $("msgBtn").addEventListener("click", function(){
+    toast(SHUTTLE_CAPTAIN.name + ': "Hi! I\'m on my way. See you soon." (demo)');
   });
 
   $("againBtn").addEventListener("click", function(){
@@ -878,9 +1072,29 @@ footer{
     state.rated = Number(b.dataset.v);
     renderStars();
     $("rateNote").textContent = state.rated === 5
-      ? "⭐ Thanks! " + (state.boat ? state.boat.captain : "Your captain") + " appreciates it."
+      ? "⭐ Thanks! " + SHUTTLE_CAPTAIN.name + " appreciates it."
       : "Thanks for the feedback — we read every rating.";
   });
+
+  $("tipRow").addEventListener("click", function(e){
+    var b = e.target.closest(".tip");
+    if(!b) return;
+    var v = Number(b.dataset.tip);
+    state.tip = state.tip === v ? 0 : v;
+    renderTips();
+    renderTotal();
+    toast(state.tip ? ("Tip added: $" + state.tip + " for " + SHUTTLE_CAPTAIN.name + " 🙏") : "Tip removed.");
+  });
+
+  var acceptBtn = $("acceptBtn");
+  if(acceptBtn){
+    acceptBtn.addEventListener("click", function(){
+      acceptBtn.textContent = "Accepted ✓";
+      acceptBtn.disabled = true;
+      acceptBtn.style.opacity = ".6";
+      toast("Ride accepted — Ashley is being notified.");
+    });
+  }
 
   $("copyBtn").addEventListener("click", function(){
     var done = function(){ toast("Invite code BG-7824 copied."); };
