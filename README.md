@@ -52,7 +52,7 @@ python3 -m http.server 8000
 | Good Times | Host: Jessica | `BG-4402` |
 | Miss Behavin' | Captain Cruz | `BG-2948` |
 
-Your shuttle captain is always **Carmel** (4.9 ★, Boston Whaler 32ft), with a real profile photo.
+Your shuttle captain is always **Carmel** (4.9 ★, Boston Whaler 32ft), with an embedded profile photo. All boats and map markers are clean vector graphics — no emoji.
 Flat rates: Haulover $145 · Nixon $150 · Bayside $155 · Miami Beach $160 · Coconut Grove $165.
 
 ## Deploy
