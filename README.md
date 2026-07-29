@@ -2,26 +2,28 @@
 
 **The easiest way to get to your boat.**
 
-Boat Goat is a water-shuttle booking experience — like a rideshare, but simpler,
-because the destination is always your friends' charter boat. You only make two
-decisions: *where you're standing* and *which boat you're meeting*. The boat is a
-live, moving GPS target, and the shuttle chases it.
+Boat Goat is an Uber-style water shuttle for Miami. Instead of requesting a ride
+to an address, you request a ride to a **live charter boat** out on Biscayne Bay.
+You only make two decisions: *where you're standing* and *who you're meeting*.
+The destination is a moving GPS target, and the shuttle chases it.
 
 ## What's in this demo
 
 A single self-contained page (`index.html`) — no build step, no dependencies, no backend required:
 
-- **Five fixed pickup docks** — tap to select, no typing
-- **Boat search** by boat name, host, captain, or invite code
-- **Passenger picker** (1–8) — pricing is a flat rate per trip, set by pickup point ($45–$65), never per person
-- **Booking confirmation** with booking ID and assigned captain
-- **Animated live tracking** — two phases: captain to your dock, then dock to the
-  charter boat, which *drifts on the map while you chase it*
-- **Trip completion** with tappable star rating
-- **Tip + rating** on the trip-complete screen
-- **Charter-host section** with a copyable invite code
-- **Host & captain dashboard previews**, benefits, flat-rate pricing table, FAQ
-- How-it-works, safety, light + dark themes, fully mobile-responsive
+- **Five fixed Miami pickup points** — Haulover Sandbar, Miami Beach Marina,
+  Nixon Sandbar, Bayside Marina, Coconut Grove Marina. Tap to select, no typing.
+- **Boat search** by boat name, host name, or invite code
+- **Passenger picker** (1–8) with automatic **flat-rate pricing** per pickup point
+  ($40–$65) — no surge, never per person
+- **Booking confirmation** with assigned captain, ETA, and price
+- **Simulated live tracking** on a canvas-drawn Biscayne Bay map — the captain
+  runs to your pickup, then chases the charter boat *while it drifts across the bay*
+- **Trip-progress steps**, arrival screen, tappable star rating and tip
+- **Host dashboard** ("My Boat") with copyable invite code, guest count, and live ride-request ETAs
+- **Captain mode** with an incoming pickup request and Accept Ride flow
+- **Messages** thread with the shuttle captain
+- Light + dark themes, fully mobile-responsive, bottom tab navigation
 
 ## Try it
 
@@ -34,17 +36,15 @@ python3 -m http.server 8000
 
 ### Demo data
 
-| Boat | Captain | Invite code |
-|------|---------|-------------|
-| Sea La Vie | Mike | `BG-7824` |
-| Miss Behavin' | Cruz | `BG-2948` |
-| Island Time | Tom | `BG-1138` |
-| Good Times | Nina | `BG-4402` |
+| Boat | Host | Invite code | Status |
+|------|------|-------------|--------|
+| Sea La Vie | Captain Mike | `BG-7824` | Live · leaving 2:30 PM |
+| Miss Behavin' | Captain Rosa | `BG-3391` | Live |
+| Vitamin Sea | Captain Dre | `BG-5510` | Docked |
+| 305 Vibes | Captain Luz | `BG-9002` | Live |
 
-Your shuttle captain is always **Jason** (4.9 ★, Boston Whaler 32ft).
-
-Search any of those names or codes in step 2, book, then use **Speed up demo ×4**
-to watch the full trip play out.
+For the headline demo: pick **Haulover Sandbar**, search **Sea La Vie**
+(or **Captain Mike**, or **BG-7824**), set 2 passengers → **$45 flat**, 8-minute ETA.
 
 ## Deploy
 
