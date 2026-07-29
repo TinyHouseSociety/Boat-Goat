@@ -111,7 +111,7 @@ svg{display:block}
   background:var(--card);box-shadow:0 3px 12px rgba(11,34,57,.10);color:var(--ink);
 }
 .logo{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
-.logo .goat{font-size:26px;line-height:1}
+.goat-mark{flex:none}
 .logo .word{font-weight:800;font-size:15px;line-height:1.02;letter-spacing:.01em;text-align:left}
 
 /* ============ pages ============ */
@@ -345,6 +345,21 @@ svg{display:block}
   box-shadow:0 4px 12px rgba(0,0,0,.15);
 }
 .map-badge::before{content:"●";margin-right:5px;animation:pulse 1.6s infinite}
+
+/* live home map */
+.live-map{height:240px}
+.lv-updated{
+  position:absolute;top:14px;right:12px;z-index:4;background:var(--card);color:var(--muted);
+  font-size:10px;font-weight:700;border-radius:999px;padding:5px 10px;box-shadow:0 4px 12px rgba(0,0,0,.12);
+  font-variant-numeric:tabular-nums;
+}
+.dock-pin{
+  width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--marine);
+  display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.22);border:2.5px solid var(--marine);
+}
+.tag-cap{background:var(--btn-ink);color:var(--btn-text)}
+.lv-stats{margin-top:10px}
+.lv-stats .stat{background:var(--card);box-shadow:0 3px 14px rgba(11,34,57,.07)}
 .arrive-card{
   background:var(--card);border-radius:18px;box-shadow:var(--shadow);
   padding:16px;margin-top:12px;
@@ -514,7 +529,24 @@ svg{display:block}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
     <a class="logo" href="#" aria-label="Boat Goat">
-      <span class="goat" aria-hidden="true">🐐</span>
+      <svg class="goat-mark" width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <!-- horns -->
+        <path d="M22 17C16 13 13.5 7.5 16.5 3c1.5 5 5 8.5 9.5 10.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 17c6-4 8.5-9.5 5.5-14-1.5 5-5 8.5-9.5 10.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- ears -->
+        <path d="M16 25c-5-1-9 1-9.5 5 3.5 1.5 7.5.5 10-2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M48 25c5-1 9 1 9.5 5-3.5 1.5-7.5.5-10-2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- head -->
+        <path d="M20 15.5c3.5-2.5 20.5-2.5 24 0 4 3.5 5.5 9.5 4 16-1.5 7-5.5 15.5-9 20-2 2.6-4.5 4.5-7 5-2.5-.5-5-2.4-7-5-3.5-4.5-7.5-13-9-20-1.5-6.5 0-12.5 4-16z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- sunglasses -->
+        <path d="M17.5 27h29" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="19.5" y="26" width="10.5" height="8.5" rx="4" fill="currentColor"/>
+        <rect x="34" y="26" width="10.5" height="8.5" rx="4" fill="currentColor"/>
+        <!-- nose + mouth -->
+        <path d="M29.5 45c1.6 1.5 3.4 1.5 5 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- goatee -->
+        <path d="M32 49.5c-1.8 2.2-1.8 5 0 7.5 1.8-2.5 1.8-5.3 0-7.5z" fill="currentColor"/>
+      </svg>
       <span class="word">BOAT<br>GOAT</span>
     </a>
     <button class="icon-btn" id="phoneBtn" aria-label="Call support">
@@ -598,6 +630,29 @@ svg{display:block}
           <div>
             <span class="t-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-1.5C10.6 7.5 9.5 8.4 9.5 9.7c0 3 5 1.6 5 4.6 0 1.3-1.1 2.2-2.5 2.2A2.7 2.7 0 0 1 9.3 15"/><path d="M12 5.5v2M12 16.5v2"/></svg></span>
             <strong>Flat Rates</strong><span>No surprises</span>
+          </div>
+        </div>
+
+        <div class="h-section">
+          <h3>Live on the water right now</h3>
+          <div class="live-wrap">
+            <div class="map-card live-map" id="lvMap">
+              <div class="map-grid-lines"></div>
+              <div class="shore"></div>
+              <span class="map-badge">LIVE MAP</span>
+              <span class="lv-updated" id="lvUpdated">Updated just now</span>
+              <div class="marker" id="lvDock"><span class="dock-pin">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span><span class="tag" id="lvDockTag">HAULOVER SANDBAR</span></div>
+              <div class="marker" id="lvSea"><span class="charter-ico">🛥️</span><span class="tag">SEA LA VIE</span></div>
+              <div class="marker" id="lvGood"><span class="charter-ico" style="font-size:28px">🛥️</span><span class="tag">GOOD TIMES</span></div>
+              <div class="marker" id="lvShuttle"><span class="shuttle" id="lvShuttleBoat">🚤</span><span class="tag tag-cap">CAPT. JASON</span></div>
+            </div>
+            <div class="stat-row lv-stats">
+              <div class="stat"><strong id="lvSpeed">18 mph</strong><span>Jason's speed</span></div>
+              <div class="stat"><strong id="lvDist">0.8 mi</strong><span id="lvDistLabel">From Haulover</span></div>
+              <div class="stat"><strong id="lvGps">GPS ✓</strong><span>Signal locked</span></div>
+            </div>
           </div>
         </div>
 
@@ -768,11 +823,11 @@ svg{display:block}
       <div class="panel">
         <h3>Flat rates from every pick-up</h3>
         <p class="p-sub">Per trip, not per person. No surge. Ever.</p>
-        <div class="price-line"><span>Haulover Sandbar</span><strong>$45</strong></div>
-        <div class="price-line"><span>Nixon Sandbar</span><strong>$50</strong></div>
-        <div class="price-line"><span>Bayside Marina</span><strong>$55</strong></div>
-        <div class="price-line"><span>Miami Beach Marina</span><strong>$60</strong></div>
-        <div class="price-line"><span>Coconut Grove Marina</span><strong>$65</strong></div>
+        <div class="price-line"><span>Haulover Sandbar</span><strong>$145</strong></div>
+        <div class="price-line"><span>Nixon Sandbar</span><strong>$150</strong></div>
+        <div class="price-line"><span>Bayside Marina</span><strong>$155</strong></div>
+        <div class="price-line"><span>Miami Beach Marina</span><strong>$160</strong></div>
+        <div class="price-line"><span>Coconut Grove Marina</span><strong>$165</strong></div>
       </div>
     </section>
 
@@ -912,11 +967,11 @@ svg{display:block}
         <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
       </summary>
       <div class="menu-body">
-        <div class="price-line"><span>Haulover Sandbar</span><strong>$45</strong></div>
-        <div class="price-line"><span>Nixon Sandbar</span><strong>$50</strong></div>
-        <div class="price-line"><span>Bayside Marina</span><strong>$55</strong></div>
-        <div class="price-line"><span>Miami Beach Marina</span><strong>$60</strong></div>
-        <div class="price-line"><span>Coconut Grove Marina</span><strong>$65</strong></div>
+        <div class="price-line"><span>Haulover Sandbar</span><strong>$145</strong></div>
+        <div class="price-line"><span>Nixon Sandbar</span><strong>$150</strong></div>
+        <div class="price-line"><span>Bayside Marina</span><strong>$155</strong></div>
+        <div class="price-line"><span>Miami Beach Marina</span><strong>$160</strong></div>
+        <div class="price-line"><span>Coconut Grove Marina</span><strong>$165</strong></div>
         <p style="margin:10px 0 0">Per trip, not per person. No surge pricing, ever.</p>
       </div>
     </details>
@@ -956,11 +1011,11 @@ svg{display:block}
 
   /* ================= data ================= */
   var PICKUPS = [
-    { id:"haulover",      name:"Haulover Sandbar",      eta:8,  fare:45 },
-    { id:"miami-beach",   name:"Miami Beach Marina",    eta:11, fare:60 },
-    { id:"nixon",         name:"Nixon Sandbar",         eta:14, fare:50 },
-    { id:"bayside",       name:"Bayside Marina",        eta:9,  fare:55 },
-    { id:"coconut-grove", name:"Coconut Grove Marina",  eta:13, fare:65 }
+    { id:"haulover",      name:"Haulover Sandbar",      eta:8,  fare:145 },
+    { id:"miami-beach",   name:"Miami Beach Marina",    eta:11, fare:160 },
+    { id:"nixon",         name:"Nixon Sandbar",         eta:14, fare:150 },
+    { id:"bayside",       name:"Bayside Marina",        eta:9,  fare:155 },
+    { id:"coconut-grove", name:"Coconut Grove Marina",  eta:13, fare:165 }
   ];
   var BOATS = [
     { id:"sea-la-vie",   name:"Sea La Vie",    who:"Captain Mike",  host:"John & Sarah", code:"BG-7824" },
@@ -1150,7 +1205,7 @@ svg{display:block}
 
   /* ================= bookings model ================= */
   var bookings = load("bg_bookings", [
-    { id:"BG31X4", boat:"Miss Behavin'", who:"Captain Cruz", pickup:"Nixon Sandbar", when:"Last Saturday · 1:15 PM", pax:4, price:50, status:"past" }
+    { id:"BG31X4", boat:"Miss Behavin'", who:"Captain Cruz", pickup:"Nixon Sandbar", when:"Last Saturday · 1:15 PM", pax:4, price:150, status:"past" }
   ]);
   var segMode="upcoming";
   function renderBookings(){
@@ -1391,6 +1446,59 @@ svg{display:block}
   $("rowTrips").addEventListener("click", function(){ setTab("bookings"); });
   $("rowPayment").addEventListener("click", function(){ toast("Payments coming soon — demo."); });
   $("rowSupport").addEventListener("click", function(){ toast("Support: (305) 555-BOAT"); });
+
+  /* ================= live home map ================= */
+  // Fixed dock positions on the live map per pickup id
+  var DOCK_POS = {
+    "haulover":{x:20,y:76}, "miami-beach":{x:30,y:82}, "nixon":{x:14,y:64},
+    "bayside":{x:26,y:70}, "coconut-grove":{x:36,y:86}
+  };
+  var lv = { last:0, wakeAt:0, statAt:0, updAt:0, updSec:0, px:50 };
+  function shortName(n){ return n.replace(" Marina","").replace(" Pickup",""); }
+  function liveDock(){
+    var p = DOCK_POS[state.pickup.id] || DOCK_POS.haulover;
+    place("lvDock", p.x, p.y);
+    $("lvDockTag").textContent = shortName(state.pickup.name).toUpperCase();
+    $("lvDistLabel").textContent = "From " + shortName(state.pickup.name).split(" ")[0];
+    return p;
+  }
+  function liveTick(now){
+    var t = now/1000;
+    // Jason patrols the bay
+    var sx = 52 + Math.sin(t*0.20)*36;
+    var sy = 50 + Math.sin(t*0.41)*16 + Math.cos(t*0.9)*2;
+    place("lvShuttle", sx, sy);
+    // face direction of travel (emoji faces left by default)
+    $("lvShuttleBoat").style.transform = (sx - lv.px) > 0 ? "scaleX(-1)" : "none";
+    lv.px = sx;
+    // charters drift at anchor
+    place("lvSea", 76 + Math.sin(t*0.13)*5, 26 + Math.cos(t*0.17)*5);
+    place("lvGood", 62 + Math.cos(t*0.11)*4, 62 + Math.sin(t*0.15)*4);
+    var dock = liveDock();
+    // wake trail
+    if(now > lv.wakeAt){
+      var m = $("lvMap"), w = document.createElement("span");
+      w.className = "wake"; w.style.left = sx + "%"; w.style.top = (sy + 2) + "%";
+      m.appendChild(w); setTimeout(function(){ w.remove(); }, 1500);
+      lv.wakeAt = now + 320;
+    }
+    // stats every 600ms
+    if(now > lv.statAt){
+      var spd = Math.round(17 + Math.sin(t*0.6)*4);
+      var d = Math.hypot(sx - dock.x, sy - dock.y) * 0.022;
+      $("lvSpeed").textContent = spd + " mph";
+      $("lvDist").textContent = d.toFixed(1) + " mi";
+      lv.statAt = now + 600;
+    }
+    // "updated Xs ago" ticker
+    if(now > lv.updAt){
+      lv.updSec = (lv.updSec + 1) % 6;
+      $("lvUpdated").textContent = lv.updSec === 0 ? "Updated just now" : "Updated " + lv.updSec + "s ago";
+      lv.updAt = now + 1000;
+    }
+    requestAnimationFrame(liveTick);
+  }
+  requestAnimationFrame(liveTick);
 
   /* ================= init ================= */
   renderBookingCard();

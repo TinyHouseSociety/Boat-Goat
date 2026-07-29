@@ -15,6 +15,9 @@ no build step, no dependencies, no backend required:
 - **Bottom tab bar** — Home, Bookings, My Boat, Messages, Profile
 - **Home**: water hero + compact booking card (pick-up location, going-to boat with
   "Boat is live on the map," passenger stepper, Find My Ride)
+- **Live map on Home**: real-time view of Captain Jason's boat patrolling the bay
+  with speed, distance-from-dock, and GPS status updating live
+- **SVG goat logo** — the sunglasses goat mark from the brand mockups
 - **Pick-up sheet**: five tap-to-select locations with flat rates and ETAs
 - **Boat sheet**: search by boat/host/captain, or enter an invite code (auto-matches)
 - **Confirm Trip**: boat card, pick-up, passengers, ETA, flat-rate price,
@@ -50,7 +53,7 @@ python3 -m http.server 8000
 | Miss Behavin' | Captain Cruz | `BG-2948` |
 
 Your shuttle captain is always **Jason** (4.9 ★, Boston Whaler 32ft).
-Flat rates: Haulover $45 · Nixon $50 · Bayside $55 · Miami Beach $60 · Coconut Grove $65.
+Flat rates: Haulover $145 · Nixon $150 · Bayside $155 · Miami Beach $160 · Coconut Grove $165.
 
 ## Deploy
 
