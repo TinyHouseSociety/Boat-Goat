@@ -1,1121 +1,710 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="description" content="Boat Goat — the easiest way to get back to your boat. Pick a dock, find your friends' charter, and track your licensed captain live." />
-<meta name="theme-color" content="#0B2239" />
-<title>Boat Goat — The Easiest Way to Get to Your Boat</title>
+<title>Boat Goat — Miami</title>
 <style>
-:root{
-  --paper:#F7FBFE;
-  --card:#FFFFFF;
-  --ink:#0B2239;
-  --muted:#5B7186;
-  --line:#DCE8F2;
-  --wash:#EDF5FB;
-  --marine:#0E7CD4;
-  --marine-soft:#E3F1FC;
-  --coral:#FF7A3D;
-  --live:#0E9F5B;
-  --live-soft:#E5F7EE;
-  --gold:#F2B900;
-  --btn-ink:#0B2239;
-  --btn-text:#FFFFFF;
-  --shadow:0 18px 50px rgba(11,34,57,.10);
-  --water-a:#BFE3F7;
-  --water-b:#7FC4EC;
-  --water-c:#4FA8DD;
-}
-@media (prefers-color-scheme: dark){
   :root{
-    --paper:#0A1622;
-    --card:#101F2E;
-    --ink:#E9F2F9;
-    --muted:#8FA6B8;
-    --line:#1E3346;
-    --wash:#152838;
-    --marine:#4AA8E8;
-    --marine-soft:#12314A;
-    --coral:#FF8A55;
-    --live:#35C580;
-    --live-soft:#0E2E22;
-    --gold:#F2C744;
-    --btn-ink:#1479D1;
-    --btn-text:#FFFFFF;
-    --shadow:0 18px 50px rgba(0,0,0,.42);
-    --water-a:#0E3050;
-    --water-b:#12466B;
-    --water-c:#175A88;
+    --navy:#0B2545;
+    --ground:#FFFFFF; --surface:#F2F6F9; --card:#FFFFFF;
+    --line:#E1E9F0; --ink:#0B2545; --dim:#5B7185;
+    --ocean:#1479C9; --ocean-soft:#E3F0FA;
+    --live:#0FA958; --live-soft:#E4F6EC;
+    --red:#E03131;
+    --btn-bg:#0B2545; --btn-ink:#FFFFFF;
+    --water:#BFE0F2; --land:#EAE4D6; --sand:#F2E9CF;
+    --shadow:0 6px 24px rgba(11,37,69,.10);
   }
-}
-:root[data-theme="dark"]{
-  --paper:#0A1622;
-  --card:#101F2E;
-  --ink:#E9F2F9;
-  --muted:#8FA6B8;
-  --line:#1E3346;
-  --wash:#152838;
-  --marine:#4AA8E8;
-  --marine-soft:#12314A;
-  --coral:#FF8A55;
-  --live:#35C580;
-  --live-soft:#0E2E22;
-  --gold:#F2C744;
-  --btn-ink:#1479D1;
-  --btn-text:#FFFFFF;
-  --shadow:0 18px 50px rgba(0,0,0,.42);
-  --water-a:#0E3050;
-  --water-b:#12466B;
-  --water-c:#175A88;
-}
-:root[data-theme="light"]{
-  --paper:#F7FBFE;
-  --card:#FFFFFF;
-  --ink:#0B2239;
-  --muted:#5B7186;
-  --line:#DCE8F2;
-  --wash:#EDF5FB;
-  --marine:#0E7CD4;
-  --marine-soft:#E3F1FC;
-  --coral:#FF7A3D;
-  --live:#0E9F5B;
-  --live-soft:#E5F7EE;
-  --gold:#F2B900;
-  --btn-ink:#0B2239;
-  --btn-text:#FFFFFF;
-  --shadow:0 18px 50px rgba(11,34,57,.10);
-  --water-a:#BFE3F7;
-  --water-b:#7FC4EC;
-  --water-c:#4FA8DD;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"Avenir Next",Avenir,Futura,"Century Gothic","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;
-  line-height:1.45;
-  -webkit-font-smoothing:antialiased;
-}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-img{max-width:100%}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0A141F; --surface:#0F1E2C; --card:#13232F;
+      --line:#22384A; --ink:#EAF2F8; --dim:#8FA6B8;
+      --ocean:#3D9BE0; --ocean-soft:#12314A;
+      --live:#2ECC77; --live-soft:#0F3324;
+      --btn-bg:#FFFFFF; --btn-ink:#0B2545;
+      --water:#0E2A3D; --land:#1B2A33; --sand:#2A3B44;
+      --shadow:0 6px 24px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FFFFFF; --surface:#F2F6F9; --card:#FFFFFF;
+    --line:#E1E9F0; --ink:#0B2545; --dim:#5B7185;
+    --ocean:#1479C9; --ocean-soft:#E3F0FA;
+    --live:#0FA958; --live-soft:#E4F6EC;
+    --btn-bg:#0B2545; --btn-ink:#FFFFFF;
+    --water:#BFE0F2; --land:#EAE4D6; --sand:#F2E9CF;
+    --shadow:0 6px 24px rgba(11,37,69,.10);
+  }
+  :root[data-theme="dark"]{
+    --ground:#0A141F; --surface:#0F1E2C; --card:#13232F;
+    --line:#22384A; --ink:#EAF2F8; --dim:#8FA6B8;
+    --ocean:#3D9BE0; --ocean-soft:#12314A;
+    --live:#2ECC77; --live-soft:#0F3324;
+    --btn-bg:#FFFFFF; --btn-ink:#0B2545;
+    --water:#0E2A3D; --land:#1B2A33; --sand:#2A3B44;
+    --shadow:0 6px 24px rgba(0,0,0,.45);
+  }
 
-/* ---------- top bar ---------- */
-.topbar{
-  position:sticky;top:0;z-index:40;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 16px;
-  background:color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
-.brand-mark{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:var(--btn-ink);font-size:21px;
-  box-shadow:0 6px 16px rgba(11,34,57,.22);
-}
-.topnav{display:none;gap:26px}
-.topnav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
-.topnav a:hover{color:var(--ink)}
-.help-btn{
-  border:1.5px solid var(--line);background:var(--card);border-radius:999px;
-  padding:9px 16px;font-weight:700;font-size:14px;
-}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0; background:var(--surface)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink); font-size:17px; line-height:1.45;
+  }
+  #app{
+    max-width:430px; margin:0 auto; min-height:100dvh;
+    background:var(--ground); position:relative;
+    display:flex; flex-direction:column;
+    box-shadow:0 0 60px rgba(11,37,69,.12);
+  }
+  @media (min-width:500px){ #app{min-height:100vh} }
 
-/* ---------- hero ---------- */
-.hero{padding:34px 20px 10px;max-width:1100px;margin:0 auto;text-align:left}
-.eyebrow{
-  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.16em;
-  color:var(--marine);text-transform:uppercase;margin-bottom:10px;
-}
-h1{
-  font-size:clamp(34px,7.5vw,60px);
-  line-height:1.02;letter-spacing:-.035em;margin:0 0 12px;
-  text-wrap:balance;font-weight:800;
-}
-.hero .sub{font-size:17px;color:var(--muted);max-width:560px;margin:0}
-.trust-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.trust-row span{
-  background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:7px 13px;font-size:12.5px;font-weight:700;
-}
-.trust-row b{color:var(--live)}
+  /* ---------- shared ---------- */
+  .screen{display:none; flex:1 1 auto; flex-direction:column; padding:20px 20px 96px}
+  .screen.on{display:flex}
+  h1{font-size:34px; line-height:1.12; letter-spacing:-.02em; margin:0; text-wrap:balance; font-weight:800}
+  h2{font-size:24px; letter-spacing:-.015em; margin:0; font-weight:800}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--dim)}
+  .sub{color:var(--dim); margin:8px 0 0; font-size:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px}
+  .stack{display:flex; flex-direction:column; gap:12px}
+  .row{display:flex; align-items:center; gap:12px}
+  .grow{flex:1}
+  .num{font-variant-numeric:tabular-nums}
 
-/* ---------- app shell ---------- */
-.app{max-width:1100px;margin:0 auto;padding:22px 14px 60px}
-.hidden{display:none !important}
-.panel{
-  background:var(--card);border:1px solid var(--line);border-radius:22px;
-  padding:20px;box-shadow:var(--shadow);
-}
-.book-grid{display:grid;gap:14px}
-.step-tag{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--marine)}
-.panel h2{font-size:22px;letter-spacing:-.025em;margin:6px 0 4px}
-.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; border:0; border-radius:14px; cursor:pointer;
+    background:var(--btn-bg); color:var(--btn-ink);
+    font:inherit; font-size:18px; font-weight:700; padding:17px 20px;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line)}
+  .btn.ocean{background:var(--ocean); color:#fff}
+  .btn.danger{background:var(--red); color:#fff}
+  .btn:focus-visible,.chip:focus-visible,.tab:focus-visible,button:focus-visible,input:focus-visible{
+    outline:3px solid var(--ocean); outline-offset:2px;
+  }
 
-/* pickup list */
-.pickup-list{display:grid;gap:9px}
-.pickup{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-  border:1.5px solid var(--line);background:var(--card);border-radius:14px;
-  padding:13px 14px;transition:border-color .15s, box-shadow .15s;
-}
-.pickup .dot{
-  width:22px;height:22px;border-radius:50%;border:2px solid var(--line);
-  display:grid;place-items:center;flex:none;transition:.15s;
-}
-.pickup .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--marine);opacity:0;transition:.15s}
-.pickup strong{font-size:15px}
-.pickup small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pickup[aria-pressed="true"]{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
-.pickup[aria-pressed="true"] .dot{border-color:var(--marine)}
-.pickup[aria-pressed="true"] .dot::after{opacity:1}
+  .pill{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700;
+    padding:5px 10px; border-radius:999px; background:var(--surface); color:var(--dim)}
+  .pill.live{background:var(--live-soft); color:var(--live)}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--live)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,169,88,.5)}70%{box-shadow:0 0 0 9px rgba(15,169,88,0)}100%{box-shadow:0 0 0 0 rgba(15,169,88,0)}}
+  .dot.pulse{animation:pulse 1.6s infinite}
+  @media (prefers-reduced-motion:reduce){ .dot.pulse{animation:none} }
 
-/* boat search */
-.search-wrap{position:relative;margin-bottom:10px}
-.search-wrap input{
-  width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
-  padding:14px 44px 14px 16px;outline:none;font-size:16px;
-}
-.search-wrap input:focus{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
-.search-wrap input::placeholder{color:var(--muted)}
-.search-ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:19px;pointer-events:none}
-.boat-list{display:grid;gap:9px}
-.boat{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-  border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 13px;
-  transition:border-color .15s, box-shadow .15s;
-}
-.boat[aria-pressed="true"]{border-color:var(--marine);box-shadow:0 0 0 3px var(--marine-soft)}
-.boat-thumb{width:46px;height:42px;flex:none;border-radius:11px;background:var(--wash);display:grid;place-items:center;font-size:22px}
-.boat .meta{display:grid;gap:2px;min-width:0}
-.boat .meta strong{font-size:15px}
-.boat .meta small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.live-pill{
-  margin-left:auto;flex:none;background:var(--live-soft);color:var(--live);
-  font-size:11px;font-weight:800;border-radius:999px;padding:5px 9px;letter-spacing:.04em;
-}
-.live-pill::before{content:"●";margin-right:5px;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.no-results{color:var(--muted);font-size:14px;text-align:center;padding:18px 8px;border:1.5px dashed var(--line);border-radius:14px}
+  .back{background:none; border:0; color:var(--ink); font:inherit; font-weight:700; font-size:16px;
+    padding:8px 0; margin:-4px 0 8px; cursor:pointer; align-self:flex-start; display:flex; gap:6px; align-items:center}
 
-/* summary */
-.sum-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.sum-row>span{color:var(--muted);font-size:14px}
-.sum-row>strong{font-size:15px;text-align:right}
-.counter{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
-.counter button{width:40px;height:40px;border:0;background:var(--wash);font-size:20px;font-weight:700;line-height:1}
-.counter b{width:38px;text-align:center;font-variant-numeric:tabular-nums;font-size:16px}
-.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
-.price-row span{color:var(--muted);font-size:14px}
-.price-row strong{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.price-row small{color:var(--muted);font-weight:600;font-size:12px;margin-left:6px}
-.cta{
-  width:100%;border:0;border-radius:14px;background:var(--btn-ink);color:var(--btn-text);
-  font-weight:800;font-size:17px;padding:16px 18px;margin-top:12px;
-  transition:transform .12s, opacity .12s;
-}
-.cta:active{transform:scale(.985)}
-.cta:disabled{opacity:.4;cursor:not-allowed}
-.fine{display:block;color:var(--muted);font-size:12px;text-align:center;margin-top:10px;line-height:1.5}
+  .avatar{width:56px; height:56px; border-radius:50%; background:var(--ocean-soft); color:var(--ocean);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; flex:0 0 auto}
+  .avatar.lg{width:72px; height:72px; font-size:26px}
 
-/* ---------- tracking ---------- */
-.track-grid{display:grid;gap:14px}
-.map-card{
-  position:relative;border-radius:22px;overflow:hidden;min-height:340px;
-  background:
-    radial-gradient(120% 90% at 85% -10%, var(--water-a), transparent 55%),
-    linear-gradient(165deg, var(--water-a) 0%, var(--water-b) 48%, var(--water-c) 100%);
-  box-shadow:var(--shadow);
-  border:1px solid var(--line);
-}
-.map-grid-lines{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px);
-  background-size:44px 44px;
-}
-.shore{
-  position:absolute;left:-6%;bottom:-14%;width:52%;height:52%;
-  background:color-mix(in srgb, var(--live) 22%, var(--water-a));
-  border-radius:48% 62% 40% 55%;
-  opacity:.75;
-}
-.route{
-  position:absolute;height:0;border-top:3.5px dashed rgba(255,255,255,.85);
-  transform-origin:left center;z-index:1;
-}
-.marker{position:absolute;z-index:3;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:4px}
-.marker .tag{
-  background:var(--card);color:var(--ink);font-size:10.5px;font-weight:800;
-  padding:4px 8px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap;letter-spacing:.05em;
-}
-.you-pin{width:20px;height:20px;border-radius:50%;background:var(--card);border:5px solid var(--marine);box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.shuttle{font-size:34px;filter:drop-shadow(0 8px 8px rgba(4,30,60,.3));transition:none}
-.charter{font-size:40px;filter:drop-shadow(0 8px 8px rgba(4,30,60,.3))}
-.wake{
-  position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;
-  background:rgba(255,255,255,.75);transform:translate(-50%,-50%);
-  animation:wake 1.4s ease-out forwards;
-}
-@keyframes wake{to{opacity:0;transform:translate(-50%,-50%) scale(3.2)}}
-.map-badge{
-  position:absolute;top:14px;left:14px;z-index:4;
-  background:var(--card);color:var(--live);font-size:11px;font-weight:800;letter-spacing:.08em;
-  border-radius:999px;padding:7px 12px;box-shadow:0 4px 14px rgba(0,0,0,.16);
-}
-.map-badge::before{content:"●";margin-right:6px;animation:pulse 1.6s infinite}
+  /* ---------- home ---------- */
+  .brand{display:flex; align-items:center; gap:10px; padding:4px 0 18px}
+  .brand .mark{width:40px; height:40px; border-radius:12px; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:22px}
+  :root[data-theme="dark"] .brand .mark, .dark-mark{background:var(--ocean)}
+  .brand b{font-size:19px; letter-spacing:-.01em}
+  .brand .loc{margin-left:auto; font-size:13px; font-weight:700; color:var(--ocean)}
 
-.track-panel{display:flex;flex-direction:column}
-.phase-copy{color:var(--muted);font-size:14.5px;margin:4px 0 0}
-.big-eta{font-size:54px;font-weight:800;letter-spacing:-.05em;margin:10px 0 0;font-variant-numeric:tabular-nums;line-height:1}
-.big-eta small{font-size:16px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px}
-.progress-rail{height:8px;border-radius:999px;background:var(--wash);margin:18px 0 4px;overflow:hidden}
-.progress-fill{height:100%;width:0%;border-radius:999px;background:var(--marine);transition:width .4s linear}
-.captain-card{
-  display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
-  border-radius:16px;padding:13px;margin:16px 0 6px;
-}
-.avatar{
-  width:48px;height:48px;flex:none;border-radius:50%;background:var(--btn-ink);color:var(--btn-text);
-  display:grid;place-items:center;font-weight:800;font-size:19px;
-}
-.captain-card .meta{display:grid;gap:2px}
-.captain-card .meta small{color:var(--muted);font-size:12.5px}
-.captain-card .call{
-  margin-left:auto;border:1.5px solid var(--line);background:var(--card);
-  border-radius:11px;padding:10px 14px;font-weight:700;font-size:14px;
-}
-.track-actions{display:grid;gap:9px;margin-top:12px}
-.ghost{
-  width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;
-  padding:13px;font-weight:700;font-size:15px;
-}
+  .field{border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; background:var(--card);
+    display:flex; align-items:center; gap:12px; cursor:pointer; width:100%; text-align:left; font:inherit; color:var(--ink)}
+  .field .lab{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); display:block}
+  .field .val{font-size:17px; font-weight:700; display:block; margin-top:2px}
+  .field .icon{width:34px; height:34px; border-radius:10px; background:var(--surface);
+    display:flex; align-items:center; justify-content:center; font-size:17px; flex:0 0 auto}
+  .field .chev{margin-left:auto; color:var(--dim)}
 
-/* ---------- done ---------- */
-.done-card{max-width:520px;margin:0 auto;text-align:center;padding:38px 24px}
-.check{
-  width:82px;height:82px;border-radius:50%;margin:0 auto 18px;
-  background:var(--live-soft);color:var(--live);display:grid;place-items:center;
-  font-size:42px;font-weight:800;
-}
-.done-card h2{font-size:28px;margin:0 0 8px}
-.done-card p{color:var(--muted);margin:0 0 20px}
-.stars{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
-.stars button{border:0;background:none;font-size:36px;color:var(--line);padding:2px;transition:transform .1s, color .1s}
-.stars button.on{color:var(--gold)}
-.stars button:active{transform:scale(1.2)}
-.rate-note{min-height:20px;color:var(--muted);font-size:13.5px;margin-bottom:16px}
+  .stepper{display:flex; align-items:center; gap:16px; margin-left:auto}
+  .stepper button{width:38px; height:38px; border-radius:50%; border:1.5px solid var(--line);
+    background:var(--card); color:var(--ink); font-size:20px; font-weight:700; cursor:pointer}
+  .stepper span{font-size:19px; font-weight:800; min-width:20px; text-align:center}
 
-/* ---------- marketing sections ---------- */
-.section{max-width:1100px;margin:0 auto;padding:54px 20px}
-.section-head{max-width:560px;margin-bottom:26px}
-.section h2{font-size:clamp(26px,5vw,38px);letter-spacing:-.03em;margin:6px 0 8px;text-wrap:balance}
-.section .lead{color:var(--muted);font-size:16px;margin:0}
-.steps{display:grid;gap:12px}
-.step-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px}
-.step-num{
-  width:40px;height:40px;border-radius:12px;background:var(--btn-ink);color:var(--btn-text);
-  display:grid;place-items:center;font-weight:800;margin-bottom:14px;
-}
-.step-card h3{margin:0 0 6px;font-size:18px}
-.step-card p{margin:0;color:var(--muted);font-size:14.5px}
+  .bene{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:4px}
+  .bene div{background:var(--surface); border-radius:12px; padding:10px 8px; text-align:center;
+    font-size:12.5px; font-weight:700; color:var(--dim)}
+  .bene div span{display:block; font-size:18px; margin-bottom:3px}
 
-.hosts{background:var(--btn-ink);color:#fff;border-radius:26px;padding:34px 24px;display:grid;gap:24px}
-.hosts .eyebrow{color:#9FD1F5}
-.hosts h2{color:#fff}
-.hosts .lead{color:#B9CFE2}
-.code-card{
-  background:var(--card);color:var(--ink);border-radius:18px;padding:22px;text-align:center;
-  display:grid;gap:10px;max-width:360px;
-}
-.code-card small{color:var(--muted);font-weight:700;letter-spacing:.12em;font-size:11px}
-.code-card strong{font-size:36px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
-.copy-btn{border:0;background:var(--marine);color:#fff;border-radius:12px;padding:13px;font-weight:800;font-size:15px}
+  /* ---------- lists ---------- */
+  .opt{display:flex; align-items:center; gap:12px; width:100%; text-align:left; font:inherit; color:var(--ink);
+    background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:14px; cursor:pointer}
+  .opt.sel{border-color:var(--ocean); background:var(--ocean-soft)}
+  .opt .t{font-weight:800; font-size:16.5px}
+  .opt .d{font-size:14px; color:var(--dim); margin-top:1px}
+  .opt .icon{width:44px; height:44px; border-radius:12px; background:var(--surface); flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; font-size:21px}
+  .opt .end{margin-left:auto; text-align:right; flex:0 0 auto}
 
-.safety{display:grid;gap:18px}
-.safety div{display:grid;gap:4px}
-.safety strong{font-size:16px}
-.safety span{color:var(--muted);font-size:14px}
+  input.search{width:100%; font:inherit; font-size:17px; padding:15px 16px; border-radius:14px;
+    border:1.5px solid var(--line); background:var(--card); color:var(--ink)}
+  input.search::placeholder{color:var(--dim)}
 
-/* tip chips */
-.tip-row{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.tip{
-  border:1.5px solid var(--line);background:var(--card);border-radius:999px;
-  padding:10px 18px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;
-}
-.tip.on{border-color:var(--marine);background:var(--marine-soft);color:var(--marine)}
-.total-row{display:flex;justify-content:space-between;align-items:baseline;max-width:280px;margin:0 auto 18px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.total-row span{color:var(--muted);font-size:14px}
-.total-row strong{font-size:24px;font-variant-numeric:tabular-nums}
+  /* ---------- map ---------- */
+  .mapwrap{position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--line)}
+  canvas{display:block; width:100%; height:auto}
+  .mapbadge{position:absolute; top:10px; left:10px; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; box-shadow:var(--shadow)}
+  .etabig{position:absolute; bottom:10px; right:10px; background:var(--navy); color:#fff;
+    border-radius:12px; padding:8px 14px; font-size:14px; font-weight:800; text-align:center}
+  :root[data-theme="dark"] .etabig{background:var(--ocean)}
 
-/* benefits */
-.benefits{display:grid;gap:12px}
-.benefit{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;display:grid;gap:4px}
-.benefit strong{font-size:15.5px}
-.benefit span{color:var(--muted);font-size:13.5px}
+  .steps{display:flex; flex-direction:column; gap:0; margin-top:4px}
+  .step{display:flex; gap:12px; align-items:flex-start; padding:9px 0; color:var(--dim); font-size:15px; font-weight:600}
+  .step .b{width:12px; height:12px; border-radius:50%; border:2.5px solid var(--line); margin-top:4px; flex:0 0 auto; background:var(--card)}
+  .step.done{color:var(--ink)}
+  .step.done .b{background:var(--live); border-color:var(--live)}
+  .step.now{color:var(--ocean); font-weight:800}
+  .step.now .b{border-color:var(--ocean); background:var(--ocean)}
 
-/* pricing table */
-.price-table{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
-.price-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.price-line:last-child{border-bottom:0}
-.price-line span{font-weight:600;font-size:15px}
-.price-line small{color:var(--muted);display:block;font-weight:500}
-.price-line strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* ---------- misc ---------- */
+  .kv{display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:16px}
+  .kv:last-child{border-bottom:0}
+  .kv .k{color:var(--dim)} .kv .v{font-weight:700; text-align:right}
 
-/* dashboards */
-.dash-grid{display:grid;gap:14px}
-.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.dash-head h3{margin:0;font-size:17px}
-.request{
-  display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
-  border-radius:14px;padding:13px;margin-bottom:9px;
-}
-.request .meta{display:grid;gap:2px;min-width:0}
-.request .meta strong{font-size:15px}
-.request .meta small{color:var(--muted);font-size:12.5px}
-.request .eta-chip{margin-left:auto;flex:none;font-weight:800;font-size:13px;color:var(--marine);font-variant-numeric:tabular-nums;white-space:nowrap}
-.accept-btn{
-  margin-left:auto;flex:none;border:0;background:var(--live);color:#fff;
-  border-radius:11px;padding:11px 16px;font-weight:800;font-size:14px;
-}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.stat{background:var(--wash);border-radius:13px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
-.stat span{color:var(--muted);font-size:11.5px}
+  .bigprice{font-size:44px; font-weight:800; letter-spacing:-.02em}
+  .stars{display:flex; gap:8px; justify-content:center; font-size:36px}
+  .stars button{background:none; border:0; cursor:pointer; color:var(--line); font-size:36px; padding:2px}
+  .stars button.on{color:#F5A623}
+  .tips{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .chip{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px;
+    padding:12px 0; font:inherit; font-weight:800; font-size:16px; cursor:pointer}
+  .chip.sel{border-color:var(--ocean); background:var(--ocean-soft); color:var(--ocean)}
 
-/* FAQ */
-.faq{display:grid;gap:10px;max-width:760px}
-.faq details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 18px}
-.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;color:var(--muted);font-weight:400;flex:none}
-.faq details[open] summary::after{content:"−"}
-.faq details p{margin:0;padding:0 0 16px;color:var(--muted);font-size:14.5px}
+  .codebox{background:var(--navy); color:#fff; border-radius:16px; padding:20px; text-align:center}
+  :root[data-theme="dark"] .codebox{background:var(--ocean-soft); color:var(--ink); border:1px solid var(--line)}
+  .codebox .code{font-size:38px; font-weight:800; letter-spacing:.06em; font-variant-numeric:tabular-nums}
+  .codebox .cl{font-size:12px; letter-spacing:.09em; text-transform:uppercase; opacity:.75; font-weight:700}
 
-footer{
-  text-align:center;color:var(--muted);font-size:13px;
-  padding:30px 20px 44px;border-top:1px solid var(--line);margin-top:20px;
-}
-footer b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+  .msg{max-width:80%; padding:10px 14px; border-radius:16px; font-size:15.5px}
+  .msg.them{background:var(--surface); align-self:flex-start; border-bottom-left-radius:4px}
+  .msg.me{background:var(--ocean); color:#fff; align-self:flex-end; border-bottom-right-radius:4px}
+  .msg time{display:block; font-size:11px; opacity:.65; margin-top:3px}
 
-/* toast */
-.toast{
-  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);
-  background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;
-  padding:13px 20px;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.3);
-  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:60;
-  max-width:88vw;text-align:center;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .check{width:96px; height:96px; border-radius:50%; background:var(--live); color:#fff; font-size:48px;
+    display:flex; align-items:center; justify-content:center; margin:12px auto}
 
-:where(button,input,a):focus-visible{outline:3px solid var(--marine);outline-offset:2px;border-radius:10px}
+  /* ---------- tabs ---------- */
+  nav{position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px;
+    background:var(--card); border-top:1px solid var(--line); display:flex; z-index:50;
+    padding-bottom:env(safe-area-inset-bottom)}
+  .tab{flex:1; background:none; border:0; padding:9px 0 7px; cursor:pointer; color:var(--dim);
+    font:inherit; font-size:10.5px; font-weight:700; display:flex; flex-direction:column; align-items:center; gap:2px}
+  .tab span{font-size:21px; line-height:1}
+  .tab.on{color:var(--ocean)}
 
-@media (prefers-reduced-motion: reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto}
-}
-
-/* ---------- desktop ---------- */
-@media (min-width:760px){
-  .topnav{display:flex}
-  .hero{padding:56px 24px 14px}
-  .book-grid{grid-template-columns:1fr 1fr;align-items:start}
-  .summary-panel{grid-column:1 / -1}
-  .track-grid{grid-template-columns:1.5fr 1fr;align-items:stretch}
-  .map-card{min-height:480px}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .hosts{grid-template-columns:1fr auto;align-items:center;padding:44px}
-  .safety{grid-template-columns:repeat(3,1fr)}
-  .benefits{grid-template-columns:repeat(3,1fr)}
-  .dash-grid{grid-template-columns:1fr 1fr;align-items:start}
-}
-@media (min-width:1020px){
-  .book-grid{grid-template-columns:1.1fr 1.1fr .9fr}
-  .summary-panel{grid-column:auto}
-}
+  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:84px; background:var(--navy); color:#fff;
+    padding:11px 20px; border-radius:999px; font-size:14.5px; font-weight:700; box-shadow:var(--shadow);
+    opacity:0; pointer-events:none; transition:opacity .25s; z-index:60; white-space:nowrap}
+  .toast.show{opacity:1}
 </style>
-</head>
-<body>
 
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="Boat Goat home">
-    <span class="brand-mark" aria-hidden="true">🐐</span>
-    <span>BOAT&nbsp;GOAT</span>
-  </a>
-  <nav class="topnav" aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#hosts">Hosts &amp; captains</a>
-    <a href="#faq">FAQ</a>
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen on" id="scr-home">
+    <div class="brand">
+      <div class="mark">🐐</div><b>Boat Goat</b>
+      <span class="loc">📍 Miami, FL</span>
+    </div>
+
+    <h1>The easiest way to get to your boat.</h1>
+    <p class="sub">Skip the dock. Your crew is already out on Biscayne Bay — we'll run you straight to them.</p>
+
+    <div class="stack" style="margin-top:20px">
+      <button class="field" id="f-pickup" onclick="go('pickup')">
+        <span class="icon">📍</span>
+        <span><span class="lab">Pickup</span><span class="val" id="pickup-val">Haulover Sandbar</span></span>
+        <span class="chev">▾</span>
+      </button>
+      <button class="field" id="f-boat" onclick="go('search')">
+        <span class="icon">🛥️</span>
+        <span><span class="lab">Going to</span><span class="val" id="boat-val">Sea La Vie · Captain Mike</span></span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="field" style="cursor:default">
+        <span class="icon">👥</span>
+        <span><span class="lab">Passengers</span><span class="val num" id="pax-val">2</span></span>
+        <div class="stepper">
+          <button aria-label="Fewer passengers" onclick="pax(-1)">−</button>
+          <span class="num" id="pax-num">2</span>
+          <button aria-label="More passengers" onclick="pax(1)">+</button>
+        </div>
+      </div>
+      <button class="btn" onclick="review()">Find My Ride</button>
+    </div>
+
+    <div class="bene" style="margin-top:18px">
+      <div><span>⚓</span>Licensed captains</div>
+      <div><span>🛰️</span>Live boat GPS</div>
+      <div><span>💵</span>Flat pricing</div>
+    </div>
+
+    <p class="eyebrow" style="margin:22px 0 10px">How it works</p>
+    <div class="stack" style="gap:8px">
+      <div class="row"><span class="pill">1</span><span style="font-size:15.5px">Tap a Miami pickup point — no addresses, ever.</span></div>
+      <div class="row"><span class="pill">2</span><span style="font-size:15.5px">Search the boat, the host, or enter an invite code.</span></div>
+      <div class="row"><span class="pill">3</span><span style="font-size:15.5px">We track the charter's live GPS and drop you on deck.</span></div>
+    </div>
+    <p class="sub" style="font-size:13.5px; margin-top:20px">Demo: search <b>Sea La Vie</b>, <b>Captain Mike</b>, or invite code <b>BG-7824</b>.</p>
+  </section>
+
+  <!-- ============ PICKUP ============ -->
+  <section class="screen" id="scr-pickup">
+    <button class="back" onclick="go('home')">‹ Back</button>
+    <h2>Where are you now?</h2>
+    <p class="sub">Five fixed pickup points around Miami. Tap one.</p>
+    <div class="stack" id="pickup-list" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ============ SEARCH ============ -->
+  <section class="screen" id="scr-search">
+    <button class="back" onclick="go('home')">‹ Back</button>
+    <h2>Who are you meeting?</h2>
+    <p class="sub">Boat name, host, or invite code — the destination is the boat.</p>
+    <input class="search" id="q" placeholder="Sea La Vie · Captain Mike · BG-7824"
+      oninput="renderBoats(this.value)" autocomplete="off" style="margin-top:16px">
+    <div class="stack" id="boat-list" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ============ CONFIRM ============ -->
+  <section class="screen" id="scr-confirm">
+    <button class="back" onclick="go('home')">‹ Back</button>
+    <h2>Confirm your ride</h2>
+    <div class="card" style="margin-top:16px">
+      <div class="kv"><span class="k">Pickup</span><span class="v" id="c-pickup"></span></div>
+      <div class="kv"><span class="k">Destination</span><span class="v" id="c-boat"></span></div>
+      <div class="kv"><span class="k">Host</span><span class="v" id="c-host"></span></div>
+      <div class="kv"><span class="k">Passengers</span><span class="v num" id="c-pax"></span></div>
+      <div class="kv"><span class="k">Shuttle ETA</span><span class="v num" id="c-eta"></span></div>
+    </div>
+    <div style="text-align:center; margin:26px 0 4px">
+      <span class="eyebrow">Flat rate · no surge, ever</span>
+      <div class="bigprice num" id="c-price"></div>
+    </div>
+    <div style="margin-top:auto">
+      <button class="btn" onclick="book()">Book Ride</button>
+      <p class="sub" style="text-align:center; font-size:13px; margin-top:10px">Free cancellation until your captain casts off.</p>
+    </div>
+  </section>
+
+  <!-- ============ TRACKING ============ -->
+  <section class="screen" id="scr-track">
+    <div class="row" style="justify-content:space-between; margin-bottom:12px">
+      <h2 id="t-title">Captain is on the way</h2>
+      <span class="pill live"><span class="dot pulse"></span>Live</span>
+    </div>
+
+    <div class="mapwrap">
+      <canvas id="map" width="780" height="620" aria-label="Live map of Biscayne Bay showing your pickup, your captain, and the moving charter boat"></canvas>
+      <div class="mapbadge">Biscayne Bay · GPS live</div>
+      <div class="etabig"><span class="num" id="t-eta">8</span> min</div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="row">
+        <div class="avatar">CM</div>
+        <div class="grow">
+          <div style="font-weight:800">Captain Mike</div>
+          <div style="font-size:14px; color:var(--dim)">★ 4.97 · 23′ center console · <span class="num">FL 2847 MB</span></div>
+        </div>
+        <button class="chip" style="width:46px" aria-label="Call captain" onclick="toast('Calling Captain Mike…')">📞</button>
+        <button class="chip" style="width:46px" aria-label="Message captain" onclick="showTab('messages')">💬</button>
+      </div>
+    </div>
+
+    <div class="steps" id="t-steps"></div>
+
+    <div style="margin-top:auto" class="stack">
+      <button class="btn" id="t-board" style="display:none" onclick="complete()">Board Charter</button>
+      <button class="btn danger" style="display:none" id="t-sos">Emergency</button>
+      <button class="btn ghost" id="t-cancel" onclick="cancelRide()">Cancel Ride</button>
+    </div>
+  </section>
+
+  <!-- ============ COMPLETE ============ -->
+  <section class="screen" id="scr-done">
+    <div style="margin:auto 0; text-align:center" class="stack">
+      <div class="check">✓</div>
+      <h1 style="font-size:30px">You've arrived.</h1>
+      <p class="sub" id="d-sub" style="margin-top:0">Welcome aboard Sea La Vie. Enjoy the bay. 🌴</p>
+      <div class="stars" id="stars"></div>
+      <p class="eyebrow" style="margin-top:10px">Tip Captain Mike</p>
+      <div class="tips" id="tips"></div>
+      <button class="btn" style="margin-top:14px" onclick="finish()">Done</button>
+    </div>
+  </section>
+
+  <!-- ============ BOOKINGS ============ -->
+  <section class="screen" id="scr-bookings">
+    <h2>Bookings</h2>
+    <p class="sub">Your Boat Goat trip history.</p>
+    <div class="stack" id="hist" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ============ MY BOAT (HOST) ============ -->
+  <section class="screen" id="scr-myboat">
+    <h2>My Boat</h2>
+    <p class="sub">Host dashboard · Sea La Vie</p>
+    <div class="codebox" style="margin-top:16px">
+      <div class="cl">Your invite code</div>
+      <div class="code">BG-7824</div>
+      <button class="chip" style="margin-top:12px; width:100%; background:rgba(255,255,255,.14); border-color:transparent; color:inherit" onclick="copyCode()">Copy &amp; share with your crew</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="kv"><span class="k">Status</span><span class="v" style="color:var(--live)">● Live — anchored at Nixon Sandbar</span></div>
+      <div class="kv"><span class="k">Leaving</span><span class="v num">2:30 PM</span></div>
+      <div class="kv"><span class="k">Guests aboard</span><span class="v num">12 of 16</span></div>
+    </div>
+    <p class="eyebrow" style="margin:18px 0 10px">Incoming ride requests</p>
+    <div class="card">
+      <div class="row">
+        <div class="avatar">A</div>
+        <div class="grow">
+          <div style="font-weight:800">Ashley +1</div>
+          <div style="font-size:14px; color:var(--dim)">From Haulover Sandbar · with Captain Mike</div>
+        </div>
+        <div class="end" style="text-align:right">
+          <div class="pill live"><span class="dot pulse"></span><span class="num" id="h-eta">8</span> min</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row">
+        <div class="avatar" style="background:var(--surface); color:var(--dim)">J</div>
+        <div class="grow">
+          <div style="font-weight:800">Jordan +3</div>
+          <div style="font-size:14px; color:var(--dim)">From Bayside Marina · captain assigned</div>
+        </div>
+        <span class="pill num">22 min</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MESSAGES ============ -->
+  <section class="screen" id="scr-messages">
+    <h2>Messages</h2>
+    <p class="sub">Captain Mike · Sea La Vie shuttle</p>
+    <div class="stack" style="margin-top:16px; gap:8px" id="thread">
+      <div class="msg them">Hey! I'm at the Haulover boat ramp, north side. Look for the navy tee. 🐐<time>2:04 PM</time></div>
+      <div class="msg me">On the sand now — I can see you!<time>2:05 PM</time></div>
+      <div class="msg them">Perfect. Sea La Vie just moved off Nixon Sandbar, I've got her live on GPS. 8 min run.<time>2:05 PM</time></div>
+    </div>
+    <div class="row" style="margin-top:auto">
+      <input class="search grow" id="msgin" placeholder="Message Captain Mike…">
+      <button class="btn" style="width:auto; padding:15px 18px" onclick="sendMsg()">Send</button>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="screen" id="scr-profile">
+    <h2>Profile</h2>
+    <div class="card" style="margin-top:16px">
+      <div class="row">
+        <div class="avatar lg">A</div>
+        <div>
+          <div style="font-weight:800; font-size:18px">Ashley</div>
+          <div style="font-size:14px; color:var(--dim)">Miami, FL · ★ 5.0 rider</div>
+        </div>
+      </div>
+    </div>
+    <div class="stack" style="margin-top:12px">
+      <div class="card kv" style="padding:14px 16px"><span class="k">Payment</span><span class="v">Visa ·· 4242</span></div>
+      <div class="card kv" style="padding:14px 16px"><span class="k">Home pickup</span><span class="v">Haulover Sandbar</span></div>
+      <div class="card kv" style="padding:14px 16px"><span class="k">Favorite boat</span><span class="v">Sea La Vie</span></div>
+    </div>
+    <p class="eyebrow" style="margin:20px 0 10px">Captain mode</p>
+    <div class="card" id="cap-req">
+      <div class="row" style="margin-bottom:10px">
+        <div class="avatar">A</div>
+        <div class="grow">
+          <div style="font-weight:800">New pickup — Ashley</div>
+          <div style="font-size:14px; color:var(--dim)">Haulover Sandbar → Sea La Vie · 2 passengers</div>
+        </div>
+        <b class="num">$45</b>
+      </div>
+      <button class="btn ocean" onclick="acceptRide(this)">Accept Ride</button>
+    </div>
+    <p class="sub" style="font-size:13px; margin-top:16px">Boat Goat · Miami prototype · Reconnect with your crew in minutes.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <nav aria-label="Main">
+    <button class="tab on" data-tab="home"     onclick="showTab('home')"><span>🏠</span>Home</button>
+    <button class="tab"    data-tab="bookings" onclick="showTab('bookings')"><span>🧾</span>Bookings</button>
+    <button class="tab"    data-tab="myboat"   onclick="showTab('myboat')"><span>🛥️</span>My Boat</button>
+    <button class="tab"    data-tab="messages" onclick="showTab('messages')"><span>💬</span>Messages</button>
+    <button class="tab"    data-tab="profile"  onclick="showTab('profile')"><span>👤</span>Profile</button>
   </nav>
-  <button class="help-btn" id="helpBtn" type="button">Help</button>
-</header>
-
-<section class="hero" id="top">
-  <span class="eyebrow">Skip the dock. Find your crew.</span>
-  <h1>The easiest way to get to your boat.</h1>
-  <p class="sub">Fast. Safe. On the water. Tap a pickup point, tell us which boat you're meeting, and we bring you straight to its live location — even while it's moving.</p>
-  <div class="trust-row">
-    <span><b>✓</b> Flat rates — no surge, ever</span>
-    <span><b>✓</b> Licensed captains</span>
-    <span><b>✓</b> Live boat tracking</span>
-  </div>
-</section>
-
-<main class="app">
-
-  <!-- BOOKING -->
-  <div class="book-grid" id="viewBook">
-    <section class="panel" aria-labelledby="pickupTitle">
-      <span class="step-tag">STEP 1 OF 3</span>
-      <h2 id="pickupTitle">Where should we pick you up?</h2>
-      <p class="hint">Tap one of our five pickup docks. No typing needed.</p>
-      <div class="pickup-list" id="pickupList" role="group" aria-label="Pickup locations"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="boatTitle">
-      <span class="step-tag">STEP 2 OF 3</span>
-      <h2 id="boatTitle">Which boat are you meeting?</h2>
-      <p class="hint">Search by boat name, host, captain, or invite code.</p>
-      <div class="search-wrap">
-        <input id="boatSearch" type="search" autocomplete="off"
-               placeholder='Try "Sea La Vie" or "BG-7824"' aria-label="Search boats" />
-        <span class="search-ico" aria-hidden="true">⌕</span>
-      </div>
-      <div class="boat-list" id="boatList" role="group" aria-label="Boat results"></div>
-    </section>
-
-    <section class="panel summary-panel" aria-labelledby="sumTitle">
-      <span class="step-tag">STEP 3 OF 3</span>
-      <h2 id="sumTitle">Confirm your ride</h2>
-      <div class="sum-row"><span>Pickup</span><strong id="sumPickup">—</strong></div>
-      <div class="sum-row"><span>Going to</span><strong id="sumBoat">Choose a boat</strong></div>
-      <div class="sum-row">
-        <span>Passengers</span>
-        <div class="counter" aria-label="Passenger count">
-          <button type="button" id="minusBtn" aria-label="Remove passenger">−</button>
-          <b id="paxCount">2</b>
-          <button type="button" id="plusBtn" aria-label="Add passenger">+</button>
-        </div>
-      </div>
-      <div class="sum-row"><span>Captain arrives in</span><strong id="sumEta">—</strong></div>
-      <div class="price-row">
-        <span>Flat rate · per trip</span>
-        <strong id="sumPrice">$45</strong>
-      </div>
-      <button class="cta" id="bookBtn" type="button" disabled>Book my ride</button>
-      <small class="fine">Prices are per trip, not per person. No surge, no surprise fees. Your destination is your boat's <b>live</b> location.</small>
-    </section>
-  </div>
-
-  <!-- TRACKING -->
-  <div class="track-grid hidden" id="viewTrack">
-    <div class="map-card" id="mapCard" aria-label="Live trip map">
-      <div class="map-grid-lines" aria-hidden="true"></div>
-      <div class="shore" aria-hidden="true"></div>
-      <span class="map-badge">LIVE</span>
-      <div class="route" id="routeLine" aria-hidden="true"></div>
-      <div class="marker" id="youMarker"><span class="you-pin" aria-hidden="true"></span><span class="tag">YOU</span></div>
-      <div class="marker" id="shuttleMarker"><span class="shuttle" aria-hidden="true">🚤</span></div>
-      <div class="marker" id="charterMarker"><span class="charter" aria-hidden="true">🛥️</span><span class="tag" id="charterTag">SEA LA VIE</span></div>
-    </div>
-
-    <section class="panel track-panel" aria-live="polite">
-      <span class="step-tag" id="phaseTag">CAPTAIN ON THE WAY</span>
-      <h2 id="phaseTitle">Jason is heading to your dock</h2>
-      <p class="phase-copy" id="phaseCopy">Hang tight — your captain is a few minutes out.</p>
-      <p class="big-eta"><span id="etaBig">–:––</span><small id="etaUnit">min</small></p>
-      <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
-
-      <div class="captain-card">
-        <span class="avatar" id="capAvatar">J</span>
-        <div class="meta">
-          <strong id="capName">Jason</strong>
-          <small id="capBoat">4.9 ★ · Boston Whaler 230 · Licensed &amp; insured</small>
-        </div>
-        <button class="call" type="button" id="callBtn">Call</button>
-      </div>
-
-      <div class="track-actions">
-        <button class="ghost" id="msgBtn" type="button">Message captain</button>
-        <button class="cta" id="speedBtn" type="button">Speed up demo ×4</button>
-        <button class="ghost" id="cancelBtn" type="button">Cancel ride</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- DONE -->
-  <div class="hidden" id="viewDone">
-    <section class="panel done-card">
-      <div class="check" aria-hidden="true">✓</div>
-      <h2 id="doneTitle">You've arrived!</h2>
-      <p id="doneSub">Enjoy your time on Sea La Vie. Your friends are waiting.</p>
-      <div class="total-row"><span>Total · flat rate</span><strong id="doneTotal">$45</strong></div>
-      <div class="stars" id="stars" role="group" aria-label="Rate your captain">
-        <button type="button" data-v="1" aria-label="1 star">★</button>
-        <button type="button" data-v="2" aria-label="2 stars">★</button>
-        <button type="button" data-v="3" aria-label="3 stars">★</button>
-        <button type="button" data-v="4" aria-label="4 stars">★</button>
-        <button type="button" data-v="5" aria-label="5 stars">★</button>
-      </div>
-      <p class="rate-note" id="rateNote"></p>
-      <div class="tip-row" id="tipRow" role="group" aria-label="Tip your captain">
-        <button class="tip" type="button" data-tip="5">Tip $5</button>
-        <button class="tip" type="button" data-tip="10">Tip $10</button>
-        <button class="tip" type="button" data-tip="20">Tip $20</button>
-      </div>
-      <button class="cta" id="againBtn" type="button">Need a return ride? Book again</button>
-    </section>
-  </div>
-</main>
-
-<!-- HOW IT WORKS -->
-<section class="section" id="how">
-  <div class="section-head">
-    <span class="eyebrow">So simple anyone can use it</span>
-    <h2>Three taps. No confusing maps.</h2>
-    <p class="lead">You only make two decisions: where you're standing, and which boat you're meeting. We handle the rest.</p>
-  </div>
-  <div class="steps">
-    <article class="step-card">
-      <span class="step-num">1</span>
-      <h3>Choose your pickup</h3>
-      <p>Tap one of five clearly marked docks around the bay. No addresses, no typing.</p>
-    </article>
-    <article class="step-card">
-      <span class="step-num">2</span>
-      <h3>Find your friends</h3>
-      <p>Search the boat's name, the host, the captain — or just enter the invite code they texted you.</p>
-    </article>
-    <article class="step-card">
-      <span class="step-num">3</span>
-      <h3>Track and ride</h3>
-      <p>Watch your captain arrive, then follow the live route to your boat — even while it's moving.</p>
-    </article>
-  </div>
-</section>
-
-<!-- BENEFITS -->
-<section class="section" id="benefits">
-  <div class="section-head">
-    <span class="eyebrow">Made for the water</span>
-    <h2>Why boaters choose Boat Goat.</h2>
-  </div>
-  <div class="benefits">
-    <div class="benefit"><strong>Licensed captains</strong><span>Background checked, insured, and reviewed before their first pickup.</span></div>
-    <div class="benefit"><strong>Real-time tracking</strong><span>Watch your captain arrive, then follow the route live on the map.</span></div>
-    <div class="benefit"><strong>Flat pricing</strong><span>One price per trip, not per person. No surge. No surprises. Ever.</span></div>
-    <div class="benefit"><strong>Safe boarding</strong><span>Fixed docks with easy step-aboard pickup — no swimming out to anything.</span></div>
-    <div class="benefit"><strong>Live boat GPS</strong><span>Your destination updates continuously, so a moving boat is never a problem.</span></div>
-    <div class="benefit"><strong>No guesswork</strong><span>No addresses, no coordinates. Just a boat name or a code your host texted you.</span></div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="section" id="pricing">
-  <div class="section-head">
-    <span class="eyebrow">Flat rates · No surge pricing</span>
-    <h2>One price per trip. Any boat. Any time.</h2>
-    <p class="lead">Your fare depends only on where we pick you up. Prices are per trip, not per person — split it with your crew.</p>
-  </div>
-  <div class="price-table">
-    <div class="price-line"><span>Haulover Sandbar<small>→ your boat's live location</small></span><strong>$45</strong></div>
-    <div class="price-line"><span>Nixon Sandbar<small>→ your boat's live location</small></span><strong>$50</strong></div>
-    <div class="price-line"><span>Bayside Marina<small>→ your boat's live location</small></span><strong>$55</strong></div>
-    <div class="price-line"><span>Miami Beach Marina<small>→ your boat's live location</small></span><strong>$60</strong></div>
-    <div class="price-line"><span>Coconut Grove Marina<small>→ your boat's live location</small></span><strong>$65</strong></div>
-  </div>
-</section>
-
-<!-- HOSTS -->
-<section class="section" id="hosts">
-  <div class="hosts">
-    <div>
-      <span class="eyebrow">For charter hosts</span>
-      <h2>Give every guest one simple code.</h2>
-      <p class="lead">Your charter gets a Boat Goat code linked to its live GPS location. Guests type it in and get delivered to you — wherever you've anchored. Share your unique code with friends. They book. You boat.</p>
-    </div>
-    <div class="code-card">
-      <small>YOUR INVITE CODE</small>
-      <strong>BG-7824</strong>
-      <button class="copy-btn" id="copyBtn" type="button">Tap to copy</button>
-    </div>
-  </div>
-</section>
-
-<!-- DASHBOARDS -->
-<section class="section" id="dashboards">
-  <div class="section-head">
-    <span class="eyebrow">Behind the scenes</span>
-    <h2>Hosts and captains see it all live.</h2>
-    <p class="lead">A preview of the host and captain dashboards included in the full platform.</p>
-  </div>
-  <div class="dash-grid">
-    <div class="panel">
-      <div class="dash-head"><h3>🛥️ Host dashboard — Sea La Vie</h3><span class="live-pill">LIVE</span></div>
-      <div class="request">
-        <span class="avatar">A</span>
-        <span class="meta"><strong>Ashley + 1</strong><small>Haulover Sandbar → Sea La Vie</small></span>
-        <span class="eta-chip">ETA 8 min</span>
-      </div>
-      <div class="request">
-        <span class="avatar">D</span>
-        <span class="meta"><strong>Derek + 3</strong><small>Bayside Marina → Sea La Vie</small></span>
-        <span class="eta-chip">ETA 21 min</span>
-      </div>
-      <div class="stat-row">
-        <div class="stat"><strong>12</strong><span>Guests onboard</span></div>
-        <div class="stat"><strong>2</strong><span>Rides inbound</span></div>
-        <div class="stat"><strong>2:30</strong><span>Departure</span></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="dash-head"><h3>⚓ Captain dashboard — Jason</h3><span class="live-pill">ON DUTY</span></div>
-      <div class="request">
-        <span class="avatar">A</span>
-        <span class="meta"><strong>New pickup: Ashley</strong><small>Haulover Sandbar → Sea La Vie · 2 passengers</small></span>
-        <button class="accept-btn" id="acceptBtn" type="button">Accept</button>
-      </div>
-      <div class="stat-row">
-        <div class="stat"><strong>12 yrs</strong><span>Experience</span></div>
-        <div class="stat"><strong>500+</strong><span>Trips</span></div>
-        <div class="stat"><strong>100%</strong><span>5-star rides</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SAFETY -->
-<section class="section safety" id="safety">
-  <div><strong>Background-checked captains</strong><span>Every captain is licensed, insured, and reviewed before their first pickup.</span></div>
-  <div><strong>Live trip sharing</strong><span>Send your ride link to friends so they can watch you approach in real time.</span></div>
-  <div><strong>Weather aware</strong><span>Rides pause automatically when conditions on the water aren't safe.</span></div>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="section-head">
-    <span class="eyebrow">Questions? We're here to help</span>
-    <h2>Frequently asked questions.</h2>
-  </div>
-  <div class="faq">
-    <details>
-      <summary>How do I know which boat to pick?</summary>
-      <p>Search the boat's name (like "Sea La Vie"), the host or captain's name, or just enter the invite code your host texted you — like BG-7824. One tap and your destination is set.</p>
-    </details>
-    <details>
-      <summary>What if the boat moves after I book?</summary>
-      <p>That's the whole point of Boat Goat. Your destination is the boat's live GPS position, not an address. Your captain follows it continuously — even if your friends pull anchor and move to another sandbar.</p>
-    </details>
-    <details>
-      <summary>Is the price really flat?</summary>
-      <p>Yes. Your fare depends only on your pickup point, and it's per trip — not per person. No surge pricing, no hidden fees, no surprises. Ever.</p>
-    </details>
-    <details>
-      <summary>Where can I get picked up?</summary>
-      <p>At any of our five marked pickup points: Haulover Sandbar, Miami Beach Marina, Nixon Sandbar, Bayside Marina, and Coconut Grove Marina. More locations are coming.</p>
-    </details>
-    <details>
-      <summary>Are the captains licensed?</summary>
-      <p>Every Boat Goat captain is licensed, insured, and background checked before their first pickup — and rated by riders after every trip.</p>
-    </details>
-  </div>
-</section>
-
-<footer>
-  <b>Where good times come together. 🌊</b>
-  © 2026 Boat Goat · Questions? (305) 555-BOAT · Demo experience
-</footer>
-
-<div class="toast" id="toast" role="status"></div>
+</div>
 
 <script>
-(function(){
-  "use strict";
+"use strict";
 
-  /* ---------- data ---------- */
-  var PICKUPS = [
-    { id:"haulover",      name:"Haulover Sandbar",      eta:8,  fare:45 },
-    { id:"miami-beach",   name:"Miami Beach Marina",    eta:11, fare:60 },
-    { id:"nixon",         name:"Nixon Sandbar",         eta:14, fare:50 },
-    { id:"bayside",       name:"Bayside Marina",        eta:9,  fare:55 },
-    { id:"coconut-grove", name:"Coconut Grove Marina",  eta:13, fare:65 }
-  ];
-  var BOATS = [
-    { id:"sea-la-vie",   name:"Sea La Vie",    host:"John & Sarah", captain:"Mike",  code:"BG-7824", note:"Leaving 2:30 PM · 12 guests" },
-    { id:"miss-behavin", name:"Miss Behavin'", host:"Dana",         captain:"Cruz",  code:"BG-2948", note:"Leaving 3:00 PM · 8 guests" },
-    { id:"island-time",  name:"Island Time",   host:"Jessica",      captain:"Tom",   code:"BG-1138", note:"Leaving 1:45 PM · 10 guests" },
-    { id:"good-times",   name:"Good Times",    host:"Jessica",      captain:"Nina",  code:"BG-4402", note:"At the sandbar · 6 guests" }
-  ];
-  // Your shuttle captain — the person who actually picks you up
-  var SHUTTLE_CAPTAIN = { name:"Jason", rating:"4.9", trips:"128 trips", vessel:"Boston Whaler 32ft" };
-  var MAX_PAX = 8;
+/* ---------------- data ---------------- */
+const PICKUPS = [
+  {id:"haulover", name:"Haulover Sandbar",    d:"North Bay · the classic Miami raft-up",  icon:"🏖️", price:45, eta:8,  x:.62, y:.16},
+  {id:"mbm",      name:"Miami Beach Marina",  d:"South Beach · slip D-14, by Monty's",     icon:"⚓",  price:60, eta:12, x:.74, y:.62},
+  {id:"nixon",    name:"Nixon Sandbar",       d:"Key Biscayne · weekend flotilla central", icon:"🌴",  price:40, eta:6,  x:.60, y:.82},
+  {id:"bayside",  name:"Bayside Marina",      d:"Downtown · under the Miami skyline",      icon:"🏙️", price:55, eta:10, x:.34, y:.50},
+  {id:"grove",    name:"Coconut Grove Marina",d:"Dinner Key · old-Miami sailing roots",    icon:"⛵",  price:65, eta:14, x:.28, y:.86},
+];
+const BOATS = [
+  {name:"Sea La Vie",     host:"Captain Mike",   code:"BG-7824", live:true,  leaving:"2:30 PM", guests:12, icon:"🛥️"},
+  {name:"Miss Behavin'",  host:"Captain Rosa",   code:"BG-3391", live:true,  leaving:"3:00 PM", guests:8,  icon:"⛵"},
+  {name:"Vitamin Sea",    host:"Captain Dre",    code:"BG-5510", live:false, leaving:"4:15 PM", guests:6,  icon:"🚤"},
+  {name:"305 Vibes",      host:"Captain Luz",    code:"BG-9002", live:true,  leaving:"1:45 PM", guests:14, icon:"🛳️"},
+];
 
-  /* ---------- state ---------- */
-  var state = {
-    pickup: PICKUPS[0],
-    boat: null,
-    pax: 2,
-    speed: 1,
-    rated: 0,
-    tip: 0
+const state = {
+  pickup: PICKUPS[0],
+  boat:   BOATS[0],
+  pax: 2,
+  history: [
+    {boat:"305 Vibes", from:"Bayside Marina", when:"Sat, Jul 25", price:55, pax:4},
+    {boat:"Sea La Vie", from:"Haulover Sandbar", when:"Sun, Jul 19", price:45, pax:2},
+  ],
+};
+
+/* ---------------- navigation ---------------- */
+const SCREENS = ["home","pickup","search","confirm","track","done","bookings","myboat","messages","profile"];
+function go(id){
+  SCREENS.forEach(s=>document.getElementById("scr-"+s).classList.toggle("on", s===id));
+  window.scrollTo(0,0);
+  if(id==="track") startTrip();
+}
+function showTab(id){
+  go(id==="home" && trip.active ? "track" : id);
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.tab===id));
+  if(id==="bookings") renderHist();
+}
+
+/* ---------------- home controls ---------------- */
+function pax(d){
+  state.pax = Math.min(8, Math.max(1, state.pax+d));
+  document.getElementById("pax-num").textContent = state.pax;
+  document.getElementById("pax-val").textContent = state.pax;
+}
+function setPickup(p){
+  state.pickup = p;
+  document.getElementById("pickup-val").textContent = p.name;
+  go("home");
+}
+function setBoat(b){
+  state.boat = b;
+  document.getElementById("boat-val").textContent = b.name+" · "+b.host;
+  go("home");
+}
+function review(){
+  const p=state.pickup, b=state.boat;
+  document.getElementById("c-pickup").textContent = p.name;
+  document.getElementById("c-boat").textContent   = b.name;
+  document.getElementById("c-host").textContent   = b.host+" · "+b.code;
+  document.getElementById("c-pax").textContent    = state.pax;
+  document.getElementById("c-eta").textContent    = p.eta+" minutes";
+  document.getElementById("c-price").textContent  = "$"+p.price;
+  go("confirm");
+}
+
+/* ---------------- pickup + boat lists ---------------- */
+function renderPickups(){
+  document.getElementById("pickup-list").innerHTML = PICKUPS.map(p=>`
+    <button class="opt ${p.id===state.pickup.id?"sel":""}" onclick='setPickup(PICKUPS[${PICKUPS.indexOf(p)}])'>
+      <span class="icon">${p.icon}</span>
+      <span><span class="t">${p.name}</span><br><span class="d">${p.d}</span></span>
+      <span class="end"><b class="num">$${p.price}</b><br><span class="d num">${p.eta} min away</span></span>
+    </button>`).join("");
+}
+function renderBoats(q){
+  q=(q||"").trim().toLowerCase();
+  const list = BOATS.filter(b=>!q || b.name.toLowerCase().includes(q) || b.host.toLowerCase().includes(q) || b.code.toLowerCase().includes(q));
+  document.getElementById("boat-list").innerHTML = list.length ? list.map(b=>`
+    <button class="opt ${b.name===state.boat.name?"sel":""}" onclick='setBoat(BOATS[${BOATS.indexOf(b)}])'>
+      <span class="icon">${b.icon}</span>
+      <span><span class="t">${b.name}</span><br><span class="d">${b.host} · ${b.code} · <span class="num">${b.guests}</span> guests</span></span>
+      <span class="end">${b.live?'<span class="pill live"><span class="dot"></span>Live</span>':'<span class="pill">Docked</span>'}<br><span class="d">Leaving <span class="num">${b.leaving}</span></span></span>
+    </button>`).join("")
+    : `<div class="card" style="text-align:center; color:var(--dim)">No boats match "${q}". Try an invite code like <b>BG-7824</b>.</div>`;
+}
+
+/* ---------------- booking + trip sim ---------------- */
+const STEPS = [
+  "Ride confirmed — Captain Mike accepted",
+  "Captain heading to your pickup",
+  "You're aboard — running the bay",
+  "Approaching the charter (live GPS)",
+  "Arrived at the boat",
+];
+const trip = {active:false, t:0, raf:0, stage:0, start:0, DUR:26000};
+
+function book(){
+  trip.active=true; trip.t=0;
+  showTab("home"); // routes to track while trip is active
+  toast("Ride booked — Captain Mike is on the way");
+}
+function startTrip(){
+  cancelAnimationFrame(trip.raf);
+  trip.start = performance.now() - trip.t*trip.DUR; // resume from current progress
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = (now)=>{
+    trip.t = Math.min(1,(now-trip.start)/trip.DUR);
+    drawMap(trip.t);
+    updateTripUI(trip.t);
+    if(trip.t<1 && trip.active) trip.raf=requestAnimationFrame(tick);
   };
+  if(reduce){ // static render, timed stage updates instead of animation
+    let i=0;
+    const iv=setInterval(()=>{
+      if(!trip.active){clearInterval(iv);return}
+      trip.t=Math.min(1,trip.t+.2); drawMap(trip.t); updateTripUI(trip.t);
+      if(trip.t>=1)clearInterval(iv);
+    }, trip.DUR/5);
+    drawMap(0); updateTripUI(0);
+  } else trip.raf=requestAnimationFrame(tick);
+}
+function updateTripUI(t){
+  const stage = t>=1?4 : t>.78?3 : t>.42?2 : t>.12?1 : 0;
+  const etaLeft = Math.max(0, Math.ceil(state.pickup.eta*(1-t)));
+  document.getElementById("t-eta").textContent = etaLeft;
+  const h=document.getElementById("h-eta"); if(h) h.textContent=etaLeft;
+  document.getElementById("t-title").textContent =
+    stage<2?"Captain is on the way": stage<4?"Heading to "+state.boat.name:"You're here 🎉";
+  document.getElementById("t-steps").innerHTML = STEPS.map((s,i)=>
+    `<div class="step ${i<stage?"done":i===stage?"now":""}"><span class="b"></span>${s}</div>`).join("");
+  document.getElementById("t-board").style.display = t>=1?"flex":"none";
+  document.getElementById("t-cancel").style.display = t>=1?"none":"flex";
+}
+function cancelRide(){
+  trip.active=false; cancelAnimationFrame(trip.raf);
+  toast("Ride cancelled — no charge");
+  showTab("home");
+}
+function complete(){
+  trip.active=false; cancelAnimationFrame(trip.raf);
+  document.getElementById("d-sub").textContent="Welcome aboard "+state.boat.name+". Enjoy the bay. 🌴";
+  state.history.unshift({boat:state.boat.name, from:state.pickup.name, when:"Today", price:state.pickup.price, pax:state.pax});
+  go("done");
+}
+function finish(){ showTab("home"); toast("Thanks for riding Boat Goat 🐐"); }
 
-  var $ = function(id){ return document.getElementById(id); };
+/* ---------------- map (Biscayne Bay, stylized) ---------------- */
+const cv=document.getElementById("map"), cx=cv.getContext("2d");
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function drawMap(t){
+  const W=cv.width, H=cv.height;
+  // charter drifts north-east slowly; captain runs pickup -> charter live position
+  const p = state.pickup;
+  const px=p.x*W, py=p.y*H;
+  const bx=(.46+.10*t)*W, by=(.44-.10*t)*H;             // moving charter
+  const seg = Math.min(1, t/.42);                        // captain -> pickup phase
+  const run = Math.max(0,(t-.42)/.58);                   // pickup -> charter phase
+  const capx = seg<1 ? (0.22*W)+(px-0.22*W)*seg : px+(bx-px)*run;
+  const capy = seg<1 ? (0.30*H)+(py-0.30*H)*seg : py+(by-py)*run;
 
-  /* ---------- booking UI ---------- */
-  function renderPickups(){
-    var wrap = $("pickupList");
-    wrap.innerHTML = "";
-    PICKUPS.forEach(function(p){
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pickup";
-      b.setAttribute("aria-pressed", String(state.pickup.id === p.id));
-      b.innerHTML = '<span class="dot" aria-hidden="true"></span><strong>'+p.name+'</strong><small>'+p.eta+' min away</small>';
-      b.addEventListener("click", function(){
-        state.pickup = p;
-        renderPickups();
-        renderSummary();
-      });
-      wrap.appendChild(b);
-    });
-  }
+  cx.clearRect(0,0,W,H);
+  cx.fillStyle=css("--water"); cx.fillRect(0,0,W,H);
 
-  function renderBoats(query){
-    var q = (query||"").trim().toLowerCase();
-    var list = BOATS.filter(function(b){
-      if(!q) return true;
-      return [b.name,b.host,b.captain,b.code].some(function(v){ return v.toLowerCase().indexOf(q) !== -1; });
-    });
-    var wrap = $("boatList");
-    wrap.innerHTML = "";
-    if(!list.length){
-      var d = document.createElement("div");
-      d.className = "no-results";
-      d.textContent = 'No boats match "'+query+'". Try a boat name like Sea La Vie, or a code like BG-7824.';
-      wrap.appendChild(d);
-      return;
-    }
-    list.forEach(function(b){
-      var el = document.createElement("button");
-      el.type = "button";
-      el.className = "boat";
-      el.setAttribute("aria-pressed", String(!!state.boat && state.boat.id === b.id));
-      el.innerHTML =
-        '<span class="boat-thumb" aria-hidden="true">🛥️</span>' +
-        '<span class="meta"><strong>'+b.name+'</strong><small>Capt. '+b.captain+' · '+b.note+'</small></span>' +
-        '<span class="live-pill">LIVE</span>';
-      el.addEventListener("click", function(){
-        state.boat = b;
-        renderBoats($("boatSearch").value);
-        renderSummary();
-        toast("Destination set: "+b.name+" 🛥️");
-      });
-      wrap.appendChild(el);
-    });
-  }
+  // mainland (west)
+  cx.fillStyle=css("--land");
+  cx.beginPath();
+  cx.moveTo(0,0); cx.lineTo(.30*W,0);
+  cx.bezierCurveTo(.20*W,.25*H,.26*W,.45*H,.18*W,.62*H);
+  cx.bezierCurveTo(.24*W,.80*H,.16*W,.92*H,.20*W,H);
+  cx.lineTo(0,H); cx.closePath(); cx.fill();
+  // barrier island — Miami Beach (east)
+  cx.beginPath();
+  cx.moveTo(W,0); cx.lineTo(.80*W,.02*H);
+  cx.bezierCurveTo(.84*W,.30*H,.80*W,.55*H,.86*W,.78*H);
+  cx.bezierCurveTo(.90*W,.90*H,.88*W,.96*H,W,H);
+  cx.closePath(); cx.fill();
+  // sandbars
+  cx.fillStyle=css("--sand");
+  ellipse(.62*W,.14*H,.09*W,.035*H);   // Haulover
+  ellipse(.60*W,.84*H,.11*W,.04*H);    // Nixon
+  // causeway hint
+  cx.strokeStyle=css("--land"); cx.lineWidth=8;
+  cx.beginPath(); cx.moveTo(.20*W,.40*H); cx.lineTo(.82*W,.36*H); cx.stroke();
 
-  function fare(){ return state.pickup.fare; }
+  // route
+  cx.setLineDash([12,10]); cx.lineWidth=5; cx.strokeStyle=css("--ocean");
+  cx.beginPath(); cx.moveTo(capx,capy); cx.lineTo(t<.42?px:bx, t<.42?py:by); cx.stroke();
+  cx.setLineDash([]);
 
-  function renderSummary(){
-    $("sumPickup").textContent = state.pickup.name;
-    $("sumBoat").textContent = state.boat ? state.boat.name : "Choose a boat";
-    $("sumEta").textContent = state.pickup.eta + " min";
-    $("paxCount").textContent = state.pax;
-    $("sumPrice").textContent = "$" + fare();
-    $("bookBtn").disabled = !state.boat;
-    $("bookBtn").textContent = state.boat ? ("Book my ride to " + state.boat.name) : "Book my ride";
-  }
+  marker(px,py,css("--ink"),"YOU");
+  boat(bx,by,css("--live"),state.boat.name.toUpperCase());
+  boat(capx,capy,css("--ocean"),"CAPT. MIKE");
+}
+function ellipse(x,y,rx,ry){ cx.beginPath(); cx.ellipse(x,y,rx,ry,0,0,7); cx.fill(); }
+function marker(x,y,color,label){
+  cx.fillStyle=color; cx.beginPath(); cx.arc(x,y,11,0,7); cx.fill();
+  cx.fillStyle=css("--card"); cx.beginPath(); cx.arc(x,y,4.5,0,7); cx.fill();
+  tag(x,y,label,color);
+}
+function boat(x,y,color,label){
+  cx.save(); cx.translate(x,y);
+  cx.fillStyle=color;
+  cx.beginPath(); cx.moveTo(-16,7); cx.lineTo(16,7); cx.lineTo(9,-7); cx.lineTo(-9,-7); cx.closePath(); cx.fill();
+  cx.fillStyle=css("--card"); cx.fillRect(-5,-13,10,7);
+  cx.restore();
+  tag(x,y,label,color);
+}
+function tag(x,y,label,color){
+  cx.font="700 15px -apple-system,Inter,sans-serif";
+  const w=cx.measureText(label).width+16;
+  const tx=Math.min(Math.max(x-w/2,6),cv.width-w-6), ty=y+16;
+  cx.fillStyle=css("--card"); r(tx,ty,w,24,7); cx.fill();
+  cx.fillStyle=color; cx.fillText(label,tx+8,ty+17);
+}
+function r(x,y,w,h,rad){
+  cx.beginPath();
+  cx.moveTo(x+rad,y); cx.arcTo(x+w,y,x+w,y+h,rad); cx.arcTo(x+w,y+h,x,y+h,rad);
+  cx.arcTo(x,y+h,x,y,rad); cx.arcTo(x,y,x+w,y,rad); cx.closePath();
+}
 
-  /* ---------- views ---------- */
-  function show(view){
-    $("viewBook").classList.toggle("hidden", view !== "book");
-    $("viewTrack").classList.toggle("hidden", view !== "track");
-    $("viewDone").classList.toggle("hidden", view !== "done");
-    if(view !== "book"){
-      window.scrollTo({ top: document.querySelector(".app").offsetTop - 70, behavior:"smooth" });
-    }
-  }
+/* ---------------- ratings / tips / misc ---------------- */
+let rating=5, tip=10;
+function renderStars(){
+  document.getElementById("stars").innerHTML=[1,2,3,4,5].map(i=>
+    `<button class="${i<=rating?"on":""}" aria-label="${i} star" onclick="rating=${i};renderStars()">★</button>`).join("");
+}
+function renderTips(){
+  document.getElementById("tips").innerHTML=[0,5,10,20].map(v=>
+    `<button class="chip num ${v===tip?"sel":""}" onclick="tip=${v};renderTips()">${v?"$"+v:"None"}</button>`).join("");
+}
+function renderHist(){
+  document.getElementById("hist").innerHTML=state.history.map(h=>`
+    <div class="card row">
+      <span class="icon" style="font-size:22px">🛥️</span>
+      <div class="grow"><div style="font-weight:800">${h.boat}</div>
+      <div style="font-size:14px;color:var(--dim)">${h.from} · ${h.when} · ${h.pax} riders</div></div>
+      <b class="num">$${h.price}</b>
+    </div>`).join("");
+}
+function sendMsg(){
+  const el=document.getElementById("msgin"); if(!el.value.trim())return;
+  const d=document.createElement("div"); d.className="msg me";
+  d.textContent=el.value; el.value="";
+  document.getElementById("thread").appendChild(d);
+  setTimeout(()=>{
+    const r2=document.createElement("div"); r2.className="msg them";
+    r2.textContent="Copy that! 🐐"; document.getElementById("thread").appendChild(r2);
+  },900);
+}
+function acceptRide(btn){
+  btn.textContent="Ride accepted ✓"; btn.disabled=true; btn.style.background="var(--live)";
+  toast("Pickup confirmed — Ashley notified");
+}
+function copyCode(){
+  const text="Join me on Sea La Vie! 🛥️ Book a Boat Goat shuttle with invite code BG-7824";
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject())
+    .then(()=>toast("Invite copied — BG-7824"))
+    .catch(()=>toast("Invite code: BG-7824"));
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
+}
 
-  /* ---------- tracking simulation ---------- */
-  var sim = null;
-
-  function startTrip(){
-    var b = state.boat;
-    $("charterTag").textContent = b.name.toUpperCase();
-    $("capName").textContent = SHUTTLE_CAPTAIN.name;
-    $("capAvatar").textContent = SHUTTLE_CAPTAIN.name.charAt(0);
-    $("capBoat").textContent = SHUTTLE_CAPTAIN.rating + " ★ (" + SHUTTLE_CAPTAIN.trips + ") · " + SHUTTLE_CAPTAIN.vessel + " · Licensed & insured";
-    state.speed = 1;
-    $("speedBtn").textContent = "Speed up demo ×4";
-
-    sim = {
-      phase: 1,                          // 1 = captain to dock, 2 = dock to charter
-      t: 0,
-      dur1: 26, dur2: 34,                // seconds at 1× speed
-      last: null,
-      wakeAt: 0,
-      you:     { x: 16, y: 72 },
-      shuttle: { x: 4,  y: 30 },
-      start:   { x: 4,  y: 30 },
-      charter: { x: 80, y: 26, baseX: 80, baseY: 26 },
-      raf: 0
-    };
-    setPhaseCopy();
-    sim.raf = requestAnimationFrame(tick);
-    show("track");
-  }
-
-  function setPhaseCopy(){
-    var b = state.boat;
-    if(sim.phase === 1){
-      $("phaseTag").textContent = "CAPTAIN ON THE WAY";
-      $("phaseTitle").textContent = SHUTTLE_CAPTAIN.name + " is heading to your dock";
-      $("phaseCopy").textContent = "Pickup at " + state.pickup.name + ". Booking " + sim.bookingId + " · " + state.pax + " passenger" + (state.pax>1?"s":"") + " · $" + fare() + " flat per trip.";
-      $("etaUnit").textContent = "until pickup";
-    } else {
-      $("phaseTag").textContent = "EN ROUTE TO " + b.name.toUpperCase();
-      $("phaseTitle").textContent = "Heading to " + b.name + " · Capt. " + b.captain;
-      $("phaseCopy").textContent = b.name + " is a moving target. " + SHUTTLE_CAPTAIN.name + " is locked onto its live GPS position.";
-      $("etaUnit").textContent = "until you're aboard";
-    }
-  }
-
-  function fmt(sec){
-    sec = Math.max(0, Math.ceil(sec));
-    var m = Math.floor(sec/60), s = sec % 60;
-    return m + ":" + (s < 10 ? "0"+s : s);
-  }
-
-  function place(id, x, y){
-    var el = $(id);
-    el.style.left = x + "%";
-    el.style.top  = y + "%";
-  }
-
-  function drawRoute(a, b){
-    var card = $("mapCard");
-    var w = card.clientWidth, h = card.clientHeight;
-    var x1 = a.x/100*w, y1 = a.y/100*h, x2 = b.x/100*w, y2 = b.y/100*h;
-    var len = Math.hypot(x2-x1, y2-y1);
-    var ang = Math.atan2(y2-y1, x2-x1) * 180/Math.PI;
-    var r = $("routeLine");
-    r.style.left = x1 + "px";
-    r.style.top = y1 + "px";
-    r.style.width = len + "px";
-    r.style.transform = "rotate(" + ang + "deg)";
-  }
-
-  function dropWake(x, y){
-    var card = $("mapCard");
-    var w = document.createElement("span");
-    w.className = "wake";
-    w.style.left = x + "%";
-    w.style.top = y + "%";
-    card.appendChild(w);
-    setTimeout(function(){ w.remove(); }, 1500);
-  }
-
-  function tick(now){
-    if(!sim) return;
-    if(sim.last == null) sim.last = now;
-    var dt = (now - sim.last)/1000 * state.speed;
-    sim.last = now;
-    sim.t += dt;
-
-    // charter boat drifts — the destination is alive
-    var driftT = now/1000;
-    sim.charter.x = sim.charter.baseX + Math.sin(driftT*0.35)*4 + driftT*0.0;
-    sim.charter.y = sim.charter.baseY + Math.cos(driftT*0.27)*5;
-
-    var dur = sim.phase === 1 ? sim.dur1 : sim.dur2;
-    var p = Math.min(1, sim.t/dur);
-    var ease = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
-
-    var from = sim.phase === 1 ? sim.start : sim.you;
-    var to   = sim.phase === 1 ? sim.you   : sim.charter;
-
-    var sx = from.x + (to.x - from.x)*ease;
-    var sy = from.y + (to.y - from.y)*ease + Math.sin(now/300)*0.4;
-
-    place("shuttleMarker", sx, sy);
-    place("youMarker", sim.you.x, sim.you.y);
-    place("charterMarker", sim.charter.x, sim.charter.y);
-    drawRoute({x:sx,y:sy}, to);
-
-    if(now > sim.wakeAt && p > 0.02 && p < 0.99){
-      dropWake(sx - 1.5, sy + 1.5);
-      sim.wakeAt = now + 260;
-    }
-
-    $("etaBig").textContent = fmt((dur - sim.t) / 1);
-    var total = sim.dur1 + sim.dur2;
-    var done = sim.phase === 1 ? sim.t : sim.dur1 + sim.t;
-    $("progressFill").style.width = Math.min(100, done/total*100) + "%";
-
-    if(p >= 1){
-      if(sim.phase === 1){
-        sim.phase = 2;
-        sim.t = 0;
-        setPhaseCopy();
-        toast("You're aboard! Heading to " + state.boat.name + " 🌊");
-      } else {
-        finishTrip();
-        return;
-      }
-    }
-    sim.raf = requestAnimationFrame(tick);
-  }
-
-  function finishTrip(){
-    cancelAnimationFrame(sim.raf);
-    sim = null;
-    $("doneTitle").textContent = "You've arrived!";
-    $("doneSub").textContent = "Enjoy your time on " + state.boat.name + ". Your friends are waiting.";
-    state.rated = 0;
-    state.tip = 0;
-    renderTotal();
-    renderTips();
-    renderStars();
-    $("rateNote").textContent = "";
-    show("done");
-  }
-
-  function renderTotal(){
-    $("doneTotal").textContent = "$" + (fare() + state.tip);
-  }
-  function renderTips(){
-    $("tipRow").querySelectorAll(".tip").forEach(function(b){
-      b.classList.toggle("on", Number(b.dataset.tip) === state.tip);
-    });
-  }
-
-  function stopTrip(){
-    if(sim){ cancelAnimationFrame(sim.raf); sim = null; }
-    show("book");
-  }
-
-  /* ---------- stars ---------- */
-  function renderStars(){
-    var btns = $("stars").querySelectorAll("button");
-    btns.forEach(function(b){
-      b.classList.toggle("on", Number(b.dataset.v) <= state.rated);
-    });
-  }
-
-  /* ---------- toast ---------- */
-  var toastTimer = null;
-  function toast(msg){
-    var t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
-  }
-
-  /* ---------- wire up ---------- */
-  $("boatSearch").addEventListener("input", function(e){ renderBoats(e.target.value); });
-
-  $("minusBtn").addEventListener("click", function(){
-    if(state.pax > 1){ state.pax--; renderSummary(); }
-  });
-  $("plusBtn").addEventListener("click", function(){
-    if(state.pax < MAX_PAX){ state.pax++; renderSummary(); }
-    else toast("Max " + MAX_PAX + " passengers per shuttle.");
-  });
-
-  $("bookBtn").addEventListener("click", function(){
-    if(!state.boat) return;
-    var id = "BG" + Math.random().toString(36).slice(2,7).toUpperCase();
-    startTrip();
-    sim.bookingId = id;
-    setPhaseCopy();
-    toast("Ride confirmed · " + id);
-  });
-
-  $("speedBtn").addEventListener("click", function(){
-    state.speed = state.speed === 1 ? 4 : 1;
-    $("speedBtn").textContent = state.speed === 1 ? "Speed up demo ×4" : "Back to real-time speed";
-  });
-
-  $("cancelBtn").addEventListener("click", function(){
-    stopTrip();
-    toast("Ride cancelled — no charge.");
-  });
-
-  $("callBtn").addEventListener("click", function(){
-    toast("Calling " + SHUTTLE_CAPTAIN.name + "… (demo)");
-  });
-
-  $("msgBtn").addEventListener("click", function(){
-    toast(SHUTTLE_CAPTAIN.name + ': "Hi! I\'m on my way. See you soon." (demo)');
-  });
-
-  $("againBtn").addEventListener("click", function(){
-    state.boat = null;
-    $("boatSearch").value = "";
-    renderBoats("");
-    renderSummary();
-    show("book");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  $("stars").addEventListener("click", function(e){
-    var b = e.target.closest("button");
-    if(!b) return;
-    state.rated = Number(b.dataset.v);
-    renderStars();
-    $("rateNote").textContent = state.rated === 5
-      ? "⭐ Thanks! " + SHUTTLE_CAPTAIN.name + " appreciates it."
-      : "Thanks for the feedback — we read every rating.";
-  });
-
-  $("tipRow").addEventListener("click", function(e){
-    var b = e.target.closest(".tip");
-    if(!b) return;
-    var v = Number(b.dataset.tip);
-    state.tip = state.tip === v ? 0 : v;
-    renderTips();
-    renderTotal();
-    toast(state.tip ? ("Tip added: $" + state.tip + " for " + SHUTTLE_CAPTAIN.name + " 🙏") : "Tip removed.");
-  });
-
-  var acceptBtn = $("acceptBtn");
-  if(acceptBtn){
-    acceptBtn.addEventListener("click", function(){
-      acceptBtn.textContent = "Accepted ✓";
-      acceptBtn.disabled = true;
-      acceptBtn.style.opacity = ".6";
-      toast("Ride accepted — Ashley is being notified.");
-    });
-  }
-
-  $("copyBtn").addEventListener("click", function(){
-    var done = function(){ toast("Invite code BG-7824 copied."); };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText("BG-7824").then(done, done);
-    } else { done(); }
-  });
-
-  $("helpBtn").addEventListener("click", function(){
-    toast("Demo support: (305) 555-BOAT");
-  });
-
-  window.addEventListener("resize", function(){
-    if(sim){ /* route redraws next frame */ }
-  });
-
-  /* ---------- init ---------- */
-  renderPickups();
-  renderBoats("");
-  renderSummary();
-})();
+/* ---------------- init ---------------- */
+renderPickups(); renderBoats(""); renderStars(); renderTips(); renderHist();
+drawMap(0);
 </script>
-</body>
-</html>
